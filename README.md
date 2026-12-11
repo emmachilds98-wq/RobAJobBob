@@ -3,7 +3,7 @@
 A personal career & travel planning app built for one specific person — Rob (Robert Kirkpatrick),
 not a generic product. It's an installable, phone-first PWA — built to live on his iPhone home
 screen, with a full responsive web view too — that sits alongside his day-to-day life at
-Bespoke Events London and helps him think through five things at once:
+Bespoke Events London and helps him think through five things at once — plus one tab that's about something else entirely (Life and Trials, below):
 
 1. **Long-term career** — he's not sure yet, and that's fine. The Career Compass turns his real
    background (Bespoke Events London, running the bar solo at Cheeky Clucker, a Music Management degree
@@ -260,6 +260,49 @@ and **high contrast switches the decoration off entirely** (no grain, no gradien
 surfaces) so legibility always wins when it's asked for. Motion is equally optional: the
 staggered entrance, the drifting plane and the two confetti moments — finishing the Prep Kit
 checklist, and marking an application as an offer — are all off under `prefers-reduced-motion`.
+
+## Life and Trials
+
+The one tab that isn't about a job or a visa. It's the history of Rob and Emma's friendship,
+year by year, set up as a shelf of home-video tapes. The running joke is a custody hearing:
+two grown adults taking turns being the dad. Mostly Rob, sometimes Emma, and now and then
+nobody at all. Good and bad both go on tape, because the point isn't that he always got it
+right. The point is that he turned up.
+
+- **The custody hearing** is a camcorder-viewfinder card at the top. It keeps a running score
+  of *dad points* (one per memory where that person was on dad duty) and gives a "current
+  ruling" that changes with the score. It also has a **Play a random one** button.
+- **The tape shelf** has one VHS spine per year, from the year it started up to now. Each spine
+  shows the year, its nickname, how many memories are on it, and a trophy if someone won
+  *Dad of the year*. To move between years, tap a spine, swipe across the tape that's playing,
+  use the ◀◀ REW / FF ▶▶ buttons, or press the arrow keys on a keyboard. An empty year says so,
+  in character.
+- **Each memory** is a slightly crooked polaroid. It holds a title, an optional month, the
+  story, any number of photos and videos (tap to open full screen), and two rubber stamps.
+  One says **who was being the dad** (Rob / Emma / joint custody / no adults present). The
+  other says **how it went** (Dad of the year / Meant well / Questionable parenting). There's
+  a separate **"Rob's version of events"** box on every memory, left for him to argue back in.
+- **Prompts, not invented history.** Nothing about the friendship is made up. Instead the
+  page offers tappable starters ("The worst advice he ever gave (and I took)", "A lift home
+  he didn't have to give", "The time I had to be the grown-up"…), and each one opens the
+  recording form with that title already filled in.
+- **Dad-isms** is a wall of speech bubbles: things one of them says that the other now says too.
+
+**Where it's stored.** The words go in `localStorage` (`robajobbob-journey`), so the normal
+backup includes them. Photos and videos go in IndexedDB (`robajobbob-journey-media`),
+because a single phone video is bigger than localStorage's whole allowance. Photos are
+scaled down to 1800px when saved; videos are kept as they are. Nothing is uploaded. To get
+memories from one phone to the other, **Pack up the tapes** puts everything, media included,
+into one file and opens the phone's share sheet (AirDrop, WhatsApp…). **Unpack** on the
+other phone merges that file in and never overwrites what's already there.
+
+**Built-in memories.** `JOURNEY_BUILTIN` in `index.html` can hold memories that ship with
+the app and appear on every phone. Their media files go in a `journey/` folder next to
+`index.html`. Note that **this repository and its GitHub Pages site are public**: anything
+put there can be seen by anyone who has the link. That's why it ships empty, and why
+recording on the phone is the default. The service worker never caches `journey/` and
+never caches ranged requests, because Safari refuses to play a video served whole out of a
+cache.
 
 ## Settings (the cog, top right)
 

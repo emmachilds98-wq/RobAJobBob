@@ -820,6 +820,162 @@
   :root[data-hc="1"] .topstrip::before { opacity: 1; }
   :root[data-hc="1"] .hero { background: var(--hero-bg-3); }
   :root[data-hc="1"] .progress > span { background: var(--coral); }
+
+  /* ===================== LIFE AND TRIALS =====================
+     A home-video archive: one VHS tape per year on a shelf, the year that's
+     playing pulled off it, and every memory a polaroid with a rubber stamp
+     saying who was being the dad that day — and how well it went. */
+  .jr-cam {
+    position: relative; overflow: hidden; z-index: 0;
+    background: linear-gradient(158deg, var(--hero-bg-2, var(--hero-bg)) 0%, var(--hero-bg) 52%, var(--hero-bg-3, var(--hero-bg)) 100%);
+    color: var(--hero-fg); border-radius: var(--radius-l); padding: 16px 20px 20px; box-shadow: var(--shadow-md);
+  }
+  /* scanlines — the whole joke of a camcorder viewfinder in one gradient */
+  .jr-cam::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px); }
+  .jr-cam-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--hero-fg-soft); margin-bottom: 12px; }
+  .jr-rec { display: inline-flex; align-items: center; gap: 6px; color: #FF7A6B; font-weight: 600; }
+  .jr-rec::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #FF4D3D; box-shadow: 0 0 10px #FF4D3D; animation: jr-blink 1.6s steps(1) infinite; }
+  @keyframes jr-blink { 50% { opacity: 0.15; } }
+  .jr-cam h2 { color: var(--hero-fg); font-size: 1.3rem; margin: 0 0 4px; font-variation-settings: "opsz" 120; }
+  .jr-cam .jr-quip { margin: 0 0 14px; color: var(--hero-fg-soft); font-size: 0.88rem; font-style: italic; max-width: 46ch; }
+  .jr-score { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font-weight: 650; font-size: 0.86rem; }
+  .jr-score b { font-family: var(--font-mono); font-size: 1.15rem; color: var(--hero-accent); }
+  .jr-bar { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); }
+  .jr-bar span { display: block; height: 100%; transition: width .5s cubic-bezier(.2,.9,.3,1.2); }
+  .jr-bar .rob { background: linear-gradient(90deg, #F2BC63, #EF7A45); }
+  .jr-bar .emma { background: linear-gradient(90deg, #7FC8B4, #4F9DD9); }
+  .jr-score-sub { font-size: 0.72rem; color: var(--hero-fg-soft); margin: 6px 0 0; text-align: center; font-family: var(--font-mono); letter-spacing: 0.04em; }
+  .jr-cam .hero-stats { margin-top: 14px; }
+  .jr-cam-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .jr-cam .btn.ghost { color: var(--hero-fg); border-color: rgba(255,255,255,0.32); background: rgba(255,255,255,0.07); }
+
+  .jr-setup { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  .jr-setup select { border: 1.5px solid var(--line); border-radius: var(--radius-s); padding: 9px 12px; background: var(--paper); color: var(--ink); }
+
+  /* ---- the shelf ---- */
+  .jr-shelf-wrap { position: relative; }
+  .jr-shelf { display: flex; gap: 9px; overflow-x: auto; padding: 14px 4px 10px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; border-bottom: 7px solid var(--line); border-radius: 0 0 6px 6px; }
+  .jr-spine {
+    --spine-c: var(--coral);
+    flex: none; width: 70px; height: 132px; border: none; border-radius: 5px; cursor: pointer; scroll-snap-align: center;
+    background: linear-gradient(90deg, #151a2c 0%, #2a3150 45%, #151a2c 100%); color: var(--hero-fg);
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 9px 6px 8px;
+    box-shadow: var(--shadow-sm); transition: transform .22s cubic-bezier(.2,.9,.3,1.4), box-shadow .2s ease; position: relative;
+  }
+  .jr-spine:nth-child(4n+2) { --spine-c: var(--mustard); }
+  .jr-spine:nth-child(4n+3) { --spine-c: var(--teal); }
+  .jr-spine:nth-child(4n+4) { --spine-c: var(--sky); }
+  .jr-spine .lbl { width: 100%; background: var(--paper-raised); color: var(--ink); border-radius: 3px; border-top: 5px solid var(--spine-c); padding: 5px 2px 6px; font-family: var(--font-display); font-weight: 750; font-size: 1rem; letter-spacing: -0.02em; line-height: 1; }
+  .jr-spine .nick { font-size: 0.58rem; line-height: 1.25; color: var(--hero-fg-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-align: center; flex: 1; font-style: italic; }
+  .jr-spine .cnt { font-family: var(--font-mono); font-size: 0.6rem; color: var(--hero-fg-soft); }
+  .jr-spine .cnt.has { color: var(--hero-accent); }
+  .jr-spine .trophy { position: absolute; top: -9px; right: -6px; font-size: 0.95rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+  .jr-spine.active { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 0 0 2.5px var(--coral), var(--shadow-md); }
+  @media (hover: hover) { .jr-spine:not(.active):hover { transform: translateY(-4px); } }
+  .jr-shelf-hint { font-size: 0.76rem; color: var(--ink-faint); margin: 8px 0 0; }
+
+  /* ---- the tape that's playing ---- */
+  .jr-transport { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .jr-tbtn { font-family: var(--font-mono); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.04em; border: 1.5px solid var(--line); background: var(--paper-raised); color: var(--ink); border-radius: 999px; padding: 8px 13px; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .jr-tbtn:disabled { opacity: 0.35; cursor: default; }
+  .jr-tbtn:not(:disabled):active { transform: scale(0.95); }
+  .jr-now { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--ink-faint); text-align: center; text-transform: uppercase; }
+
+  .jr-label { position: relative; overflow: hidden; background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 22px 16px 16px; box-shadow: var(--shadow-sm); }
+  .jr-label::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, var(--coral) 0 33.3%, var(--mustard) 33.3% 66.6%, var(--teal) 66.6% 100%); }
+  .jr-label-top { display: flex; justify-content: space-between; gap: 10px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+  .jr-label-year { font-family: var(--font-display); font-size: 2.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.035em; margin: 6px 0 2px; font-variation-settings: "opsz" 144; }
+  .jr-label input.jr-nick { width: 100%; border: none; border-bottom: 1.5px dashed var(--line); border-radius: 0; background: transparent; font-family: var(--font-display); font-style: italic; color: var(--ink); padding: 4px 0 6px; }
+  .jr-label input.jr-nick:focus { outline: none; border-bottom-color: var(--coral); }
+  .jr-award { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.8rem; font-weight: 650; color: var(--ink-soft); }
+  .jr-award select { border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--paper); color: var(--ink); font-weight: 600; }
+
+  .jr-deck.jr-rew .jr-label, .jr-deck.jr-rew .jr-mems, .jr-deck.jr-rew .jr-empty { animation: jr-in-left .38s cubic-bezier(.2,.9,.3,1.1); }
+  .jr-deck.jr-ff .jr-label, .jr-deck.jr-ff .jr-mems, .jr-deck.jr-ff .jr-empty { animation: jr-in-right .38s cubic-bezier(.2,.9,.3,1.1); }
+  @keyframes jr-in-left { from { opacity: 0; transform: translateX(-28px); filter: blur(2px); } }
+  @keyframes jr-in-right { from { opacity: 0; transform: translateX(28px); filter: blur(2px); } }
+
+  /* ---- memories: polaroids, a little crooked on purpose ---- */
+  .jr-mems { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+  [data-layout="web"] .jr-mems { grid-template-columns: 1fr 1fr; }
+  .jr-mem { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 6px; padding: 10px 10px 14px; box-shadow: var(--shadow-sm); transform: rotate(-0.7deg); transition: transform .2s ease, box-shadow .2s ease; }
+  .jr-mem:nth-child(even) { transform: rotate(0.6deg); }
+  @media (hover: hover) { .jr-mem:hover { transform: rotate(0deg) translateY(-2px); box-shadow: var(--shadow-md); } }
+  .jr-mem.note { background: repeating-linear-gradient(180deg, var(--paper-raised) 0 27px, var(--line) 27px 28px); padding-top: 14px; }
+  .jr-mem.flash { animation: jr-flash 1.6s ease; }
+  @keyframes jr-flash { 0%, 40% { box-shadow: 0 0 0 4px var(--mustard), var(--shadow-md); } }
+  .jr-media-main { position: relative; aspect-ratio: 4 / 3; background: var(--paper-sunk); border-radius: 3px; overflow: hidden; cursor: zoom-in; display: block; width: 100%; border: none; padding: 0; }
+  .jr-media-main img, .jr-media-main video, .jr-thumb img, .jr-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .jr-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .jr-play::before { content: "▶"; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 4px; background: rgba(10,14,26,0.62); color: #fff; font-size: 1.2rem; box-shadow: 0 0 0 2px rgba(255,255,255,0.7); }
+  .jr-thumb .jr-play::before { width: 22px; height: 22px; font-size: 0.6rem; padding-left: 2px; box-shadow: none; }
+  .jr-tc { position: absolute; left: 8px; bottom: 7px; font-family: var(--font-mono); font-size: 0.64rem; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); pointer-events: none; letter-spacing: 0.06em; }
+  .jr-thumbs { display: flex; gap: 6px; margin-top: 6px; overflow-x: auto; }
+  .jr-thumb { position: relative; flex: none; width: 54px; height: 54px; border-radius: 3px; overflow: hidden; background: var(--paper-sunk); border: none; padding: 0; cursor: zoom-in; }
+  .jr-mem-body { padding: 10px 4px 0; }
+  .jr-when { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; color: var(--ink-faint); text-transform: uppercase; }
+  .jr-mem h3 { font-size: 1.08rem; margin: 3px 0 6px; font-variation-settings: "opsz" 90; }
+  .jr-story { font-size: 0.88rem; color: var(--ink-soft); margin: 0; white-space: pre-line; line-height: 1.55; }
+  .jr-his { margin-top: 12px; border-left: 3px solid var(--sky); background: var(--sky-tint); padding: 8px 11px; border-radius: 0 8px 8px 0; }
+  .jr-his span { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--sky-ink); margin-bottom: 2px; }
+  .jr-his p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); white-space: pre-line; }
+  .jr-stamps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .jr-stamp { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border: 2px solid currentColor; border-radius: 4px; outline: 1px solid currentColor; outline-offset: 2px; transform: rotate(-3deg); opacity: 0.88; color: var(--sky-ink); background: transparent; }
+  .jr-stamp + .jr-stamp { transform: rotate(2deg); }
+  .jr-stamp.good { color: var(--teal-ink); }
+  .jr-stamp.meant { color: var(--mustard-ink); }
+  .jr-stamp.bad { color: var(--coral-ink); }
+  .jr-mem-actions { display: flex; gap: 14px; margin-top: 12px; font-size: 0.78rem; }
+  .jr-mem-actions button { background: none; border: none; padding: 0; color: var(--ink-faint); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .jr-mem-actions .jr-src { color: var(--ink-faint); font-size: 0.72rem; margin-left: auto; }
+
+  .jr-empty { text-align: center; padding: 26px 18px; margin-top: 18px; border: 2px dashed var(--line); border-radius: var(--radius-m); color: var(--ink-soft); font-size: 0.88rem; }
+  .jr-empty .jr-static { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .jr-empty p { margin: 0 auto 12px; max-width: 38ch; }
+  .jr-record-row { display: flex; justify-content: center; margin-top: 18px; }
+
+  /* ---- the recording form ---- */
+  .jr-form { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; border-color: var(--coral); }
+  .jr-form h3 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin: 0; }
+  .jr-form h3 .jr-rec { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; }
+  .jr-pick { display: flex; flex-wrap: wrap; gap: 7px; }
+  .jr-pick .chip { white-space: normal; text-align: left; }
+  .jr-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+  .jr-prev { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--paper-sunk); border: 1px solid var(--line); }
+  .jr-prev img, .jr-prev video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .jr-prev button { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(10,14,26,0.7); color: #fff; font-size: 0.75rem; cursor: pointer; }
+  .jr-prev .jr-tag { position: absolute; left: 4px; bottom: 4px; font-size: 0.6rem; font-family: var(--font-mono); background: rgba(10,14,26,0.7); color: #fff; padding: 1px 5px; border-radius: 3px; }
+  .jr-file-btn { position: relative; overflow: hidden; align-self: flex-start; }
+  .jr-file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .jr-form .hint-line { font-size: 0.76rem; color: var(--ink-faint); margin: -4px 0 0; }
+
+  /* ---- dad-isms ---- */
+  .jr-quotes { display: flex; flex-direction: column; gap: 12px; }
+  .jr-quote { position: relative; align-self: flex-start; max-width: 92%; background: var(--paper-raised); border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; padding: 11px 38px 11px 15px; box-shadow: var(--shadow-sm); }
+  .jr-quote.emma { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: var(--teal-tint); border-color: var(--teal); }
+  .jr-quote.both { align-self: center; background: var(--mustard-tint); border-color: var(--mustard); border-radius: 18px; }
+  .jr-quote q { font-family: var(--font-display); font-style: italic; font-size: 0.98rem; quotes: "“" "”"; }
+  .jr-quote small { display: block; margin-top: 4px; font-size: 0.72rem; color: var(--ink-faint); font-weight: 600; }
+  .jr-quote button { position: absolute; top: 8px; right: 8px; border: none; background: none; color: var(--ink-faint); cursor: pointer; font-size: 0.8rem; }
+  .jr-quote-add { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+  @media (min-width: 420px) { .jr-quote-add { grid-template-columns: 1fr auto auto; } }
+  .jr-quote-add input, .jr-quote-add select { border: 1.5px solid var(--line); border-radius: var(--radius-s); padding: 10px 12px; background: var(--paper); color: var(--ink); }
+
+  /* ---- full-screen viewer ---- */
+  .jr-lb { position: fixed; inset: 0; z-index: 200; background: rgba(8,10,18,0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)); color: #FAF6EE; }
+  .jr-lb[hidden] { display: none; }
+  .jr-lb-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .jr-lb-stage img, .jr-lb-stage video { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #000; }
+  .jr-lb-cap { text-align: center; font-size: 0.86rem; max-width: 60ch; }
+  .jr-lb-cap strong { font-family: var(--font-display); font-size: 1.05rem; display: block; }
+  .jr-lb-bar { display: flex; gap: 10px; align-items: center; }
+  .jr-lb-bar button { border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #FAF6EE; border-radius: 999px; padding: 9px 15px; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer; }
+  .jr-lb-bar button:disabled { opacity: 0.3; }
+
+  :root[data-hc="1"] .jr-cam::before, :root[data-hc="1"] .jr-label::before { display: none; }
+  :root[data-hc="1"] .jr-cam { background: var(--hero-bg-3, var(--hero-bg)); }
+  :root[data-hc="1"] .jr-mem, :root[data-hc="1"] .jr-mem:nth-child(even), :root[data-hc="1"] .jr-stamp, :root[data-hc="1"] .jr-spine.active { transform: none; }
+  :root[data-hc="1"] .jr-mem.note { background: var(--paper-raised); }
 </style>
 </head>
 <body>
@@ -858,6 +1014,7 @@
       <section id="view-apply" class="view"></section>
       <section id="view-skills" class="view"></section>
       <section id="view-toolkit" class="view"></section>
+      <section id="view-journey" class="view"></section>
       <section id="view-profile" class="view"></section>
       <p class="footnote"><span class="made-by">✈️ Graciously made by Emma for Rob</span> — so he can finally do what he said he would. Not official immigration or career advice. Verify visa details on the official sites before booking anything.</p>
     </main>
@@ -958,6 +1115,7 @@ const ICONS = {
   sparkle: '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
   copy: '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
   quote: '<svg class="icon" viewBox="0 0 24 24"><path d="M20 14.5A2.5 2.5 0 0 1 17.5 17H10l-4.5 3.2V17A2.5 2.5 0 0 1 4 14.5v-7A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5Z"/><path d="M8.5 9.2h7M8.5 12.4h4.5"/></svg>',
+  tape: '<svg class="icon" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><circle cx="8.5" cy="11" r="2"/><circle cx="15.5" cy="11" r="2"/><path d="M10.5 11h3M6.5 18.5l1.5-3.5h8l1.5 3.5"/></svg>',
   linkedin: '<svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7.5 10v6.5M7.5 7.2v.1M11.5 16.5V10M11.5 12.7c0-1.5 1-2.7 2.5-2.7s2.5 1.2 2.5 2.7v3.8" fill="none"/></svg>',
 };
 
@@ -1576,6 +1734,7 @@ const K = {
   palette: PFX + "palette", lowlight: PFX + "lowlight", contrast: PFX + "contrast",
   bright: PFX + "bright", usePrevious: PFX + "use-previous", layout: PFX + "layout",
   applications: PFX + "applications", experience: PFX + "experience", customEvidence: PFX + "custom-evidence",
+  journey: PFX + "journey",
 };
 function storeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function storeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
@@ -2074,10 +2233,11 @@ const TABS = [
   { key: "apply", label: "Apply", icon: ICONS.send },
   { key: "skills", label: "Skills", icon: ICONS.quote },
   { key: "toolkit", label: "Kit", icon: ICONS.check },
+  { key: "journey", label: "Life and Trials", short: "Trials", icon: ICONS.tape },
   { key: "profile", label: "You", icon: ICONS.user },
 ];
 function renderNav() {
-  document.getElementById("bottomnav-inner").innerHTML = TABS.map(t => `<button class="navbtn" data-tab="${t.key}">${t.icon}<span>${t.label}</span></button>`).join("");
+  document.getElementById("bottomnav-inner").innerHTML = TABS.map(t => `<button class="navbtn" data-tab="${t.key}" aria-label="${t.label}">${t.icon}<span>${t.short || t.label}</span></button>`).join("");
   document.getElementById("sidebarnav-inner").innerHTML = TABS.map(t => `<button class="sidenavbtn" data-tab="${t.key}">${t.icon}<span>${t.label}</span></button>`).join("");
   document.querySelectorAll(".navbtn, .sidenavbtn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 }
@@ -2195,6 +2355,7 @@ function renderHome() {
         <button class="nav-card acc-sky" data-goto="apply"><span class="tile">${ICONS.send}</span><strong>Apply</strong><span>${apps.length ? `${apps.length} application${apps.length === 1 ? "" : "s"} tracked` : "Match a job spec"}</span></button>
         <button class="nav-card acc-coral" data-goto="skills"><span class="tile">${ICONS.quote}</span><strong>Skills &amp; Stories</strong><span>How to word ${SKILL_STORIES.length} of them</span></button>
         <button class="nav-card acc-teal" data-goto="toolkit"><span class="tile">${ICONS.check}</span><strong>Prep Kit</strong><span>Checklist, log &amp; notes</span></button>
+        <button class="nav-card acc-mustard" data-goto="journey"><span class="tile">${ICONS.tape}</span><strong>Life and Trials</strong><span>You, me, and who was the dad</span></button>
       </div>
     </section>
 
@@ -3642,8 +3803,9 @@ function renderProfile() {
   });
 
   document.getElementById("p-reset").addEventListener("click", () => {
-    if (!confirm("Reset everything back to defaults? This clears your profile, route, checklist, notes and photo on this device.")) return;
+    if (!confirm("Reset everything back to defaults? This clears your profile, route, checklist, notes, photo and the Life and Trials tapes on this device.")) return;
     Object.values(K).forEach(k => storeRemove(k));
+    jrMediaClear().catch(() => {});
     profile = loadProfile();
     toast("Reset to defaults");
     renderAll();
@@ -3726,6 +3888,767 @@ function renderProfile() {
   }
 }
 
+/* ===================================== LIFE AND TRIALS =====================================
+   Rob and Emma, year by year, as a shelf of home-video tapes — one per year —
+   with every memory stamped with who was being the dad at the time and how
+   well that went. Good and bad both count: the point isn't that he always got
+   it right, it's that he turned up.
+
+   Two places a memory can come from:
+   - JOURNEY_BUILTIN below — shipped with the app, so it's on every phone that
+     opens it. Its media files sit next to index.html (e.g. journey/2019-lift.jpg).
+     This repository and its GitHub Pages site are PUBLIC, so anything put here
+     can be seen by anyone with the link. Keep the private stuff out of it.
+   - Recorded on a phone — words in localStorage (K.journey, so the normal
+     backup carries them), photos and videos in IndexedDB, because a single
+     video is bigger than localStorage's whole allowance. Never leaves the
+     device unless "Pack up the tapes" is used to send it to the other phone. */
+const JOURNEY_FRIEND = "Emma";
+const JOURNEY_BUILTIN = {
+  startYear: null, // the year it all started, if it should be fixed for everyone
+  years: {},       // { "2019": { name: "The one with the sofa", award: "rob" } }
+  memories: [],    // { id, year, month, title, story, hisVersion, dad, verdict, media: [{ src: "journey/x.jpg", type: "image" }] }
+  dadisms: [],     // { id, text, who: "rob" | "emma" | "both" }
+};
+function robName() { return profile.name || "Rob"; }
+const JR_DADS = [
+  { key: "rob", emoji: "🧔", label: () => `${robName()} was the dad`, stamp: () => `Dad: ${robName()}` },
+  { key: "emma", emoji: "🙋‍♀️", label: () => `${JOURNEY_FRIEND} was the dad`, stamp: () => `Dad: ${JOURNEY_FRIEND}` },
+  { key: "both", emoji: "🤝", label: () => "Co-parenting", stamp: () => "Joint custody" },
+  { key: "nobody", emoji: "🫠", label: () => "No adults present", stamp: () => "No adults present" },
+];
+const JR_VERDICTS = [
+  { key: "good", emoji: "⭐", label: "Dad of the year", stamp: "Dad of the year" },
+  { key: "meant", emoji: "🤷", label: "Meant well", stamp: "Meant well" },
+  { key: "bad", emoji: "🚩", label: "Questionable parenting", stamp: "Questionable parenting" },
+];
+const JR_AWARDS = [
+  { key: "", label: "Not yet awarded" },
+  { key: "rob", label: () => `🏆 ${robName()}` },
+  { key: "emma", label: () => `🏆 ${JOURNEY_FRIEND}` },
+  { key: "both", label: "🤝 Shared" },
+  { key: "nobody", label: "🫠 Nobody deserved it" },
+];
+/* Prompts rather than invented memories: this page is only worth anything if
+   every word of it actually happened. */
+const JR_PROMPTS = [
+  "How we actually met",
+  "The first time he properly looked out for me",
+  "A lift home he didn't have to give",
+  "The worst advice he ever gave (and I took)",
+  "The phone call at a stupid hour",
+  "When he told me something I didn't want to hear",
+  "The time I had to be the grown-up",
+  "A gig or festival that went sideways",
+  "Something he taught me that I still do",
+  "The time he was annoyingly right",
+  "A night we've agreed never to discuss (in brief)",
+  "Proudest of him",
+];
+const JR_NICK_HINTS = ["e.g. The one with the sofa", "e.g. Mistakes were made", "e.g. Character building", "e.g. We don't talk about March", "e.g. The year he got me home", "e.g. Peak dad energy"];
+const JR_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function jrLoad() {
+  const base = { startYear: null, years: {}, memories: [], dadisms: [] };
+  try { return { ...base, ...JSON.parse(storeGet(K.journey) || "{}") }; } catch { return base; }
+}
+function jrSave(d) { storeSet(K.journey, JSON.stringify(d)); }
+function jrStartYear(d) {
+  const fromMem = [...JOURNEY_BUILTIN.memories, ...d.memories].map(m => +m.year).filter(Boolean);
+  const set = [d.startYear, JOURNEY_BUILTIN.startYear].map(Number).filter(Boolean);
+  const all = [...set, ...fromMem];
+  return all.length ? Math.min(...all) : null;
+}
+function jrYears(d) {
+  const start = jrStartYear(d);
+  const now = new Date().getFullYear();
+  if (!start) return [];
+  const out = [];
+  for (let y = start; y <= now; y++) out.push(y);
+  return out;
+}
+function jrAllMemories(d) {
+  return [
+    ...JOURNEY_BUILTIN.memories.map(m => ({ ...m, builtin: true })),
+    ...d.memories,
+  ];
+}
+function jrYearMeta(d, y) { return { ...(JOURNEY_BUILTIN.years[y] || {}), ...(d.years[y] || {}) }; }
+function jrLabel(x) { return typeof x === "function" ? x() : x; }
+
+/* ---------- media store (IndexedDB) ---------- */
+const JR_DB = "robajobbob-journey-media";
+function jrDb() {
+  if (!jrDb.p) jrDb.p = new Promise((res, rej) => {
+    if (!("indexedDB" in window)) { rej(new Error("no indexedDB")); return; }
+    const r = indexedDB.open(JR_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("media", { keyPath: "id" });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return jrDb.p;
+}
+function jrTx(mode, fn) {
+  return jrDb().then(db => new Promise((res, rej) => {
+    const tx = db.transaction("media", mode);
+    const req = fn(tx.objectStore("media"));
+    tx.oncomplete = () => res(req ? req.result : undefined);
+    tx.onerror = () => rej(tx.error);
+    tx.onabort = () => rej(tx.error);
+  }));
+}
+const jrMediaPut = rec => jrTx("readwrite", st => st.put(rec));
+const jrMediaGet = id => jrTx("readonly", st => st.get(id));
+const jrMediaDel = id => jrTx("readwrite", st => st.delete(id));
+const jrMediaClear = () => jrTx("readwrite", st => st.clear());
+const jrUrlCache = new Map();
+async function jrMediaUrl(item) {
+  if (item.src) return item.src;
+  if (jrUrlCache.has(item.id)) return jrUrlCache.get(item.id);
+  try {
+    const rec = await jrMediaGet(item.id);
+    if (!rec) return "";
+    const url = URL.createObjectURL(rec.blob);
+    jrUrlCache.set(item.id, url);
+    return url;
+  } catch { return ""; }
+}
+function jrForgetUrl(id) { const u = jrUrlCache.get(id); if (u) { URL.revokeObjectURL(u); jrUrlCache.delete(id); } }
+/* A phone photo is 4–12MB straight off the camera. Nobody is zooming into a
+   memory at that resolution, and storage on a phone is not infinite. */
+async function jrShrinkImage(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) return file;
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    if (scale === 1 && file.size < 1.5e6) return file;
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86));
+    return blob && blob.size < file.size ? blob : file;
+  } catch { return file; }
+}
+function jrMediaTag(url, type, cls) {
+  if (!url) return `<span class="jr-tc">missing</span>`;
+  return type === "video"
+    ? `<video src="${esc(url)}#t=0.1" preload="metadata" muted playsinline></video><span class="jr-play"></span>`
+    : `<img src="${esc(url)}" alt="" loading="lazy" decoding="async">`;
+}
+
+/* ---------- view state ---------- */
+let jrYear = null;
+let jrForm = null; // null, or { id?, year, prompt? } while the recording form is open
+let jrDraftFiles = []; // [{ tmp, blob, type, url }] new picks not yet saved
+let jrDraftKeep = [];  // existing media items still attached to the memory being edited
+let jrSwipe = null;
+
+function jrScore(d) {
+  const mems = jrAllMemories(d);
+  let rob = 0, emma = 0, nobody = 0, bad = 0;
+  mems.forEach(m => {
+    if (m.dad === "rob" || m.dad === "both") rob++;
+    if (m.dad === "emma" || m.dad === "both") emma++;
+    if (m.dad === "nobody") nobody++;
+    if (m.verdict === "bad") bad++;
+  });
+  return { rob, emma, nobody, bad, total: mems.length };
+}
+function jrQuip(s) {
+  const r = robName();
+  if (!s.total) return "No evidence submitted yet. The court will hear the case once there's some footage.";
+  if (s.rob > s.emma) return `Current ruling: ${r} is the dad. ${JOURNEY_FRIEND} is appealing.`;
+  if (s.emma > s.rob) return `Current ruling: ${JOURNEY_FRIEND} has taken over as dad. ${r} will never hear the end of it.`;
+  return "Current ruling: joint custody. Nobody's happy about it.";
+}
+
+function renderJourney() {
+  const el = document.getElementById("view-journey");
+  const d = jrLoad();
+  const years = jrYears(d);
+  if (years.length && !years.includes(jrYear)) jrYear = years[years.length - 1];
+  const s = jrScore(d);
+  const pts = s.rob + s.emma;
+  const robPct = pts ? Math.round((s.rob / pts) * 100) : 50;
+  const span = years.length ? `${years[0]}–${years[years.length - 1]}` : "— — —";
+  const awards = years.map(y => jrYearMeta(d, y).award).filter(Boolean);
+  const robAwards = awards.filter(a => a === "rob").length;
+  const dadisms = [...JOURNEY_BUILTIN.dadisms, ...d.dadisms];
+  const thisYear = new Date().getFullYear();
+  el.innerHTML = `
+    <div class="eyebrow">${ICONS.tape} The family archive (unofficial)</div>
+    <h1 class="page-title">Life and Trials</h1>
+    <p class="page-lede">${esc(robName())} and ${JOURNEY_FRIEND}, year by year — two grown adults taking it in turns to be the dad. Mostly him. Sometimes, worryingly, me. Pull a tape off the shelf to rewind to that year.</p>
+
+    <section class="jr-cam" aria-label="Dad Cam">
+      <div class="jr-cam-top"><span class="jr-rec">REC</span><span>PLAY ▶ SP · ${span}</span></div>
+      <h2>The custody hearing</h2>
+      <p class="jr-quip">${esc(jrQuip(s))}</p>
+      <div class="jr-score" aria-label="Dad points: ${esc(robName())} ${s.rob}, ${JOURNEY_FRIEND} ${s.emma}">
+        <span>🧔 ${esc(robName())} <b>${s.rob}</b></span>
+        <div class="jr-bar"><span class="rob" style="width:${robPct}%"></span><span class="emma" style="width:${100 - robPct}%"></span></div>
+        <span><b>${s.emma}</b> ${JOURNEY_FRIEND} 🙋‍♀️</span>
+      </div>
+      <p class="jr-score-sub">DAD POINTS · one per time on dad duty</p>
+      <div class="hero-stats">
+        ${years.length ? `<span class="hero-stat">📼 ${years.length} tape${years.length === 1 ? "" : "s"}</span>` : ""}
+        <span class="hero-stat">🎞️ ${s.total} memor${s.total === 1 ? "y" : "ies"}</span>
+        ${robAwards ? `<span class="hero-stat">🏆 ${esc(robName())}: dad of the year ×${robAwards}</span>` : ""}
+        ${s.nobody ? `<span class="hero-stat">🫠 No adults present ×${s.nobody}</span>` : ""}
+        ${s.bad ? `<span class="hero-stat">🚩 ${s.bad} questionable</span>` : ""}
+      </div>
+      <div class="jr-cam-actions">
+        ${years.length ? `<button class="btn" data-jr-record>● Record a memory</button>` : ""}
+        ${s.total > 1 ? `<button class="btn ghost" id="jr-random">🎲 Play a random one</button>` : ""}
+      </div>
+    </section>
+
+    ${years.length ? `
+    <section>
+      <div class="section-head"><h2>The tape shelf</h2></div>
+      <div class="jr-shelf-wrap">
+        <div class="jr-shelf" id="jr-shelf" role="tablist" aria-label="Years">
+          ${years.map((y, i) => {
+            const meta = jrYearMeta(d, y);
+            const n = jrAllMemories(d).filter(m => +m.year === y).length;
+            const trophy = meta.award === "rob" ? "🏆" : meta.award === "emma" ? "🏅" : meta.award === "both" ? "🤝" : meta.award === "nobody" ? "🫠" : "";
+            return `<button class="jr-spine ${y === jrYear ? "active" : ""}" role="tab" aria-selected="${y === jrYear}" data-jr-year="${y}" aria-label="${y}${meta.name ? `, ${esc(meta.name)}` : ""}, ${n} memor${n === 1 ? "y" : "ies"}">
+              ${trophy ? `<span class="trophy">${trophy}</span>` : ""}
+              <span class="lbl">${y}</span>
+              <span class="nick">${meta.name ? esc(meta.name) : `Tape ${String(i + 1).padStart(2, "0")}`}</span>
+              <span class="cnt ${n ? "has" : ""}">${n ? "●".repeat(Math.min(n, 5)) + (n > 5 ? "+" : "") : "blank"}</span>
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+      <p class="jr-shelf-hint">Tap a tape, swipe across the one that's playing, or use ◀◀ and ▶▶.</p>
+    </section>
+
+    <section class="jr-deck" id="jr-deck" aria-live="polite"></section>
+    ` : `
+    <section>
+      <div class="card">
+        <h3 style="margin:0 0 4px;">First, the important bit: when did this start?</h3>
+        <p style="margin:0;color:var(--ink-soft);font-size:0.88rem;">Every year from then to now gets its own tape. Change it later by recording something earlier.</p>
+        <div class="jr-setup">
+          <select id="jr-start" aria-label="Year it started">
+            ${Array.from({ length: thisYear - 1990 + 1 }, (_, i) => thisYear - i).map(y => `<option value="${y}" ${y === thisYear - 8 ? "selected" : ""}>${y}</option>`).join("")}
+          </select>
+          <button class="btn" id="jr-start-go">Put the tapes on the shelf</button>
+        </div>
+      </div>
+    </section>`}
+
+    <section>
+      <div class="section-head"><h2>Stuck? Things worth getting on tape</h2></div>
+      <div class="skill-tags">
+        ${JR_PROMPTS.map(p => `<button class="skill-tag" data-jr-prompt="${esc(p)}">${esc(p)}</button>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Dad-isms</h2></div>
+      <p class="page-lede" style="margin-bottom:14px;">Things one of us says that the other one now says too, without meaning to.</p>
+      <div class="jr-quotes" id="jr-quotes">
+        ${dadisms.length ? dadisms.map(q => `
+          <div class="jr-quote ${q.who === "emma" ? "emma" : q.who === "both" ? "both" : ""}">
+            <q>${esc(q.text)}</q>
+            <small>— ${q.who === "emma" ? JOURNEY_FRIEND : q.who === "both" ? "both of us now, unfortunately" : esc(robName())}</small>
+            ${JOURNEY_BUILTIN.dadisms.includes(q) ? "" : `<button data-jr-quote-del="${esc(q.id)}" aria-label="Remove">✕</button>`}
+          </div>`).join("") : `<p style="margin:0;color:var(--ink-faint);font-size:0.86rem;">None yet. There's definitely at least one.</p>`}
+      </div>
+      <div class="jr-quote-add">
+        <input type="text" id="jr-quote-text" maxlength="160" placeholder="e.g. “You'll be fine, just drink some water”" aria-label="The saying">
+        <select id="jr-quote-who" aria-label="Who says it">
+          <option value="rob">${esc(robName())} says it</option>
+          <option value="emma">${JOURNEY_FRIEND} says it</option>
+          <option value="both">We both say it now</option>
+        </select>
+        <button class="btn small" id="jr-quote-add">Add</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="callout sky">
+        ${ICONS.send}
+        <div>
+          <h3>Getting these onto the other phone</h3>
+          <p>Anything recorded here lives on this phone only — nothing is uploaded anywhere. To hand the tapes over, <strong>pack them up</strong> into one file, send it however you like (AirDrop, WhatsApp, email), then <strong>unpack</strong> it on the other phone. Videos make that file big. The normal backup in Settings keeps the words but not the photos and videos, so use this for those.</p>
+          <div class="btn-row" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn small" id="jr-pack">📦 Pack up the tapes</button>
+            <button class="btn ghost small" id="jr-unpack">📬 Unpack tapes</button>
+            <input type="file" id="jr-unpack-input" accept="application/json,.json" hidden>
+          </div>
+          <p class="ap-backup-status" id="jr-pack-status" aria-live="polite" style="margin:8px 0 0;"></p>
+        </div>
+      </div>
+    </section>
+  `;
+
+  if (years.length) renderJourneyDeck();
+
+  const startGo = document.getElementById("jr-start-go");
+  if (startGo) startGo.addEventListener("click", () => {
+    const dd = jrLoad();
+    dd.startYear = +document.getElementById("jr-start").value;
+    jrSave(dd);
+    jrYear = dd.startYear;
+    renderJourney();
+  });
+  el.querySelectorAll("[data-jr-year]").forEach(b => b.addEventListener("click", () => jrGo(+b.dataset.jrYear)));
+  el.querySelectorAll("[data-jr-record]").forEach(b => b.addEventListener("click", () => jrOpenForm({ year: jrYear })));
+  el.querySelectorAll("[data-jr-prompt]").forEach(b => b.addEventListener("click", () => {
+    if (!jrYears(jrLoad()).length) { toast("Pick the year it started first"); document.getElementById("jr-start").focus(); return; }
+    jrOpenForm({ year: jrYear, prompt: b.dataset.jrPrompt });
+  }));
+  const rnd = document.getElementById("jr-random");
+  if (rnd) rnd.addEventListener("click", () => {
+    const all = jrAllMemories(jrLoad());
+    const pick = all[Math.floor(Math.random() * all.length)];
+    jrGo(+pick.year);
+    setTimeout(() => {
+      const card = document.querySelector(`[data-jr-mem="${CSS.escape(pick.id)}"]`);
+      if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+    }, 60);
+  });
+
+  document.getElementById("jr-quote-add").addEventListener("click", () => {
+    const input = document.getElementById("jr-quote-text");
+    const text = input.value.trim().replace(/^["“]|["”]$/g, "");
+    if (!text) { input.focus(); return; }
+    const dd = jrLoad();
+    dd.dadisms.push({ id: `q-${Date.now()}`, text, who: document.getElementById("jr-quote-who").value });
+    jrSave(dd);
+    renderJourney();
+    toast("Added to the dad-isms");
+  });
+  el.querySelectorAll("[data-jr-quote-del]").forEach(b => b.addEventListener("click", () => {
+    const dd = jrLoad();
+    dd.dadisms = dd.dadisms.filter(q => q.id !== b.dataset.jrQuoteDel);
+    jrSave(dd);
+    renderJourney();
+  }));
+
+  document.getElementById("jr-pack").addEventListener("click", jrPack);
+  const unpackInput = document.getElementById("jr-unpack-input");
+  document.getElementById("jr-unpack").addEventListener("click", () => unpackInput.click());
+  unpackInput.addEventListener("change", () => { if (unpackInput.files[0]) jrUnpack(unpackInput.files[0]); unpackInput.value = ""; });
+}
+
+function jrGo(year, dir) {
+  const years = jrYears(jrLoad());
+  if (!years.includes(year) || year === jrYear) return;
+  const d = dir || (year < jrYear ? "rew" : "ff");
+  jrYear = year;
+  jrForm = null; jrDraftFiles = []; jrDraftKeep = [];
+  document.querySelectorAll(".jr-spine").forEach(s => {
+    const on = +s.dataset.jrYear === year;
+    s.classList.toggle("active", on);
+    s.setAttribute("aria-selected", on);
+    if (on) s.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  });
+  renderJourneyDeck(d);
+}
+
+function renderJourneyDeck(anim) {
+  const deck = document.getElementById("jr-deck");
+  if (!deck) return;
+  const d = jrLoad();
+  const years = jrYears(d);
+  const idx = years.indexOf(jrYear);
+  const meta = jrYearMeta(d, jrYear);
+  const mems = jrAllMemories(d).filter(m => +m.year === jrYear)
+    .sort((a, b) => (a.month || 13) - (b.month || 13));
+  const builtinYear = !!JOURNEY_BUILTIN.years[jrYear];
+  deck.className = "jr-deck" + (anim ? ` jr-${anim}` : "");
+  deck.innerHTML = `
+    <div class="jr-transport">
+      <button class="jr-tbtn" data-jr-step="-1" ${idx <= 0 ? "disabled" : ""} aria-label="Previous year">◀◀ REW</button>
+      <div class="jr-now">Now playing<br><strong style="color:var(--ink);font-size:0.9rem;">${jrYear}</strong></div>
+      <button class="jr-tbtn" data-jr-step="1" ${idx >= years.length - 1 ? "disabled" : ""} aria-label="Next year">FF ▶▶</button>
+    </div>
+
+    <div class="jr-label">
+      <div class="jr-label-top"><span>Tape ${String(idx + 1).padStart(2, "0")} of ${String(years.length).padStart(2, "0")}</span><span>Do not record over</span></div>
+      <div class="jr-label-year">${jrYear}</div>
+      <input class="jr-nick" id="jr-nick" maxlength="60" value="${esc(meta.name || "")}" placeholder="${esc(JR_NICK_HINTS[jrYear % JR_NICK_HINTS.length])}" aria-label="Name this year" ${builtinYear ? "readonly" : ""}>
+      <div class="jr-award">
+        <label for="jr-award-sel">Dad of the year:</label>
+        <select id="jr-award-sel" ${builtinYear ? "disabled" : ""}>
+          ${JR_AWARDS.map(a => `<option value="${a.key}" ${(meta.award || "") === a.key ? "selected" : ""}>${esc(jrLabel(a.label))}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+
+    <div id="jr-form-slot"></div>
+
+    ${mems.length ? `<div class="jr-mems">${mems.map(jrMemCard).join("")}</div>
+      <div class="jr-record-row"><button class="btn ghost" data-jr-record-here>● Record another on this tape</button></div>` : `
+    <div class="jr-empty">
+      <span class="jr-static" aria-hidden="true">📺</span>
+      <p>Nothing on this tape. Either a quiet year, or one we've agreed never to speak of.</p>
+      <button class="btn small" data-jr-record-here>● Record something from ${jrYear}</button>
+    </div>`}
+  `;
+
+  deck.querySelectorAll("[data-jr-step]").forEach(b => b.addEventListener("click", () => {
+    const step = +b.dataset.jrStep;
+    const next = years[idx + step];
+    if (next) jrGo(next, step < 0 ? "rew" : "ff");
+  }));
+  const nick = document.getElementById("jr-nick");
+  nick.addEventListener("change", () => {
+    const dd = jrLoad();
+    dd.years[jrYear] = { ...(dd.years[jrYear] || {}), name: nick.value.trim() };
+    jrSave(dd);
+    const spine = document.querySelector(`.jr-spine[data-jr-year="${jrYear}"] .nick`);
+    if (spine) spine.textContent = nick.value.trim() || `Tape ${String(idx + 1).padStart(2, "0")}`;
+    toast("Tape relabelled");
+  });
+  document.getElementById("jr-award-sel").addEventListener("change", e => {
+    const dd = jrLoad();
+    dd.years[jrYear] = { ...(dd.years[jrYear] || {}), award: e.target.value };
+    jrSave(dd);
+    renderJourney();
+    if (e.target.value) toast("The award has been presented");
+  });
+  deck.querySelectorAll("[data-jr-record-here]").forEach(b => b.addEventListener("click", () => jrOpenForm({ year: jrYear })));
+  deck.querySelectorAll("[data-jr-edit]").forEach(b => b.addEventListener("click", () => {
+    const m = jrLoad().memories.find(x => x.id === b.dataset.jrEdit);
+    if (m) jrOpenForm({ id: m.id, year: +m.year });
+  }));
+  deck.querySelectorAll("[data-jr-del]").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm("Wipe this memory off the tape? Its photos and videos go too.")) return;
+    const dd = jrLoad();
+    const m = dd.memories.find(x => x.id === b.dataset.jrDel);
+    if (!m) return;
+    dd.memories = dd.memories.filter(x => x.id !== m.id);
+    jrSave(dd);
+    for (const it of m.media || []) { if (it.id) { jrForgetUrl(it.id); try { await jrMediaDel(it.id); } catch {} } }
+    renderJourney();
+    toast("Recorded over");
+  }));
+  deck.querySelectorAll("[data-jr-open]").forEach(b => b.addEventListener("click", () => {
+    const [id, i] = b.dataset.jrOpen.split("|");
+    jrLightbox(id, +i);
+  }));
+
+  /* swipe across the tape to change year */
+  deck.ontouchstart = e => {
+    if (e.target.closest("input, textarea, select, video, .jr-form, .jr-thumbs")) { jrSwipe = null; return; }
+    const t = e.touches[0]; jrSwipe = { x: t.clientX, y: t.clientY };
+  };
+  deck.ontouchend = e => {
+    if (!jrSwipe) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - jrSwipe.x, dy = t.clientY - jrSwipe.y;
+    jrSwipe = null;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > 50) return;
+    const next = years[idx + (dx < 0 ? 1 : -1)];
+    if (next) jrGo(next, dx < 0 ? "ff" : "rew");
+  };
+
+  jrHydrate(deck);
+  if (jrForm) jrRenderForm();
+}
+
+function jrMemCard(m) {
+  const dad = JR_DADS.find(x => x.key === m.dad);
+  const verdict = JR_VERDICTS.find(x => x.key === m.verdict);
+  const media = m.media || [];
+  const id = esc(m.id);
+  return `
+    <article class="jr-mem ${media.length ? "" : "note"}" data-jr-mem="${id}">
+      ${media.length ? `
+        <button class="jr-media-main" data-jr-open="${id}|0" aria-label="Open ${media[0].type === "video" ? "video" : "photo"} full screen">
+          <span data-jr-hydrate="${id}|0"></span>
+          ${media[0].type === "video" ? `<span class="jr-tc">▶ PLAY</span>` : ""}
+        </button>
+        ${media.length > 1 ? `<div class="jr-thumbs">${media.slice(1).map((it, i) => `<button class="jr-thumb" data-jr-open="${id}|${i + 1}" aria-label="Open ${it.type === "video" ? "video" : "photo"} ${i + 2}"><span data-jr-hydrate="${id}|${i + 1}"></span></button>`).join("")}</div>` : ""}
+      ` : ""}
+      <div class="jr-mem-body">
+        <div class="jr-when">${m.month ? `${JR_MONTHS[m.month - 1]} ` : ""}${esc(String(m.year))}</div>
+        <h3>${esc(m.title || "Untitled")}</h3>
+        ${m.story ? `<p class="jr-story">${esc(m.story)}</p>` : ""}
+        ${m.hisVersion ? `<div class="jr-his"><span>${esc(robName())}'s version of events</span><p>${esc(m.hisVersion)}</p></div>` : ""}
+        ${dad || verdict ? `<div class="jr-stamps">
+          ${dad ? `<span class="jr-stamp">${dad.emoji} ${esc(dad.stamp())}</span>` : ""}
+          ${verdict ? `<span class="jr-stamp ${verdict.key}">${verdict.emoji} ${esc(verdict.stamp)}</span>` : ""}
+        </div>` : ""}
+        <div class="jr-mem-actions">
+          ${m.builtin ? `<span class="jr-src">Part of the app</span>` : `
+            <button data-jr-edit="${id}">${m.hisVersion ? "Edit" : `Edit · add ${esc(robName())}'s side`}</button>
+            <button data-jr-del="${id}">Delete</button>`}
+        </div>
+      </div>
+    </article>`;
+}
+
+async function jrHydrate(root) {
+  const all = jrAllMemories(jrLoad());
+  for (const slot of root.querySelectorAll("[data-jr-hydrate]")) {
+    const [id, i] = slot.dataset.jrHydrate.split("|");
+    const m = all.find(x => x.id === id);
+    const it = m && (m.media || [])[+i];
+    if (!it) continue;
+    const url = await jrMediaUrl(it);
+    slot.outerHTML = jrMediaTag(url, it.type);
+  }
+}
+
+/* ---------- full-screen viewer ---------- */
+async function jrLightbox(memId, start) {
+  const m = jrAllMemories(jrLoad()).find(x => x.id === memId);
+  if (!m || !(m.media || []).length) return;
+  let lb = document.getElementById("jr-lb");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "jr-lb"; lb.className = "jr-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+    document.body.appendChild(lb);
+  }
+  let i = start;
+  const prevFocus = document.activeElement;
+  const close = () => { lb.hidden = true; lb.innerHTML = ""; document.removeEventListener("keydown", onKey); if (prevFocus) prevFocus.focus(); };
+  const onKey = e => {
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft" && i > 0) { i--; draw(); }
+    if (e.key === "ArrowRight" && i < m.media.length - 1) { i++; draw(); }
+  };
+  async function draw() {
+    const it = m.media[i];
+    const url = await jrMediaUrl(it);
+    lb.setAttribute("aria-label", m.title || "Memory");
+    lb.innerHTML = `
+      <div class="jr-lb-stage">${it.type === "video"
+        ? `<video src="${esc(url)}" controls autoplay playsinline></video>`
+        : `<img src="${esc(url)}" alt="${esc(m.title || "")}">`}</div>
+      <div class="jr-lb-cap"><strong>${esc(m.title || "")}</strong>${m.month ? JR_MONTHS[m.month - 1] + " " : ""}${esc(String(m.year))}${m.media.length > 1 ? ` · ${i + 1} of ${m.media.length}` : ""}</div>
+      <div class="jr-lb-bar">
+        ${m.media.length > 1 ? `<button data-lb="prev" ${i === 0 ? "disabled" : ""}>◀◀</button>` : ""}
+        <button data-lb="close">■ STOP</button>
+        ${m.media.length > 1 ? `<button data-lb="next" ${i === m.media.length - 1 ? "disabled" : ""}>▶▶</button>` : ""}
+      </div>`;
+    lb.querySelector('[data-lb="close"]').addEventListener("click", close);
+    const p = lb.querySelector('[data-lb="prev"]'), n = lb.querySelector('[data-lb="next"]');
+    if (p) p.addEventListener("click", () => { i--; draw(); });
+    if (n) n.addEventListener("click", () => { i++; draw(); });
+    lb.querySelector('[data-lb="close"]').focus();
+  }
+  lb.onclick = e => { if (e.target === lb || e.target.classList.contains("jr-lb-stage")) close(); };
+  lb.hidden = false;
+  document.addEventListener("keydown", onKey);
+  draw();
+}
+
+/* ---------- recording form ---------- */
+function jrOpenForm(opts) {
+  jrForm = opts;
+  jrDraftFiles.forEach(f => URL.revokeObjectURL(f.url));
+  jrDraftFiles = [];
+  const existing = opts.id ? jrLoad().memories.find(m => m.id === opts.id) : null;
+  jrDraftKeep = existing ? [...(existing.media || [])] : [];
+  if (opts.year && opts.year !== jrYear) { jrGo(opts.year); jrForm = opts; jrDraftKeep = existing ? [...(existing.media || [])] : []; }
+  jrRenderForm();
+  const slot = document.getElementById("jr-form-slot");
+  if (slot) slot.scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(() => { const t = document.getElementById("jr-f-title"); if (t && !existing) t.focus({ preventScroll: true }); }, 350);
+}
+function jrRenderForm() {
+  const slot = document.getElementById("jr-form-slot");
+  if (!slot || !jrForm) return;
+  const d = jrLoad();
+  const m = jrForm.id ? d.memories.find(x => x.id === jrForm.id) : null;
+  const v = m || { year: jrForm.year || jrYear, month: "", title: jrForm.prompt || "", story: "", hisVersion: "", dad: "", verdict: "" };
+  const years = jrYears(d);
+  slot.innerHTML = `
+    <div class="card jr-form">
+      <h3><span class="jr-rec">REC</span> ${m ? "Re-recording a memory" : "Recording a memory"}</h3>
+      <div class="field"><label for="jr-f-title">What do we call it?</label>
+        <input id="jr-f-title" maxlength="90" value="${esc(v.title)}" placeholder="e.g. The lift home from Brighton"></div>
+      <div class="field-grid two">
+        <div class="field"><label for="jr-f-year">Year</label>
+          <select id="jr-f-year">${years.map(y => `<option ${+v.year === y ? "selected" : ""}>${y}</option>`).join("")}</select></div>
+        <div class="field"><label for="jr-f-month">Month <span class="hint">(if you remember)</span></label>
+          <select id="jr-f-month"><option value="">No idea</option>${JR_MONTHS.map((mo, i) => `<option value="${i + 1}" ${+v.month === i + 1 ? "selected" : ""}>${mo}</option>`).join("")}</select></div>
+      </div>
+      <div class="field"><label for="jr-f-story">What happened</label>
+        <textarea id="jr-f-story" rows="5" placeholder="${esc(jrForm.prompt ? `${jrForm.prompt}…` : "Set the scene. Who said what. Who should have known better.")}">${esc(v.story)}</textarea></div>
+      <div class="field"><label for="jr-f-his">${esc(robName())}'s version of events <span class="hint">(leave it blank — he'll want to fill it in)</span></label>
+        <textarea id="jr-f-his" rows="3" placeholder="“That is not how it happened.”">${esc(v.hisVersion || "")}</textarea></div>
+      <div class="field"><label>Who was being the dad?</label>
+        <div class="jr-pick" data-jr-pick="dad">${JR_DADS.map(x => `<button type="button" class="chip ${v.dad === x.key ? "active" : ""}" data-val="${x.key}" aria-pressed="${v.dad === x.key}">${x.emoji} ${esc(x.label())}</button>`).join("")}</div></div>
+      <div class="field"><label>How did the parenting go?</label>
+        <div class="jr-pick" data-jr-pick="verdict">${JR_VERDICTS.map(x => `<button type="button" class="chip ${v.verdict === x.key ? "active" : ""}" data-val="${x.key}" aria-pressed="${v.verdict === x.key}">${x.emoji} ${esc(x.label)}</button>`).join("")}</div></div>
+      <div class="field"><label>Photos &amp; videos</label>
+        <div class="jr-previews" id="jr-previews"></div>
+        <span class="btn ghost small jr-file-btn">＋ Add photos or videos<input type="file" id="jr-f-files" accept="image/*,video/*" multiple aria-label="Add photos or videos"></span>
+        <p class="hint-line">Kept on this phone only. Photos are shrunk to a sensible size; videos are kept as they are, so shorter is kinder.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="jr-f-save">■ Stop &amp; save to tape</button>
+        <button class="btn ghost" id="jr-f-cancel">Cancel</button>
+      </div>
+    </div>`;
+  slot.querySelectorAll("[data-jr-pick]").forEach(group => group.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    const was = c.classList.contains("active");
+    group.querySelectorAll(".chip").forEach(x => { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+    if (!was) { c.classList.add("active"); c.setAttribute("aria-pressed", "true"); }
+  })));
+  document.getElementById("jr-f-files").addEventListener("change", e => {
+    [...e.target.files].forEach(f => {
+      const type = f.type.startsWith("video") ? "video" : "image";
+      jrDraftFiles.push({ tmp: `t-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, blob: f, type, url: URL.createObjectURL(f) });
+    });
+    e.target.value = "";
+    jrRenderPreviews();
+  });
+  document.getElementById("jr-f-cancel").addEventListener("click", () => {
+    jrDraftFiles.forEach(f => URL.revokeObjectURL(f.url));
+    jrForm = null; jrDraftFiles = []; jrDraftKeep = [];
+    slot.innerHTML = "";
+  });
+  document.getElementById("jr-f-save").addEventListener("click", jrSaveForm);
+  jrRenderPreviews();
+}
+async function jrRenderPreviews() {
+  const box = document.getElementById("jr-previews");
+  if (!box) return;
+  const kept = await Promise.all(jrDraftKeep.map(async it => ({ key: it.id || it.src, url: await jrMediaUrl(it), type: it.type, kept: true })));
+  const items = [...kept, ...jrDraftFiles.map(f => ({ key: f.tmp, url: f.url, type: f.type }))];
+  box.innerHTML = items.map(it => `
+    <div class="jr-prev">
+      ${it.type === "video" ? `<video src="${esc(it.url)}#t=0.1" preload="metadata" muted playsinline></video><span class="jr-tag">VIDEO</span>` : `<img src="${esc(it.url)}" alt="">`}
+      <button type="button" data-jr-unpick="${esc(it.key)}" aria-label="Remove">✕</button>
+    </div>`).join("");
+  box.querySelectorAll("[data-jr-unpick]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.jrUnpick;
+    jrDraftKeep = jrDraftKeep.filter(it => (it.id || it.src) !== k);
+    const f = jrDraftFiles.find(x => x.tmp === k);
+    if (f) URL.revokeObjectURL(f.url);
+    jrDraftFiles = jrDraftFiles.filter(x => x.tmp !== k);
+    jrRenderPreviews();
+  }));
+}
+async function jrSaveForm() {
+  const btn = document.getElementById("jr-f-save");
+  const title = document.getElementById("jr-f-title").value.trim();
+  const story = document.getElementById("jr-f-story").value.trim();
+  if (!title && !story && !jrDraftFiles.length && !jrDraftKeep.length) { toast("Nothing recorded yet"); document.getElementById("jr-f-title").focus(); return; }
+  const pick = k => { const a = document.querySelector(`[data-jr-pick="${k}"] .chip.active`); return a ? a.dataset.val : ""; };
+  btn.disabled = true; btn.textContent = "Saving to tape…";
+  const added = [];
+  try {
+    for (const f of jrDraftFiles) {
+      const blob = f.type === "image" ? await jrShrinkImage(f.blob) : f.blob;
+      const id = `m-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      await jrMediaPut({ id, blob, type: f.type, mime: blob.type || f.blob.type, name: f.blob.name || "" });
+      added.push({ id, type: f.type });
+    }
+  } catch {
+    for (const it of added) { try { await jrMediaDel(it.id); } catch {} }
+    btn.disabled = false; btn.textContent = "■ Stop & save to tape";
+    toast("Couldn't save those — the phone may be out of space");
+    return;
+  }
+  const d = jrLoad();
+  const existing = jrForm.id ? d.memories.find(x => x.id === jrForm.id) : null;
+  const rec = {
+    id: existing ? existing.id : `mem-${Date.now()}`,
+    year: +document.getElementById("jr-f-year").value,
+    month: +document.getElementById("jr-f-month").value || "",
+    title, story,
+    hisVersion: document.getElementById("jr-f-his").value.trim(),
+    dad: pick("dad"), verdict: pick("verdict"),
+    media: [...jrDraftKeep, ...added],
+  };
+  if (existing) {
+    const dropped = (existing.media || []).filter(it => it.id && !rec.media.some(x => x.id === it.id));
+    for (const it of dropped) { jrForgetUrl(it.id); try { await jrMediaDel(it.id); } catch {} }
+    d.memories[d.memories.indexOf(existing)] = rec;
+  } else d.memories.push(rec);
+  jrSave(d);
+  jrDraftFiles.forEach(f => URL.revokeObjectURL(f.url));
+  jrForm = null; jrDraftFiles = []; jrDraftKeep = [];
+  jrYear = rec.year;
+  renderJourney();
+  toast(existing ? "Re-recorded" : `Saved to the ${rec.year} tape`);
+  setTimeout(() => {
+    const card = document.querySelector(`[data-jr-mem="${CSS.escape(rec.id)}"]`);
+    if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash"); }
+  }, 80);
+}
+
+/* ---------- pack / unpack: phone to phone, no server ---------- */
+function jrBlobToDataUrl(blob) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+}
+async function jrPack() {
+  const status = document.getElementById("jr-pack-status");
+  const d = jrLoad();
+  if (!d.memories.length && !d.dadisms.length) { status.textContent = "Nothing recorded on this phone yet."; return; }
+  status.textContent = "Packing…";
+  try {
+    const media = [];
+    for (const m of d.memories) for (const it of m.media || []) {
+      if (!it.id) continue;
+      const rec = await jrMediaGet(it.id);
+      if (rec) media.push({ id: rec.id, type: rec.type, mime: rec.mime, data: await jrBlobToDataUrl(rec.blob) });
+    }
+    const payload = { app: "RobAJobBob", kind: "life-and-trials", version: 1, packedAt: new Date().toISOString(), journey: d, media };
+    const name = `life-and-trials-${new Date().toISOString().slice(0, 10)}.json`;
+    const file = new File([JSON.stringify(payload)], name, { type: "application/json" });
+    /* On a phone the share sheet is the useful bit — straight to AirDrop or
+       WhatsApp — rather than a download that lands somewhere in Files. */
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: "Life and Trials" }); status.textContent = `Packed ${d.memories.length} memor${d.memories.length === 1 ? "y" : "ies"}.`; return; }
+      catch (e) { if (e && e.name === "AbortError") { status.textContent = ""; return; } }
+    }
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 200);
+    status.textContent = `Packed ${d.memories.length} memor${d.memories.length === 1 ? "y" : "ies"} and ${media.length} photo${media.length === 1 ? "" : "s"}/video${media.length === 1 ? "" : "s"}.`;
+  } catch { status.textContent = "Couldn't pack the tapes on this phone."; }
+}
+async function jrUnpack(file) {
+  const status = document.getElementById("jr-pack-status");
+  status.textContent = "Unpacking…";
+  try {
+    const p = JSON.parse(await file.text());
+    if (!p || p.kind !== "life-and-trials" || !p.journey) throw new Error("not a tape pack");
+    for (const m of p.media || []) {
+      const blob = await (await fetch(m.data)).blob();
+      await jrMediaPut({ id: m.id, blob, type: m.type, mime: m.mime });
+    }
+    /* Merge, never replace: both phones may have recorded things the other
+       hasn't got, and unpacking shouldn't cost either of them anything. */
+    const d = jrLoad(), inc = p.journey;
+    let added = 0;
+    (inc.memories || []).forEach(m => {
+      const i = d.memories.findIndex(x => x.id === m.id);
+      if (i < 0) { d.memories.push(m); added++; }
+      else if (!d.memories[i].hisVersion && m.hisVersion) d.memories[i].hisVersion = m.hisVersion;
+    });
+    (inc.dadisms || []).forEach(q => { if (!d.dadisms.some(x => x.id === q.id)) d.dadisms.push(q); });
+    Object.entries(inc.years || {}).forEach(([y, meta]) => { d.years[y] = { ...meta, ...(d.years[y] || {}) }; });
+    const starts = [d.startYear, inc.startYear].map(Number).filter(Boolean);
+    if (starts.length) d.startYear = Math.min(...starts);
+    jrSave(d);
+    renderJourney();
+    document.getElementById("jr-pack-status").textContent = added ? `Unpacked ${added} new memor${added === 1 ? "y" : "ies"}.` : "Unpacked — nothing new on those tapes.";
+  } catch { status.textContent = "That file isn't a Life and Trials pack."; }
+}
+document.addEventListener("keydown", e => {
+  const view = document.getElementById("view-journey");
+  if (!view || !view.classList.contains("active") || !document.getElementById("jr-deck")) return;
+  if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (document.getElementById("jr-lb") && !document.getElementById("jr-lb").hidden) return;
+  const years = jrYears(jrLoad()), idx = years.indexOf(jrYear);
+  if (e.key === "ArrowLeft" && idx > 0) jrGo(years[idx - 1], "rew");
+  if (e.key === "ArrowRight" && idx < years.length - 1) jrGo(years[idx + 1], "ff");
+});
+
 /* ===================================== BOOT ===================================== */
 function renderAll() {
   const photo = loadPhoto();
@@ -3733,7 +4656,7 @@ function renderAll() {
   document.getElementById("strip-sub").textContent = `Hey ${profile.name} · career & travel plan`;
   const apName = document.getElementById("apName");
   if (apName && document.activeElement !== apName) apName.value = profile.name;
-  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderApply(); renderSkills(); renderToolkit(); renderProfile();
+  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderApply(); renderSkills(); renderToolkit(); renderJourney(); renderProfile();
 }
 renderNav();
 renderAll();

@@ -105,6 +105,10 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
+  /* Videos ask for byte ranges, and Safari won't play one answered with a
+     whole cached file — so ranged requests, and the Life and Trials media
+     folder generally, go straight to the network and are never cached. */
+  if (event.request.headers.has('range') || /\/journey\//.test(new URL(event.request.url).pathname)) return;
   /* Cache-first for everything else. The webfont CSS and font files are
      cross-origin but CORS-enabled, so they cache normally and the app keeps
      its typography offline; anything that comes back opaque or errored is
