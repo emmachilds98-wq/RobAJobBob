@@ -345,6 +345,9 @@
   .btn-mini .icon { width: 15px; height: 15px; }
 
   .photo-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .photo-row > div { min-width: 0; max-width: 100%; }
+  .photo-row input[type="file"] { max-width: 100%; }
+  .check-row label { min-width: 0; overflow-wrap: anywhere; }
   .photo-preview { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--coral-tint); color: var(--coral-ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; border: 1.5px solid var(--line); }
   .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -820,6 +823,215 @@
   :root[data-hc="1"] .topstrip::before { opacity: 1; }
   :root[data-hc="1"] .hero { background: var(--hero-bg-3); }
   :root[data-hc="1"] .progress > span { background: var(--coral); }
+
+  /* ===================== LIFE AND TRIALS =====================
+     A home-video archive: one VHS tape per year on a shelf, the year that's
+     playing pulled off it, and every memory a polaroid with a rubber stamp
+     saying who was being the dad that day — and how well it went. */
+  .jr-cam {
+    position: relative; overflow: hidden; z-index: 0;
+    background: linear-gradient(158deg, var(--hero-bg-2, var(--hero-bg)) 0%, var(--hero-bg) 52%, var(--hero-bg-3, var(--hero-bg)) 100%);
+    color: var(--hero-fg); border-radius: var(--radius-l); padding: 16px 20px 20px; box-shadow: var(--shadow-md);
+  }
+  /* scanlines — the whole joke of a camcorder viewfinder in one gradient */
+  .jr-cam::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px); }
+  .jr-cam-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--hero-fg-soft); margin-bottom: 12px; }
+  .jr-rec { display: inline-flex; align-items: center; gap: 6px; color: #FF7A6B; font-weight: 600; }
+  .jr-rec::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #FF4D3D; box-shadow: 0 0 10px #FF4D3D; animation: jr-blink 1.6s steps(1) infinite; }
+  @keyframes jr-blink { 50% { opacity: 0.15; } }
+  .jr-cam h2 { color: var(--hero-fg); font-size: 1.3rem; margin: 0 0 4px; font-variation-settings: "opsz" 120; }
+  .jr-cam .jr-quip { margin: 0 0 14px; color: var(--hero-fg-soft); font-size: 0.88rem; font-style: italic; max-width: 46ch; }
+  .jr-score { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font-weight: 650; font-size: 0.86rem; }
+  .jr-score b { font-family: var(--font-mono); font-size: 1.15rem; color: var(--hero-accent); }
+  .jr-bar { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); }
+  .jr-bar span { display: block; height: 100%; transition: width .5s cubic-bezier(.2,.9,.3,1.2); }
+  .jr-bar .rob { background: linear-gradient(90deg, #F2BC63, #EF7A45); }
+  .jr-bar .emma { background: linear-gradient(90deg, #7FC8B4, #4F9DD9); }
+  .jr-score-sub { font-size: 0.72rem; color: var(--hero-fg-soft); margin: 6px 0 0; text-align: center; font-family: var(--font-mono); letter-spacing: 0.04em; }
+  .jr-cam .hero-stats { margin-top: 14px; }
+  .jr-cam-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .jr-cam .btn.ghost { color: var(--hero-fg); border-color: rgba(255,255,255,0.32); background: rgba(255,255,255,0.07); }
+
+  .jr-setup { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  .jr-setup select { border: 1.5px solid var(--line); border-radius: var(--radius-s); padding: 9px 12px; background: var(--paper); color: var(--ink); }
+
+  /* ---- the shelf ---- */
+  .jr-shelf-wrap { position: relative; }
+  .jr-shelf { display: flex; gap: 9px; overflow-x: auto; padding: 14px 4px 10px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; border-bottom: 7px solid var(--line); border-radius: 0 0 6px 6px; }
+  .jr-spine {
+    --spine-c: var(--coral);
+    flex: none; width: 70px; height: 132px; border: none; border-radius: 5px; cursor: pointer; scroll-snap-align: center;
+    background: linear-gradient(90deg, #151a2c 0%, #2a3150 45%, #151a2c 100%); color: var(--hero-fg);
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 9px 6px 8px;
+    box-shadow: var(--shadow-sm); transition: transform .22s cubic-bezier(.2,.9,.3,1.4), box-shadow .2s ease; position: relative;
+  }
+  .jr-spine:nth-child(4n+2) { --spine-c: var(--mustard); }
+  .jr-spine:nth-child(4n+3) { --spine-c: var(--teal); }
+  .jr-spine:nth-child(4n+4) { --spine-c: var(--sky); }
+  .jr-spine .lbl { width: 100%; background: var(--paper-raised); color: var(--ink); border-radius: 3px; border-top: 5px solid var(--spine-c); padding: 5px 2px 6px; font-family: var(--font-display); font-weight: 750; font-size: 1rem; letter-spacing: -0.02em; line-height: 1; }
+  .jr-spine .nick { font-size: 0.58rem; line-height: 1.25; color: var(--hero-fg-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-align: center; flex: 1; font-style: italic; }
+  .jr-spine .cnt { font-family: var(--font-mono); font-size: 0.6rem; color: var(--hero-fg-soft); }
+  .jr-spine .cnt.has { color: var(--hero-accent); }
+  .jr-spine .trophy { position: absolute; top: -9px; right: -6px; font-size: 0.95rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+  .jr-spine.active { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 0 0 2.5px var(--coral), var(--shadow-md); }
+  @media (hover: hover) { .jr-spine:not(.active):hover { transform: translateY(-4px); } }
+  .jr-shelf-hint { font-size: 0.76rem; color: var(--ink-faint); margin: 8px 0 0; }
+
+  /* ---- the tape that's playing ---- */
+  .jr-transport { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .jr-tbtn { font-family: var(--font-mono); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.04em; border: 1.5px solid var(--line); background: var(--paper-raised); color: var(--ink); border-radius: 999px; padding: 8px 13px; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .jr-tbtn:disabled { opacity: 0.35; cursor: default; }
+  .jr-tbtn:not(:disabled):active { transform: scale(0.95); }
+  .jr-now { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--ink-faint); text-align: center; text-transform: uppercase; }
+
+  .jr-label { position: relative; overflow: hidden; background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 22px 16px 16px; box-shadow: var(--shadow-sm); }
+  .jr-label::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg, var(--coral) 0 33.3%, var(--mustard) 33.3% 66.6%, var(--teal) 66.6% 100%); }
+  .jr-label-top { display: flex; justify-content: space-between; gap: 10px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+  .jr-label-year { font-family: var(--font-display); font-size: 2.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.035em; margin: 6px 0 2px; font-variation-settings: "opsz" 144; }
+  .jr-label input.jr-nick { width: 100%; border: none; border-bottom: 1.5px dashed var(--line); border-radius: 0; background: transparent; font-family: var(--font-display); font-style: italic; color: var(--ink); padding: 4px 0 6px; }
+  .jr-label input.jr-nick:focus { outline: none; border-bottom-color: var(--coral); }
+  .jr-award { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.8rem; font-weight: 650; color: var(--ink-soft); }
+  .jr-award select { border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; background: var(--paper); color: var(--ink); font-weight: 600; }
+
+  .jr-deck.jr-rew .jr-label, .jr-deck.jr-rew .jr-mems, .jr-deck.jr-rew .jr-empty { animation: jr-in-left .38s cubic-bezier(.2,.9,.3,1.1); }
+  .jr-deck.jr-ff .jr-label, .jr-deck.jr-ff .jr-mems, .jr-deck.jr-ff .jr-empty { animation: jr-in-right .38s cubic-bezier(.2,.9,.3,1.1); }
+  @keyframes jr-in-left { from { opacity: 0; transform: translateX(-28px); filter: blur(2px); } }
+  @keyframes jr-in-right { from { opacity: 0; transform: translateX(28px); filter: blur(2px); } }
+
+  /* ---- memories: polaroids, a little crooked on purpose ---- */
+  .jr-mems { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+  [data-layout="web"] .jr-mems { grid-template-columns: 1fr 1fr; }
+  .jr-mem { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 6px; padding: 10px 10px 14px; box-shadow: var(--shadow-sm); transform: rotate(-0.7deg); transition: transform .2s ease, box-shadow .2s ease; }
+  .jr-mem:nth-child(even) { transform: rotate(0.6deg); }
+  @media (hover: hover) { .jr-mem:hover { transform: rotate(0deg) translateY(-2px); box-shadow: var(--shadow-md); } }
+  .jr-mem.note { background: repeating-linear-gradient(180deg, var(--paper-raised) 0 27px, var(--line) 27px 28px); padding-top: 14px; }
+  .jr-mem.flash { animation: jr-flash 1.6s ease; }
+  @keyframes jr-flash { 0%, 40% { box-shadow: 0 0 0 4px var(--mustard), var(--shadow-md); } }
+  .jr-media-main { position: relative; aspect-ratio: 4 / 3; background: var(--paper-sunk); border-radius: 3px; overflow: hidden; cursor: zoom-in; display: block; width: 100%; border: none; padding: 0; }
+  .jr-media-main img, .jr-media-main video, .jr-thumb img, .jr-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .jr-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .jr-play::before { content: "▶"; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 4px; background: rgba(10,14,26,0.62); color: #fff; font-size: 1.2rem; box-shadow: 0 0 0 2px rgba(255,255,255,0.7); }
+  .jr-thumb .jr-play::before { width: 22px; height: 22px; font-size: 0.6rem; padding-left: 2px; box-shadow: none; }
+  .jr-tc { position: absolute; left: 8px; bottom: 7px; font-family: var(--font-mono); font-size: 0.64rem; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); pointer-events: none; letter-spacing: 0.06em; }
+  .jr-thumbs { display: flex; gap: 6px; margin-top: 6px; overflow-x: auto; }
+  .jr-thumb { position: relative; flex: none; width: 54px; height: 54px; border-radius: 3px; overflow: hidden; background: var(--paper-sunk); border: none; padding: 0; cursor: zoom-in; }
+  .jr-mem-body { padding: 10px 4px 0; }
+  .jr-when { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; color: var(--ink-faint); text-transform: uppercase; }
+  .jr-mem h3 { font-size: 1.08rem; margin: 3px 0 6px; font-variation-settings: "opsz" 90; }
+  .jr-story { font-size: 0.88rem; color: var(--ink-soft); margin: 0; white-space: pre-line; line-height: 1.55; }
+  .jr-his { margin-top: 12px; border-left: 3px solid var(--sky); background: var(--sky-tint); padding: 8px 11px; border-radius: 0 8px 8px 0; }
+  .jr-his span { display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--sky-ink); margin-bottom: 2px; }
+  .jr-his p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); white-space: pre-line; }
+  .jr-stamps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .jr-stamp { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border: 2px solid currentColor; border-radius: 4px; outline: 1px solid currentColor; outline-offset: 2px; transform: rotate(-3deg); opacity: 0.88; color: var(--sky-ink); background: transparent; }
+  .jr-stamp + .jr-stamp { transform: rotate(2deg); }
+  .jr-stamp.good { color: var(--teal-ink); }
+  .jr-stamp.meant { color: var(--mustard-ink); }
+  .jr-stamp.bad { color: var(--coral-ink); }
+  .jr-mem-actions { display: flex; gap: 14px; margin-top: 12px; font-size: 0.78rem; }
+  .jr-mem-actions button { background: none; border: none; padding: 0; color: var(--ink-faint); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .jr-mem-actions .jr-src { color: var(--ink-faint); font-size: 0.72rem; margin-left: auto; }
+
+  .jr-empty { text-align: center; padding: 26px 18px; margin-top: 18px; border: 2px dashed var(--line); border-radius: var(--radius-m); color: var(--ink-soft); font-size: 0.88rem; }
+  .jr-empty .jr-static { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .jr-empty p { margin: 0 auto 12px; max-width: 38ch; }
+  .jr-record-row { display: flex; justify-content: center; margin-top: 18px; }
+
+  /* ---- the recording form ---- */
+  .jr-form { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; border-color: var(--coral); }
+  .jr-form h3 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin: 0; }
+  .jr-form h3 .jr-rec { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; }
+  .jr-pick { display: flex; flex-wrap: wrap; gap: 7px; }
+  .jr-pick .chip { white-space: normal; text-align: left; }
+  .jr-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+  .jr-prev { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--paper-sunk); border: 1px solid var(--line); }
+  .jr-prev img, .jr-prev video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .jr-prev button { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(10,14,26,0.7); color: #fff; font-size: 0.75rem; cursor: pointer; }
+  .jr-prev .jr-tag { position: absolute; left: 4px; bottom: 4px; font-size: 0.6rem; font-family: var(--font-mono); background: rgba(10,14,26,0.7); color: #fff; padding: 1px 5px; border-radius: 3px; }
+  .jr-file-btn { position: relative; overflow: hidden; align-self: flex-start; }
+  .jr-file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .jr-form .hint-line { font-size: 0.76rem; color: var(--ink-faint); margin: -4px 0 0; }
+
+  /* ---- dad-isms ---- */
+  .jr-quotes { display: flex; flex-direction: column; gap: 12px; }
+  .jr-quote { position: relative; align-self: flex-start; max-width: 92%; background: var(--paper-raised); border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; padding: 11px 38px 11px 15px; box-shadow: var(--shadow-sm); }
+  .jr-quote.emma { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: var(--teal-tint); border-color: var(--teal); }
+  .jr-quote.both { align-self: center; background: var(--mustard-tint); border-color: var(--mustard); border-radius: 18px; }
+  .jr-quote q { font-family: var(--font-display); font-style: italic; font-size: 0.98rem; quotes: "“" "”"; }
+  .jr-quote small { display: block; margin-top: 4px; font-size: 0.72rem; color: var(--ink-faint); font-weight: 600; }
+  .jr-quote button { position: absolute; top: 8px; right: 8px; border: none; background: none; color: var(--ink-faint); cursor: pointer; font-size: 0.8rem; }
+  .jr-quote-add { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+  @media (min-width: 420px) { .jr-quote-add { grid-template-columns: 1fr auto auto; } }
+  .jr-quote-add input, .jr-quote-add select { border: 1.5px solid var(--line); border-radius: var(--radius-s); padding: 10px 12px; background: var(--paper); color: var(--ink); }
+
+  /* ---- full-screen viewer ---- */
+  .jr-lb { position: fixed; inset: 0; z-index: 200; background: rgba(8,10,18,0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)); color: #FAF6EE; }
+  .jr-lb[hidden] { display: none; }
+  .jr-lb-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .jr-lb-stage img, .jr-lb-stage video { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #000; }
+  .jr-lb-cap { text-align: center; font-size: 0.86rem; max-width: 60ch; }
+  .jr-lb-cap strong { font-family: var(--font-display); font-size: 1.05rem; display: block; }
+  .jr-lb-bar { display: flex; gap: 10px; align-items: center; }
+  .jr-lb-bar button { border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #FAF6EE; border-radius: 999px; padding: 9px 15px; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer; }
+  .jr-lb-bar button:disabled { opacity: 0.3; }
+
+  :root[data-hc="1"] .jr-cam::before, :root[data-hc="1"] .jr-label::before { display: none; }
+  :root[data-hc="1"] .jr-cam { background: var(--hero-bg-3, var(--hero-bg)); }
+  :root[data-hc="1"] .jr-mem, :root[data-hc="1"] .jr-mem:nth-child(even), :root[data-hc="1"] .jr-stamp, :root[data-hc="1"] .jr-spine.active { transform: none; }
+  :root[data-hc="1"] .jr-mem.note { background: var(--paper-raised); }
+
+  /* ===================== folded tabs: the switcher at the top ===================== */
+  .subnav { display: flex; gap: 4px; padding: 4px; margin: 0 0 18px; background: var(--paper-sunk); border: 1px solid var(--line); border-radius: 999px; overflow-x: auto; }
+  .subnav-btn { flex: 1 0 auto; border: none; background: transparent; color: var(--ink-soft); font-weight: 650; font-size: 0.8rem; padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  @media (max-width: 380px) { .subnav-btn { padding: 7px 8px; font-size: 0.74rem; } }
+  .subnav-btn.active { background: var(--paper-raised); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+  /* ===================== Visas & dates ===================== */
+  .dl-row { display: flex; gap: 14px; align-items: flex-start; background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 12px 14px; box-shadow: var(--shadow-sm); }
+  .dl-row.next { border-color: var(--coral); box-shadow: 0 0 0 3px var(--coral-tint), var(--shadow-sm); }
+  .dl-when { flex: none; width: 62px; text-align: center; border-radius: 10px; background: var(--paper-sunk); padding: 6px 4px; border-top: 5px solid var(--coral); }
+  .dl-day { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1; }
+  .dl-mon { display: block; font-family: var(--font-mono); font-size: 0.62rem; color: var(--ink-faint); margin-top: 3px; text-transform: uppercase; }
+  .dl-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .dl-body strong { font-size: 0.92rem; line-height: 1.3; }
+  .dl-body span { font-size: 0.82rem; color: var(--ink-soft); }
+  .dl-body .dl-count { font-family: var(--font-mono); font-size: 0.7rem; color: var(--coral-ink); font-weight: 600; }
+  .cal-cta { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .cal-cta p { margin: 0; font-size: 0.8rem; color: var(--ink-faint); }
+  .cal-cta .btn .icon, .vg-start .icon { width: 16px; height: 16px; }
+
+  details.visa-guide { padding: 0; overflow: hidden; }
+  details.visa-guide summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; }
+  details.visa-guide summary::-webkit-details-marker { display: none; }
+  details.visa-guide summary > .icon { width: 18px; height: 18px; margin-left: auto; color: var(--ink-faint); transition: transform .2s ease; flex: none; }
+  details.visa-guide[open] summary > .icon { transform: rotate(90deg); }
+  .vg-flag { font-size: 1.6rem; line-height: 1; }
+  .vg-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .vg-title strong { font-family: var(--font-display); font-size: 1rem; }
+  .vg-title span { font-size: 0.76rem; color: var(--coral-ink); font-weight: 650; }
+  details.visa-guide > *:not(summary) { margin-left: 16px; margin-right: 16px; }
+  details.visa-guide > *:last-child { margin-bottom: 16px; }
+  .vg-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .vg-facts span { font-size: 0.74rem; font-weight: 650; padding: 4px 10px; border-radius: 999px; background: var(--teal-tint); color: var(--teal-ink); }
+  .vg-start { text-decoration: none; margin-bottom: 6px; }
+  .vg-steps { margin: 12px 0 0; padding-left: 22px; font-size: 0.87rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 9px; }
+  .vg-steps li::marker { font-family: var(--font-mono); font-weight: 600; color: var(--coral-ink); }
+  .vg-land { margin: 0; padding-left: 18px; font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 6px; }
+  .vg-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; }
+  .vg-links a, .bg-row a { color: var(--sky-ink); font-weight: 650; }
+  .bg-row p { margin: 0 0 6px; font-size: 0.86rem; color: var(--ink-soft); }
+  .bg-row a { font-size: 0.82rem; }
+
+  .cost-total { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cost-total > div { background: var(--paper-sunk); border-radius: var(--radius-s); padding: 10px 12px; }
+  .cost-total strong { display: block; font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -0.01em; }
+  .cost-ok { margin-top: 12px; font-size: 0.86rem; color: var(--ink-soft); background: var(--teal-tint); border-radius: var(--radius-s); padding: 10px 12px; }
+  .cost-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 0.85rem; }
+  .cost-line span { display: flex; flex-direction: column; color: var(--ink); }
+  .cost-line small { color: var(--ink-faint); font-size: 0.74rem; }
+  .cost-line b { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+  @media (max-width: 360px) { .cost-total { grid-template-columns: 1fr; } }
+  .home-dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -854,12 +1066,14 @@
       <section id="view-home" class="view active"></section>
       <section id="view-career" class="view"></section>
       <section id="view-roadmap" class="view"></section>
+      <section id="view-visas" class="view"></section>
       <section id="view-jobs" class="view"></section>
       <section id="view-apply" class="view"></section>
       <section id="view-skills" class="view"></section>
       <section id="view-toolkit" class="view"></section>
       <section id="view-profile" class="view"></section>
-      <p class="footnote"><span class="made-by">✈️ Graciously made by Emma for Rob</span> — so he can finally do what he said he would. Not official immigration or career advice. Verify visa details on the official sites before booking anything.</p>
+      <section id="view-journey" class="view"></section>
+      <p class="footnote"><span class="made-by">✈️ Graciously made by Emma for Rob</span> — so he can finally do what he said he would.</p>
     </main>
   </div>
 </div>
@@ -958,6 +1172,7 @@ const ICONS = {
   sparkle: '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
   copy: '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
   quote: '<svg class="icon" viewBox="0 0 24 24"><path d="M20 14.5A2.5 2.5 0 0 1 17.5 17H10l-4.5 3.2V17A2.5 2.5 0 0 1 4 14.5v-7A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5Z"/><path d="M8.5 9.2h7M8.5 12.4h4.5"/></svg>',
+  tape: '<svg class="icon" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><circle cx="8.5" cy="11" r="2"/><circle cx="15.5" cy="11" r="2"/><path d="M10.5 11h3M6.5 18.5l1.5-3.5h8l1.5 3.5"/></svg>',
   linkedin: '<svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7.5 10v6.5M7.5 7.2v.1M11.5 16.5V10M11.5 12.7c0-1.5 1-2.7 2.5-2.7s2.5 1.2 2.5 2.7v3.8" fill="none"/></svg>',
 };
 
@@ -1031,7 +1246,7 @@ const VISA_CUTOFF_AGE = 36;
    "checked N months ago" line, and a nudge once it's old enough to actually
    matter. Bump it whenever the numbers below are genuinely re-checked
    against the official sites, not just whenever the file is edited. */
-const FACTS_LAST_VERIFIED = "2026-08-01";
+const FACTS_LAST_VERIFIED = "2026-12-11";
 const FACTS_STALE_AFTER_MONTHS = 6;
 function factsAge() {
   const checked = new Date(FACTS_LAST_VERIFIED);
@@ -1058,7 +1273,7 @@ const EMPLOYMENT_HISTORY = [
     "Work on site in London and support colleagues there — setup, pack-down and hands-on help wherever the event needs it.",
     "Work across the supplier and cost side of event delivery — what is hired, what is bought, and what it costs to get it on site.",
   ] },
-  { id: "clucker", title: "Bartender & Server", company: "Cheeky Clucker", period: "Jul 2022 – present on your last CV", detail: "Led the bar on its own floor — regularly supervisor, often fully solo including closing, inside a busy high-street restaurant.", cv: [
+  { id: "clucker", title: "Bartender & Server", company: "Cheeky Clucker", period: "Jul 2022 – Jul 2024", detail: "Led the bar on its own floor — regularly supervisor, often fully solo including closing, inside a busy high-street restaurant.", cv: [
     "Ran the bar on its own floor entirely solo, including opening, closing and cash-up procedures, inside a busy high-street restaurant.",
     "Held supervisor responsibility on the bar — directing service and handling escalations at peak times.",
     "Resolved customer issues at the point they happened, with no supervisor on the floor to escalate to.",
@@ -1455,6 +1670,29 @@ const SKILL_STORIES = [
 function skillsForJob(jobId) {
   return SKILL_STORIES.filter(s => s.proof.some(p => p.job === jobId));
 }
+/* His own corrections to the work history above (a date, a job title, a
+   line of description), kept separately so the shipped version is always
+   there to go back to. Applied in place on load, so everything that reads
+   EMPLOYMENT_HISTORY — the Skills tab, the CV copy, this tab — sees them. */
+const EMPLOYMENT_HISTORY_ORIGINAL = EMPLOYMENT_HISTORY.map(h => ({ ...h }));
+const HISTORY_EDITABLE = ["title", "company", "period", "detail"];
+function loadHistoryEdits() { try { return JSON.parse(storeGet(K.historyEdits) || "{}"); } catch { return {}; } }
+function applyHistoryEdits() {
+  const edits = loadHistoryEdits();
+  EMPLOYMENT_HISTORY.forEach(h => {
+    const orig = EMPLOYMENT_HISTORY_ORIGINAL.find(o => o.id === h.id);
+    HISTORY_EDITABLE.forEach(f => { h[f] = (edits[h.id] && edits[h.id][f]) || orig[f]; });
+  });
+}
+function saveHistoryEdit(id, fields) {
+  const edits = loadHistoryEdits();
+  const orig = EMPLOYMENT_HISTORY_ORIGINAL.find(o => o.id === id);
+  const changed = {};
+  HISTORY_EDITABLE.forEach(f => { if (fields[f] && fields[f] !== orig[f]) changed[f] = fields[f]; });
+  if (Object.keys(changed).length) edits[id] = changed; else delete edits[id];
+  storeSet(K.historyEdits, JSON.stringify(edits));
+  applyHistoryEdits();
+}
 function jobById(id) { return EMPLOYMENT_HISTORY.find(h => h.id === id) || null; }
 function proofLabel(p) {
   if (p.label) return p.label;
@@ -1494,7 +1732,7 @@ const CAREER_CATEGORIES = [
 ];
 
 const VISA_DEFAULTS = {
-  australia: { label: "Australia — Working Holiday (417/462)", extendNote: "UK passport: since the 2024 UK–Australia trade deal, a 2nd and 3rd 417 visa (36 months total) need no specified work at all. Most other nationalities still need 6 months of regional work. Budget roughly AUD 650–1,000 per application — the charge has risen most years and each of the 2nd and 3rd applications is charged separately, so check the current figure on immi.homeaffairs.gov.au rather than budgeting from this." },
+  australia: { label: "Australia — Working Holiday (417/462)", extendNote: "UK passport: since the 2024 UK–Australia trade deal, a 2nd and 3rd 417 visa (36 months total) need no specified work at all. Most other nationalities still need 6 months of regional work. A first 417 was AUD 840 when last checked. The charge has gone up most years, and the 2nd and 3rd applications are each charged separately, so check the current figure on immi.homeaffairs.gov.au before budgeting. Processing takes around three months, so don't book flights until it's granted." },
   newzealand: { label: "New Zealand — Working Holiday", extendNote: "UK passport: apply for 12, 23, or up to 36 months total. Most others get a flat 12 months. ~15,000 UK places/year, from NZD 770." },
   canada: { label: "Canada — IEC Working Holiday", extendNote: "UK passport: up to 36 months across two participations (24 + 12), mixing Working Holiday / Young Professionals / Co-op streams. Most others get one 12-month entry. Pool-based, not guaranteed." },
 };
@@ -1576,10 +1814,14 @@ const K = {
   palette: PFX + "palette", lowlight: PFX + "lowlight", contrast: PFX + "contrast",
   bright: PFX + "bright", usePrevious: PFX + "use-previous", layout: PFX + "layout",
   applications: PFX + "applications", experience: PFX + "experience", customEvidence: PFX + "custom-evidence",
+  journey: PFX + "journey", historyEdits: PFX + "history-edits",
 };
 function storeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function storeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
 function storeRemove(k) { try { localStorage.removeItem(k); } catch {} }
+/* Rob's own corrections to the work history go on now that the storage
+   keys exist (calling it any earlier silently reads nothing). */
+applyHistoryEdits();
 
 function loadProfile() { try { return { ...DEFAULT_PROFILE, ...JSON.parse(storeGet(K.profile) || "{}") }; } catch { return { ...DEFAULT_PROFILE }; } }
 function saveProfile(p) { storeSet(K.profile, JSON.stringify(p)); }
@@ -1652,6 +1894,18 @@ function ageCapCutoffDate() {
   if (isNaN(b.getTime())) return null;
   return new Date(b.getFullYear() + VISA_CUTOFF_AGE, b.getMonth(), b.getDate());
 }
+/* The last day an application can actually go in. Australia closes at
+   midnight Australian Eastern time on the day *before* the 36th birthday —
+   which in August is about 3pm the same day in the UK — so "before your
+   birthday" really means "by the day before it", and earlier in that day than
+   it looks. Canada only needs the invitation out before the birthday, and New
+   Zealand assesses age on the day of application, but planning every leg off
+   Australia's stricter date costs a day and removes a trap. */
+function lastLodgeDay() {
+  const c = ageCapCutoffDate();
+  if (!c) return null;
+  return new Date(c.getFullYear(), c.getMonth(), c.getDate() - 1);
+}
 function fmtFullDate(d) { return d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); }
 function daysUntil(d) { return Math.ceil((d - new Date()) / (1000 * 60 * 60 * 24)); }
 
@@ -1688,7 +1942,7 @@ function legEligibility(phase, cutoff) {
   if (!cutoff || !phase.country) return null;
   if (phase.from < cutoff) return { level: "ok", lodgeBy: lodgeByDate(phase) };
   const latestUsableStart = addMonths(cutoff, FIRST_ENTRY_WINDOW_MONTHS);
-  return { level: phase.from < latestUsableStart ? "tight" : "blocked", lodgeBy: cutoff };
+  return { level: phase.from < latestUsableStart ? "tight" : "blocked", lodgeBy: new Date(cutoff.getFullYear(), cutoff.getMonth(), cutoff.getDate() - 1) };
 }
 /* Work the whole thing backwards: how late can the trip begin and still have
    the final country leg start before the cut-off? Everything upstream of that
@@ -1945,7 +2199,7 @@ applyLayout();
     markLayoutOn();
   });
 
-  /* name — shared with the You tab's profile.name */
+  /* name — shared with the About Rob tab's profile.name */
   const apName = document.getElementById("apName");
   apName.value = profile.name;
   apName.addEventListener("input", () => {
@@ -2070,15 +2324,17 @@ const TABS = [
   { key: "home", label: "Home", icon: ICONS.home },
   { key: "career", label: "Career", icon: ICONS.compass },
   { key: "roadmap", label: "Route", icon: ICONS.route },
-  { key: "jobs", label: "Jobs", icon: ICONS.ticket },
+  { key: "visas", label: "Visas & dates", icon: ICONS.flag, hidden: true, parent: "roadmap" },
+  { key: "jobs", label: "Jobs", icon: ICONS.ticket, hidden: true, parent: "roadmap" },
   { key: "apply", label: "Apply", icon: ICONS.send },
-  { key: "skills", label: "Skills", icon: ICONS.quote },
+  { key: "skills", label: "Skills", icon: ICONS.quote, hidden: true, parent: "apply" },
   { key: "toolkit", label: "Kit", icon: ICONS.check },
-  { key: "profile", label: "You", icon: ICONS.user },
+  { key: "profile", label: "About Rob", short: "About", icon: ICONS.user },
+  { key: "journey", label: "Life and Trials of Rob", short: "Trials", icon: ICONS.tape },
 ];
 function renderNav() {
-  document.getElementById("bottomnav-inner").innerHTML = TABS.map(t => `<button class="navbtn" data-tab="${t.key}">${t.icon}<span>${t.label}</span></button>`).join("");
-  document.getElementById("sidebarnav-inner").innerHTML = TABS.map(t => `<button class="sidenavbtn" data-tab="${t.key}">${t.icon}<span>${t.label}</span></button>`).join("");
+  document.getElementById("bottomnav-inner").innerHTML = TABS.filter(t => !t.hidden).map(t => `<button class="navbtn" data-tab="${t.key}" aria-label="${t.label}">${t.icon}<span>${t.short || t.label}</span></button>`).join("");
+  document.getElementById("sidebarnav-inner").innerHTML = TABS.filter(t => !t.hidden).map(t => `<button class="sidenavbtn" data-tab="${t.key}">${t.icon}<span>${t.label}</span></button>`).join("");
   document.querySelectorAll(".navbtn, .sidenavbtn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 }
 function switchTab(id, fromHistory) {
@@ -2089,10 +2345,12 @@ function switchTab(id, fromHistory) {
      unsaved draft state (a pasted job spec, an in-progress route edit) that
      a blanket re-render would wipe, so they're left alone here. */
   if (id === "home") renderHome();
+  if (id === "visas") renderVisas();
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.querySelectorAll(".navbtn, .sidenavbtn").forEach(b => b.classList.remove("active"));
   document.getElementById(`view-${id}`).classList.add("active");
-  document.querySelectorAll(`[data-tab="${id}"]`).forEach(b => b.classList.add("active"));
+  const navId = (TABS.find(t => t.key === id) || {}).parent || id;
+  document.querySelectorAll(`[data-tab="${navId}"]`).forEach(b => b.classList.add("active"));
   document.getElementById("main").scrollTo({ top: 0, behavior: "smooth" });
   window.scrollTo({ top: 0, behavior: "smooth" });
   /* Installed on a home screen there's no browser chrome to go back with, so
@@ -2108,6 +2366,381 @@ window.addEventListener("popstate", e => {
   const id = (e.state && e.state.tab) || (location.hash || "#home").slice(1);
   switchTab(id, true);
 });
+
+/* ===================================== VISAS & DATES =====================================
+   Everything Rob needs to actually *do* about the visas, in the order he'll
+   need it: the dates (with calendar reminders that go off well before each
+   one), what each application involves step by step with the official link to
+   start it, what it all roughly costs, and the paperwork on either side.
+   The dates come from the same route and deadline engine as the Route tab, so
+   changing the route changes them. */
+
+/* Rough conversion rates for the cost estimate only, early December 2026.
+   Good enough to size a budget, not to transfer money with. */
+const ROUGH_GBP = { AUD: 0.51, NZD: 0.45, CAD: 0.54 };
+const COST_FACTS = {
+  au417: { amount: 840, cur: "AUD" },          // first 417, Home Affairs, checked Dec 2026
+  auFunds: { amount: 5000, cur: "AUD" },       // "usually around AUD 5,000" to show at application
+  nzVisa: { amount: 770, cur: "NZD" },         // "from NZD 770", Immigration NZ
+  nzFundsPerMonth: { amount: 350, cur: "NZD" },
+  nzMedical: { amount: 300, cur: "GBP" },      // medical + chest X-ray for stays over 12 months (rough UK panel-clinic price)
+  caIec: { amount: 187.75 + 100 + 85, cur: "CAD" }, // IEC fee + open work permit holder fee + biometrics, IRCC fee list
+  caFunds: { amount: 2500, cur: "CAD" },
+  insurancePerMonth: { amount: 45, cur: "GBP" }, // long-stay working-holiday cover, rough
+  landingMin: { amount: 2000, cur: "GBP" },    // bond + first weeks before the first pay, per country
+};
+const ROUGH_FLIGHTS = {  // one-way, economy, booked ahead — rough
+  "uk-australia": 900, "uk-newzealand": 950, "uk-canada": 450,
+  "australia-newzealand": 220, "australia-canada": 1000, "newzealand-canada": 1000,
+};
+function toGbp(x) { return x.cur === "GBP" ? x.amount : x.amount * ROUGH_GBP[x.cur]; }
+function flightCost(a, b) { return ROUGH_FLIGHTS[`${a}-${b}`] || ROUGH_FLIGHTS[`${b}-${a}`] || 800; }
+function roundTo(n, step) { return Math.round(n / step) * step; }
+function gbp(n) { return "£" + Math.round(n).toLocaleString("en-GB"); }
+
+function tripCost() {
+  const built = computeRoadmap(profile.travelStartDate || undefined);
+  const legs = built.filter(p => p.country);
+  const countries = [];
+  legs.forEach(l => { if (!countries.includes(l.country)) countries.push(l.country); });
+  const monthsIn = c => legs.filter(l => l.country === c).reduce((s, l) => s + l.months, 0);
+  const lines = [];
+  /* visas */
+  const auVisas = legs.filter(l => l.country === "australia").reduce((n, l) => n + (l.monthsKey === "australia_ext" ? Math.max(1, Math.round(l.months / 12)) : 1), 0);
+  if (auVisas) lines.push({ group: "Visas", label: `Australia 417 × ${auVisas}`, gbp: toGbp(COST_FACTS.au417) * auVisas, note: `AUD ${COST_FACTS.au417.amount} each` });
+  if (countries.includes("newzealand")) {
+    lines.push({ group: "Visas", label: "New Zealand working holiday", gbp: toGbp(COST_FACTS.nzVisa), note: `from NZD ${COST_FACTS.nzVisa.amount}` });
+    if (monthsIn("newzealand") > 12) lines.push({ group: "Visas", label: "NZ medical & chest X-ray", gbp: COST_FACTS.nzMedical.amount, note: "needed for stays over 12 months" });
+  }
+  if (countries.includes("canada")) {
+    const parts = monthsIn("canada") > 24 ? 2 : 1;
+    lines.push({ group: "Visas", label: `Canada IEC${parts > 1 ? " × 2" : ""}`, gbp: toGbp(COST_FACTS.caIec) * parts, note: "IEC + work permit + biometrics fees" });
+  }
+  /* flights: home → each country in order → home */
+  const stops = ["uk", ...countries, "uk"];
+  let flights = 0;
+  for (let i = 0; i < stops.length - 1; i++) flights += flightCost(stops[i], stops[i + 1]);
+  lines.push({ group: "Getting there", label: `${stops.length - 1} flights, there and home`, gbp: flights, note: "one-way, booked ahead" });
+  const totalMonths = legs.reduce((s, l) => s + l.months, 0);
+  lines.push({ group: "Getting there", label: `Travel insurance, ${totalMonths} months`, gbp: COST_FACTS.insurancePerMonth.amount * totalMonths, note: "long-stay working-holiday cover" });
+  /* landing money: the bigger of what each visa wants to see and a sensible
+     floor for a bond and the weeks before the first pay */
+  const landing = {
+    australia: Math.max(toGbp(COST_FACTS.auFunds), COST_FACTS.landingMin.amount),
+    newzealand: Math.max(toGbp(COST_FACTS.nzFundsPerMonth) * Math.min(monthsIn("newzealand") || 12, 36), COST_FACTS.landingMin.amount),
+    canada: Math.max(toGbp(COST_FACTS.caFunds), COST_FACTS.landingMin.amount),
+  };
+  countries.forEach(c => lines.push({ group: "Landing money", label: `${COUNTRY_META[c].short}: to land with`, gbp: landing[c], note: c === "australia" ? "visa expects ~AUD 5,000" : c === "newzealand" ? "visa expects NZD 350 a month" : "visa expects CAD 2,500" }));
+  const total = lines.reduce((s, l) => s + l.gbp, 0);
+  /* What actually has to be in the bank before leaving: only the first
+     country — he's working the whole time, so later landing money and
+     later fees can come out of what he earns there. */
+  const first = countries[0];
+  const upfront = first ? (lines.filter(l => l.group === "Visas" && l.label.toLowerCase().startsWith(COUNTRY_META[first].short.toLowerCase().slice(0, 6))).reduce((s, l) => s + l.gbp, 0)
+    + flightCost("uk", first) + COST_FACTS.insurancePerMonth.amount * 12 + landing[first]) : 0;
+  return { lines, total, low: roundTo(total * 0.85, 500), high: roundTo(total * 1.2, 500), upfront: roundTo(upfront * 1.1, 250), first };
+}
+
+/* ---------- the dates ---------- */
+function routeDeadlines() {
+  const startVal = profile.travelStartDate || "";
+  const cutoff = ageCapCutoffDate();
+  /* No start date yet: plan backwards from the latest start that still fits,
+     so every date here is a genuine "no later than" — never a date worked
+     out as if he left today, which would quietly drop ones already passed. */
+  const latest = latestViableStart(computeRoadmap(startVal || undefined), cutoff);
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const built = computeRoadmap(startVal || (latest ? ymd(latest.date) : undefined));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const out = [];
+  const firstLeg = built.find(b => b.country);
+  if (!startVal && latest) out.push({ key: "start-by", date: latest.date, emoji: "🛫", title: "Latest day to start the trip", what: `Start any later and ${(COUNTRY_META[latest.leg.country] || {}).short || "the last country"} no longer fits before the age cut-off. Set a real start date on the Route tab once it's decided.` });
+  if (startVal && firstLeg) out.push({ key: "start", date: firstLeg.from, emoji: "🛫", title: "The trip starts", what: "Flights booked, P85 sent to HMRC, insurance live." });
+  built.forEach(phase => {
+    if (!phase.country) return;
+    const elig = legEligibility(phase, cutoff);
+    if (!elig || elig.level === "blocked") return;
+    let date = elig.lodgeBy, extra = "";
+    if (phase.country === "newzealand" && firstLeg && firstLeg !== phase) {
+      const awayLimit = addMonths(firstLeg.from, 24);
+      if (awayLimit < date) { date = awayLimit; extra = " Two years after leaving the UK, so it's New Zealand's 'normally live in the UK' rule that sets this date, not your age."; }
+    }
+    if (phase.country === "canada" && cutoff) {
+      const safe = addMonths(cutoff, -6);
+      if (safe < date) { date = safe; extra = " Six months before your 36th birthday, because an invitation can take a few rounds to arrive and it has to come before then."; }
+    }
+    const t = phase.country === "australia" && phase.monthsKey === "australia_ext"
+      ? { emoji: "🇦🇺", title: "Apply for your next Australia 417", what: "In ImmiAccount, before the current one runs out. UK passport: no farm work and no registration needed." }
+      : phase.country === "australia" ? { emoji: "🇦🇺", title: "Apply for the Australia working holiday visa (417)", what: "Online in ImmiAccount, from the UK. Takes around 3 months — don't book flights until it's granted." }
+      : phase.country === "newzealand" ? { emoji: "🇳🇿", title: "Apply for the New Zealand working holiday visa", what: "Online. Pick 12, 23 or 36 months. Then arrive within 12 months of it being issued." }
+      : { emoji: "🇨🇦", title: "Get your Canada IEC profile into the pool", what: "Invitations come in rounds, so the earlier the better. You must be invited before your 36th birthday." };
+    const byLatest = !startVal ? " This is the latest it can be if you leave on the last possible day — leave earlier and it comes forward." : "";
+    out.push({ key: `lodge-${phase.monthsKey || phase.country}`, date, emoji: t.emoji, title: t.title, what: t.what + extra + byLatest });
+  });
+  const last = lastLodgeDay();
+  if (last) out.push({ key: "last-day", date: last, emoji: "🎂", title: "LAST DAY to apply for any working holiday visa", what: "Australia closes at midnight Australian time tonight (about 3pm UK time). Turning 36 tomorrow ends eligibility for all three." });
+  return out.filter(d => d.date >= today).sort((a, b) => a.date - b.date);
+}
+
+function icsEscape(t) { return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function icsFold(line) {
+  const out = []; let s = line;
+  while (s.length > 74) { out.push(s.slice(0, 74)); s = " " + s.slice(74); }
+  out.push(s);
+  return out.join("\r\n");
+}
+function icsDay(d) { return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; }
+/* Each deadline becomes an all-day event that alerts 30 days and 7 days
+   before (at 9am), plus a separate "3 months to go" heads-up event with its
+   own alert — so there are three nudges on the phone before every date, and
+   the first one comes with time to actually do something about it. */
+function buildIcs(deadlines) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const url = location.href.split("#")[0] + "#visas";
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RobAJobBob//Travel deadlines//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Rob's travel deadlines"];
+  const alarm = (trigger, text) => ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEscape(text)}`, `TRIGGER:${trigger}`, "END:VALARM"];
+  deadlines.forEach(d => {
+    const next = new Date(d.date.getFullYear(), d.date.getMonth(), d.date.getDate() + 1);
+    L.push("BEGIN:VEVENT", `UID:robajobbob-${d.key}@robajobbob`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${icsDay(d.date)}`, `DTEND;VALUE=DATE:${icsDay(next)}`,
+      `SUMMARY:${icsEscape(`${d.emoji} ${d.title}`)}`, `DESCRIPTION:${icsEscape(`${d.what}\n\nStep by step: ${url}`)}`, `URL:${url}`,
+      ...alarm("-P29DT15H", `30 days to go: ${d.title}`), ...alarm("-P6DT15H", `1 week to go: ${d.title}`), "END:VEVENT");
+    const heads = new Date(d.date.getFullYear(), d.date.getMonth() - 3, d.date.getDate());
+    if (heads > new Date()) {
+      const hn = new Date(heads.getFullYear(), heads.getMonth(), heads.getDate() + 1);
+      L.push("BEGIN:VEVENT", `UID:robajobbob-${d.key}-heads-up@robajobbob`, `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${icsDay(heads)}`, `DTEND;VALUE=DATE:${icsDay(hn)}`,
+        `SUMMARY:${icsEscape(`⏳ 3 months to go: ${d.title}`)}`, `DESCRIPTION:${icsEscape(`Due ${fmtFullDate(d.date)}. ${d.what}\n\nStep by step: ${url}`)}`, `URL:${url}`,
+        ...alarm("PT9H", `3 months to go: ${d.title}`), "END:VEVENT");
+    }
+  });
+  L.push("END:VCALENDAR");
+  return L.map(icsFold).join("\r\n") + "\r\n";
+}
+function addDeadlinesToCalendar() {
+  const deadlines = routeDeadlines();
+  if (!deadlines.length) { toast("No upcoming dates to add"); return; }
+  const ics = buildIcs(deadlines);
+  /* On an iPhone, opening the calendar file (rather than downloading it)
+     is what brings up "Add All" in Calendar; a download just lands in Files. */
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isIOS) { location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); return; }
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "rob-travel-deadlines.ics";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 200);
+  toast("Calendar file ready — open it to add the dates");
+}
+
+/* ---------- the step-by-step guides ---------- */
+const VISA_GUIDES = [
+  {
+    country: "australia", flag: "🇦🇺", name: "Australia — Working Holiday visa (417)",
+    start: { label: "Start the application (ImmiAccount)", url: "https://online.immi.gov.au/lusc/login" },
+    facts: ["Ages 18–35 for UK passports", "12 months, then a 2nd and 3rd year", "AUD 840 (first visa)", "~3 months to process"],
+    steps: [
+      "Make an <strong>ImmiAccount</strong> and apply online — you have to be <strong>outside Australia</strong> when you apply for the first one.",
+      "Have ready: your passport, and proof of <strong>about AUD 5,000</strong> (bank statements) plus enough for a flight out.",
+      "Pay the fee (AUD 840 when last checked) and submit. Then wait — it's <strong>around three months</strong>. <strong>Don't book flights until it's granted.</strong>",
+      "Once granted you have <strong>12 months to arrive</strong>. The 12 months on the visa start when you land.",
+      "2nd and 3rd years: with a UK passport there's <strong>no farm work</strong> and <strong>no registration or invitation</strong> needed (the new invitation system from 1 March 2027 doesn't apply to UK passports). Apply in ImmiAccount before the current one runs out.",
+    ],
+    land: ["Get a <strong>Tax File Number</strong> online — it's free and takes a few minutes once you're in Australia. Without one you're taxed at the top rate.", "On your first day at any job, fill in the TFN declaration and tick the <strong>working holiday maker</strong> box.", "Employers pay into a <strong>super</strong> (pension) fund for you — you can claim it back when you leave Australia."],
+    links: [
+      { label: "First Working Holiday visa (official)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/first-working-holiday-417" },
+      { label: "Second year (official)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/second-working-holiday-417" },
+      { label: "UK passport arrangements", url: "https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news/arrangements-uk-passport-holders" },
+      { label: "Apply for a Tax File Number", url: "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/foreign-passport-holders-permanent-migrants-and-temporary-visitors-tfn-application" },
+      { label: "Tax for working holiday makers", url: "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/working-holiday-makers" },
+    ],
+  },
+  {
+    country: "newzealand", flag: "🇳🇿", name: "New Zealand — UK Working Holiday visa",
+    start: { label: "Start the application", url: "https://onlineservices.immigration.govt.nz/?WHS" },
+    facts: ["Ages 18–35", "12, 23 or 36 months", "From NZD 770", "80% decided within 4 weeks"],
+    steps: [
+      "Apply online and <strong>choose the length</strong>: 12, 23 or 36 months. Asking for the longer one now saves a second application later.",
+      "Longer than 12 months means a <strong>medical and chest X-ray</strong> at an approved clinic. 24 months or more in total also needs a <strong>police certificate</strong> (from ACRO in the UK).",
+      "Have ready: a passport valid <strong>3 months beyond</strong> the visa, <strong>NZD 350 for every month</strong> of the stay, a ticket out or the money for one, and proof you <strong>normally live in the UK</strong>.",
+      "That last one matters: you <strong>can't have been away from the UK for more than 2 years</strong> when you apply — so apply before your second year abroad is up.",
+      "Once it's issued you have <strong>12 months to arrive</strong>, and it can't be delayed or cancelled — so don't apply too early either.",
+    ],
+    land: ["Get an <strong>IRD number</strong> (New Zealand's tax number) before your first pay.", "You can work any temporary job, but not a permanent one."],
+    links: [
+      { label: "UK Working Holiday visa (official)", url: "https://www.immigration.govt.nz/visas/united-kingdom-working-holiday-visa/" },
+      { label: "Get an IRD number", url: "https://www.ird.govt.nz/managing-my-tax/ird-numbers" },
+      { label: "UK police certificate (ACRO)", url: "https://www.acro.police.uk/" },
+    ],
+  },
+  {
+    country: "canada", flag: "🇨🇦", name: "Canada — IEC Working Holiday",
+    start: { label: "Start with International Experience Canada", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec.html" },
+    facts: ["Ages 18–35", "24 months, then a 2nd go of 12", "About CAD 373 in fees", "Invitations come in rounds"],
+    steps: [
+      "Make an <strong>IRCC account</strong>, check you're eligible, and submit a <strong>profile into the Working Holiday pool</strong>. Do this early — invitations are drawn in rounds and aren't guaranteed.",
+      "Wait for an <strong>Invitation to Apply</strong>. You have to be <strong>invited before your 36th birthday</strong> — after that you can still finish applying.",
+      "Once you accept it, you have <strong>exactly 20 days</strong> to submit the work permit application (the deadline is in UTC, not UK time).",
+      "You'll need: a <strong>police certificate from every country you've lived in for 6+ months in a row</strong> since you were 18 — the UK, and Australia and New Zealand too if you've been there that long. Plus your CV, a photo, proof of <strong>CAD 2,500</strong>, and <strong>biometrics</strong> (fingerprints and photo at a centre).",
+      "Fees: IEC CAD 187.75 + open work permit CAD 100 + biometrics CAD 85.",
+      "When it's approved you get a <strong>Port of Entry letter</strong>. Buy <strong>health insurance for the whole stay</strong> after that — your work permit is cut short to whenever the insurance ends.",
+    ],
+    land: ["Show the Port of Entry letter at the airport — the work permit is issued there.", "Apply for a <strong>SIN</strong> (Social Insurance Number) — online is fastest, and you can start work as soon as you've applied."],
+    links: [
+      { label: "IEC: who can apply (pick United Kingdom)", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility/eligibility-by-country.html" },
+      { label: "How the pools work", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/pools.html" },
+      { label: "Submit the work permit application", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/apply-work-permit.html" },
+      { label: "Current fees (IRCC fee list)", url: "https://ircc.canada.ca/english/information/fees/fees.asp" },
+      { label: "SIN for temporary residents", url: "https://www.canada.ca/en/employment-social-development/services/sin/temporary-residents.html" },
+    ],
+  },
+];
+const BEFORE_YOU_GO = [
+  { html: "<strong>Check your passport's expiry date.</strong> A Canadian work permit can't last longer than the passport, and New Zealand wants it valid 3 months past the visa. If it runs out partway through five years, renew it before you go.", link: { label: "Renew a UK passport", url: "https://www.gov.uk/renew-adult-passport" } },
+  { html: "<strong>Get a UK police certificate</strong> when Canada (or a 24-month+ New Zealand stay) asks for one — ACRO issues it.", link: { label: "ACRO police certificates", url: "https://www.acro.police.uk/" } },
+  { html: "<strong>Tell HMRC you're leaving</strong> with a P85, so your UK tax is settled properly (and any overpaid tax comes back).", link: { label: "P85: leaving the UK", url: "https://www.gov.uk/government/publications/income-tax-leaving-the-uk-getting-your-tax-right-p85" } },
+  { html: "<strong>Think about voluntary National Insurance</strong> for the years away, so they still count toward your State Pension.", link: { label: "Voluntary NI contributions", url: "https://www.gov.uk/voluntary-national-insurance-contributions" } },
+];
+
+let visasOpen = null;
+function renderVisas() {
+  const el = document.getElementById("view-visas");
+  if (!el) return;
+  const deadlines = routeDeadlines();
+  const cost = tripCost();
+  const saved = profile.savingsAmount || 0;
+  const startVal = profile.travelStartDate || "";
+  const order = (profile.countryOrder || DEFAULT_PROFILE.countryOrder);
+  const guides = order.map(c => VISA_GUIDES.find(g => g.country === c)).filter(Boolean);
+  if (visasOpen === null) visasOpen = guides[0] ? guides[0].country : null;
+  const groups = ["Visas", "Getting there", "Landing money"];
+  el.innerHTML = `
+    ${subnav("visas")}
+    <div class="eyebrow">${ICONS.flag} Doing the paperwork</div>
+    <h1 class="page-title">Visas &amp; dates</h1>
+    <p class="page-lede">Every date that matters, what to do for each visa step by step, and roughly what it all costs. One tap puts the dates in your phone's calendar with reminders well before each one.</p>
+
+    <section>
+      <div class="section-head"><h2>Your dates</h2></div>
+      ${!startVal ? `<p class="save-note" style="margin:0 0 10px;">No start date set yet, so each date is the <strong>latest</strong> that step can happen. Once the start date's decided, set it on the <strong>Route</strong> tab and add them to the calendar again — the dates come forward.</p>` : ""}
+      <div class="stack" style="gap:10px;">
+        ${deadlines.map((d, i) => {
+          const days = daysUntil(d.date);
+          return `<div class="dl-row ${i === 0 ? "next" : ""}">
+            <div class="dl-when"><span class="dl-day">${d.date.getDate()}</span><span class="dl-mon">${d.date.toLocaleDateString(undefined, { month: "short" })} ${d.date.getFullYear()}</span></div>
+            <div class="dl-body"><strong>${d.emoji} ${esc(d.title)}</strong><span>${esc(d.what)}</span><span class="dl-count">${days <= 0 ? "Today" : days === 1 ? "Tomorrow" : `${days.toLocaleString()} days away`}${i === 0 ? " · next up" : ""}</span></div>
+          </div>`;
+        }).join("") || `<p class="save-note">No upcoming dates — check the Route tab.</p>`}
+      </div>
+      <div class="cal-cta">
+        <button class="btn" id="cal-add">${ICONS.calendar} Add all ${deadlines.length} to my calendar</button>
+        <p>Each one goes in with alerts <strong>30 days</strong> and <strong>1 week</strong> before, plus a <strong>3-months-to-go</strong> heads-up — so nothing creeps up. If the route changes, tap it again.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>How to apply, step by step</h2></div>
+      <p class="page-lede" style="margin-bottom:12px;">In the order you'll need them. Each one starts with the official link — always apply on the government site itself, never through a paid "visa service".</p>
+      <div class="stack">
+        ${guides.map(g => {
+          const dl = deadlines.find(d => d.emoji === g.flag);
+          return `
+          <details class="card visa-guide" data-guide="${g.country}" ${visasOpen === g.country ? "open" : ""}>
+            <summary>
+              <span class="vg-flag">${g.flag}</span>
+              <span class="vg-title"><strong>${esc(g.name)}</strong>${dl ? `<span>Apply by ${fmtFullDate(dl.date)}</span>` : ""}</span>
+              ${ICONS.chevron}
+            </summary>
+            <div class="vg-facts">${g.facts.map(f => `<span>${esc(f)}</span>`).join("")}</div>
+            <a class="btn vg-start" href="${g.start.url}" target="_blank" rel="noopener">${esc(g.start.label)} ${ICONS.arrowRight}</a>
+            <ol class="vg-steps">${g.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+            <p class="proof-label" style="margin-top:14px;">Once you land</p>
+            <ul class="vg-land">${g.land.map(s => `<li>${s}</li>`).join("")}</ul>
+            <p class="proof-label" style="margin-top:14px;">Official links</p>
+            <div class="vg-links">${g.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
+          </details>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Before you leave the UK</h2></div>
+      <div class="stack" style="gap:10px;">
+        ${BEFORE_YOU_GO.map(b => `<div class="card bg-row"><p>${b.html}</p><a href="${b.link.url}" target="_blank" rel="noopener">${esc(b.link.label)} ↗</a></div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Roughly what it costs</h2></div>
+      <div class="card cost-card">
+        <div class="cost-total">
+          <div><span class="proof-label">The whole route, if nothing were earned</span><strong>${gbp(cost.low)}–${gbp(cost.high)}</strong></div>
+          <div><span class="proof-label">Needed before leaving</span><strong>~${gbp(cost.upfront)}</strong></div>
+        </div>
+        <div class="cost-ok">${saved
+          ? (saved >= cost.upfront
+              ? `✅ <strong>Covered.</strong> ${gbp(saved)} put aside comfortably covers getting to ${esc(COUNTRY_META[cost.first].short)} and set up${saved >= cost.high ? " — and the whole route on top, without earning a penny" : ""}.`
+              : `⚠️ ${gbp(saved)} put aside — about ${gbp(cost.upfront - saved)} short of the before-you-leave figure.`)
+          : `✅ <strong>Already saved.</strong> ${profile.savingsNote && profile.savingsNote !== "Savings already in place" ? esc(profile.savingsNote) + ". " : ""}You'll be working the whole way round, so only the first country really has to come out of savings — after that, wages pay for the next leg.`}</div>
+        ${groups.map(gname => `
+          <p class="proof-label" style="margin-top:14px;">${gname}</p>
+          ${cost.lines.filter(l => l.group === gname).map(l => `<div class="cost-line"><span>${esc(l.label)}<small>${esc(l.note)}</small></span><b>${gbp(l.gbp)}</b></div>`).join("")}`).join("")}
+        <p class="save-note" style="margin-top:12px;">Built from the official fees and funds rules (checked ${fmtFullDate(new Date(FACTS_LAST_VERIFIED))}), rough flight and insurance prices, and rough exchange rates. "Landing money" is what each visa wants to see in your account, and what covers a rent bond and the weeks before your first pay. It isn't spent on the visa. Set an exact savings figure on the <strong>About Rob</strong> tab to check it against.</p>
+      </div>
+    </section>
+  `;
+  document.getElementById("cal-add").addEventListener("click", addDeadlinesToCalendar);
+  el.querySelectorAll("details.visa-guide").forEach(d => d.addEventListener("toggle", () => { if (d.open) visasOpen = d.dataset.guide; }));
+}
+
+/* ---------- folded tabs ----------
+   Nine tabs didn't fit a phone. Jobs and Visas now live inside Route, and
+   Skills inside Apply, reached from a switcher at the top of each — the
+   old #jobs / #skills links still work. */
+const SUBNAV = [
+  [["roadmap", "🗺️ Route"], ["visas", "🛂 Visas & dates"], ["jobs", "🎟️ Casual jobs"]],
+  [["apply", "📨 Check an ad"], ["skills", "🗣️ How to say it"]],
+];
+function subnav(key) {
+  const group = SUBNAV.find(g => g.some(([k]) => k === key));
+  if (!group) return "";
+  return `<div class="subnav" role="tablist">${group.map(([k, l]) => `<button class="subnav-btn ${k === key ? "active" : ""}" role="tab" aria-selected="${k === key}" data-goto-sub="${k}">${l}</button>`).join("")}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-goto-sub]");
+  if (b) { e.preventDefault(); switchTab(b.dataset.gotoSub); }
+});
+
+/* What changes about a CV in each country. Kept short on purpose: the
+   right-to-work line is the bit that actually gets him hired. */
+const ABROAD_CV_TIPS = [
+  { flag: "🇦🇺", label: "Australia — a \"resume\"",
+    line: "Working Holiday visa (subclass 417) — full work rights until [visa end date]. Available immediately.",
+    tips: [
+      "2 pages, no photo, no date of birth — that's normal there, not rude.",
+      "Get an Australian mobile number and put it at the top; a UK number gets skipped.",
+      "Bar work needs an <strong>RSA</strong> (Responsible Service of Alcohol) certificate for that state — a few hours online, do it in the first week.",
+      "You can only work 6 months for any one employer on this visa, so don't be thrown when they ask.",
+      "Two referees with phone numbers — Bespoke Events London and Cheeky Clucker managers. Tell them an Aussie might ring at 2am their time.",
+      "Pay goes into an Australian bank account, and they'll ask for your <strong>TFN</strong> (tax file number) on day one — it's free, see Visas &amp; dates.",
+    ] },
+  { flag: "🇳🇿", label: "New Zealand — a \"CV\"",
+    line: "Working Holiday visa — open work rights until [visa end date]. Available immediately.",
+    tips: [
+      "2 pages, no photo, no date of birth. Kiwi managers like it plain and friendly.",
+      "NZ mobile number at the top, and an NZ bank account for pay.",
+      "They'll need your <strong>IRD number</strong> (tax number) — apply online once you've landed.",
+      "Running a bar there? The duty manager licence starts with a short <strong>LCQ</strong> course. Bartending doesn't need it.",
+    ] },
+  { flag: "🇨🇦", label: "Canada — a \"résumé\"",
+    line: "Open work permit (IEC Working Holiday) — valid until [permit end date]. Available immediately.",
+    tips: [
+      "1–2 pages, no photo, no date of birth, and never put your SIN on it.",
+      "Bar work needs the province's alcohol course: <strong>Serving It Right</strong> in BC, <strong>Smart Serve</strong> in Ontario. Both online.",
+      "Apply for your <strong>SIN</strong> (Social Insurance Number) straight away — you can start work once you've applied.",
+      "Canadians expect a short cover letter more than the UK does. The Apply tool above gives you the lines.",
+    ] },
+];
 
 /* ===================================== HOME ===================================== */
 function renderHome() {
@@ -2170,7 +2803,12 @@ function renderHome() {
         ${ICONS.cake}
         <div>
           <h3>Timing is the thing to get right</h3>
-          <p>UK working-holiday eligibility runs right through age 35 on all three — Australia, New Zealand and Canada — so the real cut-off is your 36th birthday, not your 35th${cutoff ? `: <strong>${fmtFullDate(cutoff)}</strong>, ${cutoffDays.toLocaleString()} days away, when you're ${currentAge()} now` : ""}. Every application has to be lodged before then, not finished by then.${latest ? ` And working backwards from the route as it currently stands, the trip itself has to start by <strong>${fmtFullDate(latest.date)}</strong> for ${esc(COUNTRY_META[latest.leg.country] ? COUNTRY_META[latest.leg.country].short : latest.leg.title)} to still fit.` : ""} The <strong>Route</strong> tab has the leg-by-leg version.</p>
+          <p>UK working-holiday eligibility runs right through age 35 on all three — Australia, New Zealand and Canada — so the real cut-off is your 36th birthday, not your 35th${cutoff ? `: <strong>${fmtFullDate(cutoff)}</strong>, ${cutoffDays.toLocaleString()} days away, when you're ${currentAge()} now` : ""}. Every application has to be lodged before then, not finished by then${cutoff ? ` — and Australia's actually closes the day before, so treat <strong>${fmtFullDate(lastLodgeDay())}</strong> as the last day` : ""}.${latest ? ` And working backwards from the route as it currently stands, the trip itself has to start by <strong>${fmtFullDate(latest.date)}</strong> for ${esc(COUNTRY_META[latest.leg.country] ? COUNTRY_META[latest.leg.country].short : latest.leg.title)} to still fit.` : ""} The <strong>Route</strong> tab has the leg-by-leg version.</p>
+          ${(() => { const nx = routeDeadlines()[0]; return nx ? `<p style="margin-top:8px;"><strong>Next up:</strong> ${nx.emoji} ${esc(nx.title)} — ${fmtFullDate(nx.date)}.</p>` : ""; })()}
+          <div class="home-dl">
+            <button class="btn small" id="home-cal">${ICONS.calendar} Put the dates in my calendar</button>
+            <button class="btn ghost small" data-goto="visas">How to apply ${ICONS.arrowRight}</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2191,10 +2829,12 @@ function renderHome() {
       <div class="nav-grid">
         <button class="nav-card acc-coral" data-goto="career"><span class="tile">${ICONS.compass}</span><strong>Career Compass</strong><span>${CAREER_PATHS.length} real paths from here</span></button>
         <button class="nav-card acc-teal" data-goto="roadmap"><span class="tile">${ICONS.route}</span><strong>Travel Route</strong><span>5 years, visa-checked</span></button>
+        <button class="nav-card acc-sky" data-goto="visas"><span class="tile">${ICONS.flag}</span><strong>Visas &amp; Dates</strong><span>Step by step, plus calendar alerts</span></button>
         <button class="nav-card acc-mustard" data-goto="jobs"><span class="tile">${ICONS.ticket}</span><strong>Casual Jobs</strong><span>What funds the trip</span></button>
         <button class="nav-card acc-sky" data-goto="apply"><span class="tile">${ICONS.send}</span><strong>Apply</strong><span>${apps.length ? `${apps.length} application${apps.length === 1 ? "" : "s"} tracked` : "Match a job spec"}</span></button>
         <button class="nav-card acc-coral" data-goto="skills"><span class="tile">${ICONS.quote}</span><strong>Skills &amp; Stories</strong><span>How to word ${SKILL_STORIES.length} of them</span></button>
         <button class="nav-card acc-teal" data-goto="toolkit"><span class="tile">${ICONS.check}</span><strong>Prep Kit</strong><span>Checklist, log &amp; notes</span></button>
+        <button class="nav-card acc-mustard" data-goto="journey"><span class="tile">${ICONS.tape}</span><strong>Life and Trials of Rob</strong><span>You, me, and who was the dad</span></button>
       </div>
     </section>
 
@@ -2209,6 +2849,8 @@ function renderHome() {
     </section>
   `;
   el.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.goto)));
+  const homeCal = document.getElementById("home-cal");
+  if (homeCal) homeCal.addEventListener("click", addDeadlinesToCalendar);
 }
 
 /* ===================================== CAREER ===================================== */
@@ -2265,7 +2907,7 @@ function renderCareer() {
 }
 
 /* ===================================== ROADMAP ===================================== */
-/* The country order is editable on the You tab, so any copy that names the
+/* The country order is editable on the About Rob tab, so any copy that names the
    countries has to read from it — hardcoding "New Zealand, Australia and
    Canada" quietly contradicted the plan the rest of the tab was drawing. */
 function countryOrderPhrase() {
@@ -2328,6 +2970,7 @@ function renderRoadmap() {
   const facts = factsAge();
 
   el.innerHTML = `
+    ${subnav("roadmap")}
     <div class="eyebrow">${ICONS.route} 5-year plan</div>
     <h1 class="page-title">The Travel Route</h1>
     <p class="page-lede">A working-holiday run through ${esc(countryOrderPhrase())}, laid out against realistic visa lengths. Everything below is editable.</p>
@@ -2336,10 +2979,10 @@ function renderRoadmap() {
       <summary>${ICONS.info} Visa lengths change — what we checked, and when (${facts ? esc(facts.label) : "unknown"})</summary>
       ${facts && facts.stale ? `<p class="stale-note">${ICONS.flag} These were last checked ${Math.round(facts.months)} months ago. Visa fees and scheme rules move most years, so treat every number on this tab as a starting point and re-check the three official sites below before acting on any of it.</p>` : ""}
       <ul>
-        <li><strong>Age eligibility:</strong> UK citizens are accepted through age 35 on all three schemes (most other nationalities are capped at 30) — so the real cut-off on each is the 36th birthday, not the 35th. Assessed at application time for Australia and New Zealand, and at invitation time for Canada.</li>
-        <li><strong>Australia 417:</strong> since the 2024 UK–Australia trade deal, a UK 2nd &amp; 3rd year (36 months total) needs no specified work at all. Most other nationalities still need 6 months of regional work.</li>
-        <li><strong>New Zealand:</strong> UK citizens can take 12, 23, or up to 36 months total, or extend a shorter grant to 36 months later via a Subsequent Work Visa.</li>
-        <li><strong>Canada IEC:</strong> UK citizens can get up to 36 months across two participations (24 + 12).</li>
+        <li><strong>Age eligibility:</strong> UK citizens are accepted through age 35 on all three schemes (most other nationalities are capped at 30) — so the real cut-off on each is the 36th birthday, not the 35th. Assessed at application time for Australia and New Zealand, and at invitation time for Canada. Australia's deadline is midnight Australian Eastern time on the day <em>before</em> the 36th birthday, even when applying from the UK.</li>
+        <li><strong>Australia 417:</strong> since the 2024 UK–Australia trade deal, a UK 2nd &amp; 3rd year (36 months total) needs no specified work at all. Most other nationalities still need 6 months of regional work. A first 417 was AUD 840, with processing around three months.</li>
+        <li><strong>New Zealand:</strong> UK citizens can take 12, 23, or up to 36 months total, or extend a shorter grant to 36 months later via a Subsequent Work Visa. From NZD 770. You have to "normally live" in the UK, meaning not away for more than 2 years immediately before applying, so it has to be lodged within two years of leaving. Stays over 12 months need a medical and chest X-ray.</li>
+        <li><strong>Canada IEC:</strong> UK citizens can get up to 36 months across two participations (24 + 12). Needs at least CAD 2,500 in funds and health insurance for the whole stay.</li>
       </ul>
       <p style="margin-top:8px; font-size:0.83rem; color:var(--ink-faint);">Always confirm on <a href="https://www.immigration.govt.nz" target="_blank" rel="noopener">immigration.govt.nz</a>, <a href="https://immi.homeaffairs.gov.au" target="_blank" rel="noopener">immi.homeaffairs.gov.au</a> and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec.html" target="_blank" rel="noopener">canada.ca/iec</a> before booking anything — nationality, age and rules all move fast.</p>
     </details>
@@ -2363,6 +3006,7 @@ function renderRoadmap() {
         ${ICONS.cake}
         <div>
           <h3>Your real cut-off: ${fmtFullDate(cutoff)}</h3>
+          <p style="margin:0 0 8px;"><strong>Last day to get an application in: ${fmtFullDate(lastLodgeDay())}.</strong> Australia's deadline is midnight Australian Eastern time on the day <em>before</em> your 36th birthday, which in August is around 3pm UK time that day, even when applying from the UK. Plan every leg off that date, not the birthday itself.</p>
           <p>You turn 36 that day, and that's ${cutoffDays.toLocaleString()} days away — roughly ${(cutoffDays / 365).toFixed(1)} years from now. All three schemes accept UK applicants right through age 35, so this is the deadline to have <strong>lodged</strong> each visa application (or, for Canada, been invited) — not to have finished travelling. Eligibility is assessed on your age at that point, not when the visa is granted or when you arrive. So the actual rule for you is "every application in before ${fmtFullDate(cutoff)}" — once a visa is granted, it stays valid on its own terms even after that birthday passes. Worth double-checking this against each country's current rules before relying on it, since policy does shift.</p>
         </div>
       </div>
@@ -2407,7 +3051,7 @@ function renderRoadmap() {
     <section>
       <div class="section-head"><h2>Why this order, and what would change it</h2></div>
       <div class="card">
-        <p style="font-size:0.87rem; color:var(--ink-soft); margin:0 0 10px;">Your order is currently ${esc(countryOrderPhrase())}${JSON.stringify(profile.countryOrder || DEFAULT_PROFILE.countryOrder) === JSON.stringify(DEFAULT_PROFILE.countryOrder) ? ", which is the default, and it isn't arbitrary" : ", changed from the default of Australia, New Zealand, Canada"}. Reorder it on the <strong>You</strong> tab any time; here's the reasoning behind the default so a change is a deliberate one:</p>
+        <p style="font-size:0.87rem; color:var(--ink-soft); margin:0 0 10px;">Your order is currently ${esc(countryOrderPhrase())}${JSON.stringify(profile.countryOrder || DEFAULT_PROFILE.countryOrder) === JSON.stringify(DEFAULT_PROFILE.countryOrder) ? ", which is the default, and it isn't arbitrary" : ", changed from the default of Australia, New Zealand, Canada"}. Reorder it on the <strong>About Rob</strong> tab any time; here's the reasoning behind the default so a change is a deliberate one:</p>
         <ul style="margin:0 0 10px; padding-left:18px; font-size:0.87rem; color:var(--ink-soft);">
           <li><strong>Australia first:</strong> as a UK passport holder you get up to 3 years there with zero specified-work requirement, the biggest hospitality/events job market of the three, and the least red tape to get started — the easiest place to land, start earning fast, and bank savings for the rest of the trip.</li>
           <li><strong>New Zealand second:</strong> smaller and more seasonal, and genuinely better done once there's a savings buffer and some routine established — the Queenstown/Wanaka adventure-tourism scene rewards showing up ready to work, not needing the first few weeks to find your feet.</li>
@@ -2501,6 +3145,19 @@ function renderRoadmap() {
           }
           const elig = legEligibility(phase, cutoff);
           let ageHtml = "";
+          /* New Zealand only takes UK applicants who "normally live" in the UK,
+             which it defines as not having been away for more than 2 years
+             immediately before applying. After a long Australian stint that
+             quietly closes the door, so the lodge-by date has to beat both the
+             birthday and two years since leaving. */
+          let nzHtml = "";
+          if (phase.country === "newzealand") {
+            const firstLeg = built.find(b => b.country);
+            const awayLimit = firstLeg && firstLeg !== phase ? addMonths(firstLeg.from, 24) : null;
+            if (awayLimit && lodgeByDate(phase) > awayLimit) {
+              nzHtml = `<div class="age-note warn">${ICONS.flag}<span><strong>Apply for New Zealand by ${fmtFullDate(awayLimit)}.</strong> New Zealand wants UK applicants to normally live in the UK, which means not having been away for more than 2 years when you apply. You leave on ${fmtFullDate(firstLeg.from)}, so lodge it before your second year away is up. A granted visa then gives you 12 months to arrive.</span></div>`;
+            }
+          }
           if (elig) {
             const ageAtStart = ageOn(profile.birthDate, phase.from);
             if (elig.level === "ok") {
@@ -2508,7 +3165,8 @@ function renderRoadmap() {
                  date four years out is noise, one inside the next 18 months is
                  the whole point of this tab. */
               const monthsAway = (elig.lodgeBy - new Date()) / (1000 * 60 * 60 * 24 * 30.44);
-              if (monthsAway < 18) {
+              /* the NZ two-year note is the earlier, harder date — don't print a second, later one */
+              if (monthsAway < 18 && !nzHtml) {
                 ageHtml = `<div class="age-note">${ICONS.calendar}<span><strong>Get the application in by ${fmtFullDate(elig.lodgeBy)}</strong> to land on time — you'd be ${ageAtStart} at the start of this leg, comfortably inside the cap.</span></div>`;
               }
             } else if (elig.level === "tight") {
@@ -2528,7 +3186,7 @@ function renderRoadmap() {
               <span class="ticket-status ${status}">${status === "current" ? "Happening now" : status === "past" ? "Done" : "Upcoming"}</span>
               <p class="focus">${esc(phase.focus)}</p>
               <div class="link-note">${ICONS.compass}<span>${esc(phase.careerLink)}</span></div>
-              ${ageHtml}
+              ${nzHtml}${ageHtml}
               ${progressHtml}
               <svg class="ticket-stamp" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
                 <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6"/>
@@ -2583,6 +3241,7 @@ function renderJobs() {
   const filters = [{ key: "all", flag: "🌏", short: "All" }, ...Object.entries(COUNTRY_META).map(([k, m]) => ({ key: k, ...m }))];
 
   el.innerHTML = `
+    ${subnav("jobs")}
     <div class="eyebrow">${ICONS.ticket} Fund the trip</div>
     <h1 class="page-title">Casual Jobs Explorer</h1>
     <p class="page-lede">Bar work, excursions, flight attending and more — the social, adventurous jobs that fund the trip. Worth doing on purpose, but the long-term career is the point of the trip; these are the fuel.</p>
@@ -2810,7 +3469,7 @@ function renderApplyResults(container, text) {
           <button class="btn ghost small" id="apply-copy-pitch">${ICONS.copy} Copy pitch only</button>
           <button class="btn small" id="apply-copy-letter">${ICONS.copy} Copy as full cover letter</button>
         </div>
-        ${!profile.email && !profile.phone ? `<p class="save-note">Add your email/phone on the <strong>You</strong> tab to have the cover letter include a contact line.</p>` : ""}
+        ${!profile.email && !profile.phone ? `<p class="save-note">Add your email/phone on the <strong>About Rob</strong> tab to have the cover letter include a contact line.</p>` : ""}
       </div>
 
       <div class="section-head" style="margin-top:24px;"><h2>CV bullet points</h2></div>
@@ -2856,9 +3515,10 @@ function renderApply() {
   /* An index into a list that just changed underneath us is worse than none. */
   if (applyDraft.editIndex !== null && !saved[applyDraft.editIndex]) applyDraft.editIndex = null;
   el.innerHTML = `
+    ${subnav("apply")}
     <div class="eyebrow">${ICONS.send} Job applications</div>
     <h1 class="page-title">Apply</h1>
-    <p class="page-lede">Paste a real job ad below and it's checked against your actual background — Bespoke Events London, Cheeky Clucker, Foot Asylum, Tesco, the BIMM degree, the label/promotions and marketing work, and anything added on the <strong>You</strong> tab — to show what to lead with and what's worth covering off first.</p>
+    <p class="page-lede">Paste a real job ad below and it's checked against your actual background — Bespoke Events London, Cheeky Clucker, Foot Asylum, Tesco, the BIMM degree, the label/promotions and marketing work, and anything added on the <strong>About Rob</strong> tab — to show what to lead with and what's worth covering off first.</p>
 
     <div class="callout sky" style="margin-bottom:22px;">
       ${ICONS.linkedin}
@@ -2880,6 +3540,20 @@ function renderApply() {
             </div>
           </div>`).join("")}
       </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Your CV, once you're over there</h2></div>
+      <p class="page-lede" style="margin-bottom:12px;">Same CV, three small tweaks per country. The big one everywhere: say near the top that you've got the right to work, and until when — it's the first thing a manager checks.</p>
+      <div class="stack grid-cards">
+        ${ABROAD_CV_TIPS.map(c => `
+          <details class="card disclose">
+            <summary><strong>${c.flag} ${esc(c.label)}</strong></summary>
+            <p class="say-copy" style="margin:10px 0;">${esc(c.line)}</p>
+            <ul class="vg-land">${c.tips.map(t => `<li>${t}</li>`).join("")}</ul>
+          </details>`).join("")}
+      </div>
+      <p class="save-note" style="margin-top:10px;">Want a tidy-up first? The <a href="https://nationalcareers.service.gov.uk/careers-advice/cv-sections" target="_blank" rel="noopener">National Careers Service CV guide</a> is free and short. The visa steps themselves are on <a href="#visas" data-goto-sub="visas">Visas &amp; dates</a>.</p>
     </section>
 
     <section>
@@ -3176,7 +3850,7 @@ function jobCvBlock(job) {
 function jobCard(job, skills, filtered) {
   return `
     <div class="card">
-      <div style="display:flex; justify-content:space-between; gap:10px; align-items:baseline;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; align-items:baseline;">
         <h3 style="font-size:0.94rem;">${esc(job.title)} <span style="color:var(--ink-faint); font-weight:500;">— ${esc(job.company)}</span></h3>
         <span class="mono" style="font-size:0.72rem; color:var(--ink-faint); white-space:nowrap;">${esc(job.period)}</span>
       </div>
@@ -3218,7 +3892,7 @@ function renderSkillsResults() {
         ${ICONS.flag}
         <div>
           <h3>Nothing here answers that directly</h3>
-          <p>Try one word rather than the whole sentence first — the wording in ads varies more than the thing being asked for. If it really isn't covered, it's either a genuine gap (the <strong>Apply</strong> tab names free ways to close the common ones) or something you've done that isn't written down yet — add it as a talking point on the <strong>You</strong> tab and it'll be matched from then on.</p>
+          <p>Try one word rather than the whole sentence first — the wording in ads varies more than the thing being asked for. If it really isn't covered, it's either a genuine gap (the <strong>Apply</strong> tab names free ways to close the common ones) or something you've done that isn't written down yet — add it as a talking point on the <strong>About Rob</strong> tab and it'll be matched from then on.</p>
         </div>
       </div>`;
     return;
@@ -3256,6 +3930,7 @@ function renderSkillsResults() {
 function renderSkills() {
   const el = document.getElementById("view-skills");
   el.innerHTML = `
+    ${subnav("skills")}
     <div class="eyebrow">${ICONS.quote} Saying it, not just having it</div>
     <h1 class="page-title">Skills &amp; Stories</h1>
     <p class="page-lede">You've already done all of this. The hard part is saying it the way an application wants to hear it — so every skill here is traced back to the actual jobs that prove it, then written three ways, because an application asks for it three ways: a bullet on a CV, a sentence in a cover letter, and something you'd actually say out loud in the room. Tap <strong>Copy</strong> on whichever one you need.</p>
@@ -3279,7 +3954,7 @@ function renderSkills() {
         ${ICONS.info}
         <div>
           <h3>None of this is invented</h3>
-          <p>Every line traces back to a real job on your <strong>You</strong> tab, so you can say it in an interview without having to remember what you claimed. If something's missing — a job, a project, something you did once and haven't written down — add it as a talking point on the <strong>You</strong> tab, or log it on the <strong>Kit</strong> tab, and the <strong>Apply</strong> tab will match it from then on.</p>
+          <p>Every line traces back to a real job on your <strong>About Rob</strong> tab, so you can say it in an interview without having to remember what you claimed. If something's missing — a job, a project, something you did once and haven't written down — add it as a talking point on the <strong>About Rob</strong> tab, or log it on the <strong>Kit</strong> tab, and the <strong>Apply</strong> tab will match it from then on.</p>
         </div>
       </div>
     </section>
@@ -3478,13 +4153,14 @@ function renderToolkit() {
 
 /* ===================================== PROFILE ===================================== */
 let ceEditIndex = null;
+let historyEditId = null;
 function renderProfile() {
   const el = document.getElementById("view-profile");
   const photo = loadPhoto();
   const customEvidence = loadCustomEvidence();
   el.innerHTML = `
     <div class="eyebrow">${ICONS.user} Tailored to one person</div>
-    <h1 class="page-title">You</h1>
+    <h1 class="page-title">About Rob</h1>
     <p class="page-lede">This app is built around one specific person — keep these details right and everything else follows.</p>
 
     <div class="card" style="margin-bottom:20px;">
@@ -3513,6 +4189,7 @@ function renderProfile() {
         <div class="field"><label for="p-visa">Visa status</label><input type="text" id="p-visa" value="${esc(profile.visaStatus)}" /></div>
         <div class="field"><label>Age</label><p style="margin:0; padding:10px 12px; font-size:0.94rem; color:var(--ink-soft);">${profile.birthDate ? `${currentAge()} (born ${fmtFullDate(new Date(profile.birthDate))})` : "Not set"} <span class="hint">— computed automatically, always current</span></p></div>
         <div class="field"><label for="p-savings">Savings note</label><input type="text" id="p-savings" value="${esc(profile.savingsNote)}" /></div>
+        <div class="field"><label for="p-savings-amt">Savings put aside for the trip <span class="hint">(£, optional — the Route tab's cost estimate checks against it)</span></label><input type="number" inputmode="numeric" min="0" step="100" id="p-savings-amt" value="${profile.savingsAmount ? esc(String(profile.savingsAmount)) : ""}" placeholder="e.g. 15000" /></div>
         <div class="field"><label for="p-certs">Certificates / quals</label><input type="text" id="p-certs" value="${esc(profile.certsNote)}" /></div>
         <div class="field">
           <label for="p-driving">Full driving licence?</label>
@@ -3556,16 +4233,36 @@ function renderProfile() {
 
     <section>
       <div class="section-head"><h2>Work history</h2></div>
-      <p class="page-lede" style="margin-bottom:12px;">What the Apply tab's matching is actually built on.</p>
+      <p class="page-lede" style="margin-bottom:12px;">What the Apply tab's matching is actually built on. Something wrong — a date, a job title? Tap <strong>Edit</strong> on it and fix it here; the CV wording everywhere else picks it up.</p>
       <div class="stack">
-        ${EMPLOYMENT_HISTORY.map(h => `
+        ${EMPLOYMENT_HISTORY.map(h => {
+          const edited = !!loadHistoryEdits()[h.id];
+          return historyEditId === h.id ? `
+          <div class="card hist-edit">
+            <div class="field-grid two">
+              <div class="field"><label for="he-title">Job title</label><input type="text" id="he-title" value="${esc(h.title)}"></div>
+              <div class="field"><label for="he-company">Company</label><input type="text" id="he-company" value="${esc(h.company)}"></div>
+            </div>
+            <div class="field" style="margin-top:12px;"><label for="he-period">When <span class="hint">(however it reads best — e.g. "Jul 2022 – Jul 2024", or "Current")</span></label><input type="text" id="he-period" value="${esc(h.period)}"></div>
+            <div class="field" style="margin-top:12px;"><label for="he-detail">What you did there</label><textarea id="he-detail" rows="3">${esc(h.detail)}</textarea></div>
+            <div class="btn-row">
+              <button class="btn small" data-he-save="${esc(h.id)}">Save</button>
+              <button class="btn ghost small" data-he-cancel>Cancel</button>
+              ${edited ? `<button class="btn ghost small" data-he-revert="${esc(h.id)}">Put back the original</button>` : ""}
+            </div>
+          </div>` : `
           <div class="card">
-            <div style="display:flex; justify-content:space-between; gap:10px; align-items:baseline;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; align-items:baseline;">
               <h3 style="font-size:0.94rem;">${esc(h.title)} <span style="color:var(--ink-faint); font-weight:500;">— ${esc(h.company)}</span></h3>
               <span class="mono" style="font-size:0.72rem; color:var(--ink-faint); white-space:nowrap;">${esc(h.period)}</span>
             </div>
             <p style="font-size:0.85rem; color:var(--ink-soft); margin:6px 0 0;">${esc(h.detail)}</p>
-          </div>`).join("")}
+            <div style="display:flex; gap:12px; align-items:center; margin-top:10px;">
+              <button class="say-copy" data-he-edit="${esc(h.id)}">✎ Edit</button>
+              ${edited ? `<span class="save-note" style="margin:0;">Edited by you</span>` : ""}
+            </div>
+          </div>`;
+        }).join("")}
       </div>
       <div class="btn-row"><button class="btn ghost small" data-goto="skills">${ICONS.quote} See what each of these proves, and how to word it</button></div>
     </section>
@@ -3618,6 +4315,33 @@ function renderProfile() {
   `;
 
   el.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.goto)));
+  el.querySelectorAll("[data-he-edit]").forEach(b => b.addEventListener("click", () => {
+    historyEditId = b.dataset.heEdit;
+    renderProfile();
+    const t = document.getElementById("he-period");
+    if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.focus({ preventScroll: true }); }
+  }));
+  el.querySelectorAll("[data-he-cancel]").forEach(b => b.addEventListener("click", () => { historyEditId = null; renderProfile(); }));
+  el.querySelectorAll("[data-he-save]").forEach(b => b.addEventListener("click", () => {
+    saveHistoryEdit(b.dataset.heSave, {
+      title: document.getElementById("he-title").value.trim(),
+      company: document.getElementById("he-company").value.trim(),
+      period: document.getElementById("he-period").value.trim(),
+      detail: document.getElementById("he-detail").value.trim(),
+    });
+    historyEditId = null;
+    toast("Work history updated");
+    renderAll();
+  }));
+  el.querySelectorAll("[data-he-revert]").forEach(b => b.addEventListener("click", () => {
+    const edits = loadHistoryEdits();
+    delete edits[b.dataset.heRevert];
+    storeSet(K.historyEdits, JSON.stringify(edits));
+    applyHistoryEdits();
+    historyEditId = null;
+    toast("Back to the original");
+    renderAll();
+  }));
   document.getElementById("p-save").addEventListener("click", () => {
     profile = {
       ...profile,
@@ -3633,6 +4357,7 @@ function renderProfile() {
       nationalityNote: document.getElementById("p-nationality").value.trim() || DEFAULT_PROFILE.nationalityNote,
       visaStatus: document.getElementById("p-visa").value.trim() || DEFAULT_PROFILE.visaStatus,
       savingsNote: document.getElementById("p-savings").value.trim() || DEFAULT_PROFILE.savingsNote,
+      savingsAmount: Math.max(0, parseInt(document.getElementById("p-savings-amt").value, 10) || 0),
       certsNote: document.getElementById("p-certs").value.trim() || DEFAULT_PROFILE.certsNote,
       drivingLicence: document.getElementById("p-driving").value === "1",
     };
@@ -3642,8 +4367,10 @@ function renderProfile() {
   });
 
   document.getElementById("p-reset").addEventListener("click", () => {
-    if (!confirm("Reset everything back to defaults? This clears your profile, route, checklist, notes and photo on this device.")) return;
+    if (!confirm("Reset everything back to defaults? This clears your profile, route, checklist, notes, photo and the Life and Trials tapes on this device.")) return;
     Object.values(K).forEach(k => storeRemove(k));
+    jrMediaClear().catch(() => {});
+    applyHistoryEdits();
     profile = loadProfile();
     toast("Reset to defaults");
     renderAll();
@@ -3726,6 +4453,767 @@ function renderProfile() {
   }
 }
 
+/* ===================================== LIFE AND TRIALS =====================================
+   Rob and Emma, year by year, as a shelf of home-video tapes — one per year —
+   with every memory stamped with who was being the dad at the time and how
+   well that went. Good and bad both count: the point isn't that he always got
+   it right, it's that he turned up.
+
+   Two places a memory can come from:
+   - JOURNEY_BUILTIN below — shipped with the app, so it's on every phone that
+     opens it. Its media files sit next to index.html (e.g. journey/2019-lift.jpg).
+     This repository and its GitHub Pages site are PUBLIC, so anything put here
+     can be seen by anyone with the link. Keep the private stuff out of it.
+   - Recorded on a phone — words in localStorage (K.journey, so the normal
+     backup carries them), photos and videos in IndexedDB, because a single
+     video is bigger than localStorage's whole allowance. Never leaves the
+     device unless "Pack up the tapes" is used to send it to the other phone. */
+const JOURNEY_FRIEND = "Emma";
+const JOURNEY_BUILTIN = {
+  startYear: 2013, // roughly when Rob and Emma met: the first tape on the shelf, on every phone
+  years: {},       // { "2019": { name: "The one with the sofa", award: "rob" } }
+  memories: [],    // { id, year, month, title, story, hisVersion, dad, verdict, media: [{ src: "journey/x.jpg", type: "image" }] }
+  dadisms: [],     // { id, text, who: "rob" | "emma" | "both" }
+};
+function robName() { return profile.name || "Rob"; }
+const JR_DADS = [
+  { key: "rob", emoji: "🧔", label: () => `${robName()} was the dad`, stamp: () => `Dad: ${robName()}` },
+  { key: "emma", emoji: "🙋‍♀️", label: () => `${JOURNEY_FRIEND} was the dad`, stamp: () => `Dad: ${JOURNEY_FRIEND}` },
+  { key: "both", emoji: "🤝", label: () => "Co-parenting", stamp: () => "Joint custody" },
+  { key: "nobody", emoji: "🫠", label: () => "No adults present", stamp: () => "No adults present" },
+];
+const JR_VERDICTS = [
+  { key: "good", emoji: "⭐", label: "Dad of the year", stamp: "Dad of the year" },
+  { key: "meant", emoji: "🤷", label: "Meant well", stamp: "Meant well" },
+  { key: "bad", emoji: "🚩", label: "Questionable parenting", stamp: "Questionable parenting" },
+];
+const JR_AWARDS = [
+  { key: "", label: "Not yet awarded" },
+  { key: "rob", label: () => `🏆 ${robName()}` },
+  { key: "emma", label: () => `🏆 ${JOURNEY_FRIEND}` },
+  { key: "both", label: "🤝 Shared" },
+  { key: "nobody", label: "🫠 Nobody deserved it" },
+];
+/* Prompts rather than invented memories: this page is only worth anything if
+   every word of it actually happened. */
+const JR_PROMPTS = [
+  "How we actually met",
+  "The first time he properly looked out for me",
+  "A lift home he didn't have to give",
+  "The worst advice he ever gave (and I took)",
+  "The phone call at a stupid hour",
+  "When he told me something I didn't want to hear",
+  "The time I had to be the grown-up",
+  "A gig or festival that went sideways",
+  "Something he taught me that I still do",
+  "The time he was annoyingly right",
+  "A night we've agreed never to discuss (in brief)",
+  "Proudest of him",
+];
+const JR_NICK_HINTS = ["e.g. The one with the sofa", "e.g. Mistakes were made", "e.g. Character building", "e.g. We don't talk about March", "e.g. The year he got me home", "e.g. Peak dad energy"];
+const JR_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function jrLoad() {
+  const base = { startYear: null, years: {}, memories: [], dadisms: [] };
+  try { return { ...base, ...JSON.parse(storeGet(K.journey) || "{}") }; } catch { return base; }
+}
+function jrSave(d) { storeSet(K.journey, JSON.stringify(d)); }
+function jrStartYear(d) {
+  const fromMem = [...JOURNEY_BUILTIN.memories, ...d.memories].map(m => +m.year).filter(Boolean);
+  const set = [d.startYear, JOURNEY_BUILTIN.startYear].map(Number).filter(Boolean);
+  const all = [...set, ...fromMem];
+  return all.length ? Math.min(...all) : null;
+}
+function jrYears(d) {
+  const start = jrStartYear(d);
+  const now = new Date().getFullYear();
+  if (!start) return [];
+  const out = [];
+  for (let y = start; y <= now; y++) out.push(y);
+  return out;
+}
+function jrAllMemories(d) {
+  return [
+    ...JOURNEY_BUILTIN.memories.map(m => ({ ...m, builtin: true })),
+    ...d.memories,
+  ];
+}
+function jrYearMeta(d, y) { return { ...(JOURNEY_BUILTIN.years[y] || {}), ...(d.years[y] || {}) }; }
+function jrLabel(x) { return typeof x === "function" ? x() : x; }
+
+/* ---------- media store (IndexedDB) ---------- */
+const JR_DB = "robajobbob-journey-media";
+function jrDb() {
+  if (!jrDb.p) jrDb.p = new Promise((res, rej) => {
+    if (!("indexedDB" in window)) { rej(new Error("no indexedDB")); return; }
+    const r = indexedDB.open(JR_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("media", { keyPath: "id" });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return jrDb.p;
+}
+function jrTx(mode, fn) {
+  return jrDb().then(db => new Promise((res, rej) => {
+    const tx = db.transaction("media", mode);
+    const req = fn(tx.objectStore("media"));
+    tx.oncomplete = () => res(req ? req.result : undefined);
+    tx.onerror = () => rej(tx.error);
+    tx.onabort = () => rej(tx.error);
+  }));
+}
+const jrMediaPut = rec => jrTx("readwrite", st => st.put(rec));
+const jrMediaGet = id => jrTx("readonly", st => st.get(id));
+const jrMediaDel = id => jrTx("readwrite", st => st.delete(id));
+const jrMediaClear = () => jrTx("readwrite", st => st.clear());
+const jrUrlCache = new Map();
+async function jrMediaUrl(item) {
+  if (item.src) return item.src;
+  if (jrUrlCache.has(item.id)) return jrUrlCache.get(item.id);
+  try {
+    const rec = await jrMediaGet(item.id);
+    if (!rec) return "";
+    const url = URL.createObjectURL(rec.blob);
+    jrUrlCache.set(item.id, url);
+    return url;
+  } catch { return ""; }
+}
+function jrForgetUrl(id) { const u = jrUrlCache.get(id); if (u) { URL.revokeObjectURL(u); jrUrlCache.delete(id); } }
+/* A phone photo is 4–12MB straight off the camera. Nobody is zooming into a
+   memory at that resolution, and storage on a phone is not infinite. */
+async function jrShrinkImage(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !window.createImageBitmap) return file;
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    if (scale === 1 && file.size < 1.5e6) return file;
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86));
+    return blob && blob.size < file.size ? blob : file;
+  } catch { return file; }
+}
+function jrMediaTag(url, type, cls) {
+  if (!url) return `<span class="jr-tc">missing</span>`;
+  return type === "video"
+    ? `<video src="${esc(url)}#t=0.1" preload="metadata" muted playsinline></video><span class="jr-play"></span>`
+    : `<img src="${esc(url)}" alt="" loading="lazy" decoding="async">`;
+}
+
+/* ---------- view state ---------- */
+let jrYear = null;
+let jrForm = null; // null, or { id?, year, prompt? } while the recording form is open
+let jrDraftFiles = []; // [{ tmp, blob, type, url }] new picks not yet saved
+let jrDraftKeep = [];  // existing media items still attached to the memory being edited
+let jrSwipe = null;
+
+function jrScore(d) {
+  const mems = jrAllMemories(d);
+  let rob = 0, emma = 0, nobody = 0, bad = 0;
+  mems.forEach(m => {
+    if (m.dad === "rob" || m.dad === "both") rob++;
+    if (m.dad === "emma" || m.dad === "both") emma++;
+    if (m.dad === "nobody") nobody++;
+    if (m.verdict === "bad") bad++;
+  });
+  return { rob, emma, nobody, bad, total: mems.length };
+}
+function jrQuip(s) {
+  const r = robName();
+  if (!s.total) return "No evidence submitted yet. The court will hear the case once there's some footage.";
+  if (s.rob > s.emma) return `Current ruling: ${r} is the dad. ${JOURNEY_FRIEND} is appealing.`;
+  if (s.emma > s.rob) return `Current ruling: ${JOURNEY_FRIEND} has taken over as dad. ${r} will never hear the end of it.`;
+  return "Current ruling: joint custody. Nobody's happy about it.";
+}
+
+function renderJourney() {
+  const el = document.getElementById("view-journey");
+  const d = jrLoad();
+  const years = jrYears(d);
+  if (years.length && !years.includes(jrYear)) jrYear = years[years.length - 1];
+  const s = jrScore(d);
+  const pts = s.rob + s.emma;
+  const robPct = pts ? Math.round((s.rob / pts) * 100) : 50;
+  const span = years.length ? `${years[0]}–${years[years.length - 1]}` : "— — —";
+  const awards = years.map(y => jrYearMeta(d, y).award).filter(Boolean);
+  const robAwards = awards.filter(a => a === "rob").length;
+  const dadisms = [...JOURNEY_BUILTIN.dadisms, ...d.dadisms];
+  const thisYear = new Date().getFullYear();
+  el.innerHTML = `
+    <div class="eyebrow">${ICONS.tape} The family archive (unofficial)</div>
+    <h1 class="page-title">Life and Trials of Rob</h1>
+    <p class="page-lede">${esc(robName())} and ${JOURNEY_FRIEND}, year by year — two grown adults taking it in turns to be the dad. Mostly him. Sometimes, worryingly, me. Pull a tape off the shelf to rewind to that year.</p>
+
+    <section class="jr-cam" aria-label="Dad Cam">
+      <div class="jr-cam-top"><span class="jr-rec">REC</span><span>PLAY ▶ SP · ${span}</span></div>
+      <h2>The custody hearing</h2>
+      <p class="jr-quip">${esc(jrQuip(s))}</p>
+      <div class="jr-score" aria-label="Dad points: ${esc(robName())} ${s.rob}, ${JOURNEY_FRIEND} ${s.emma}">
+        <span>🧔 ${esc(robName())} <b>${s.rob}</b></span>
+        <div class="jr-bar"><span class="rob" style="width:${robPct}%"></span><span class="emma" style="width:${100 - robPct}%"></span></div>
+        <span><b>${s.emma}</b> ${JOURNEY_FRIEND} 🙋‍♀️</span>
+      </div>
+      <p class="jr-score-sub">DAD POINTS · one per time on dad duty</p>
+      <div class="hero-stats">
+        ${years.length ? `<span class="hero-stat">📼 ${years.length} tape${years.length === 1 ? "" : "s"}</span>` : ""}
+        <span class="hero-stat">🎞️ ${s.total} memor${s.total === 1 ? "y" : "ies"}</span>
+        ${robAwards ? `<span class="hero-stat">🏆 ${esc(robName())}: dad of the year ×${robAwards}</span>` : ""}
+        ${s.nobody ? `<span class="hero-stat">🫠 No adults present ×${s.nobody}</span>` : ""}
+        ${s.bad ? `<span class="hero-stat">🚩 ${s.bad} questionable</span>` : ""}
+      </div>
+      <div class="jr-cam-actions">
+        ${years.length ? `<button class="btn" data-jr-record>● Record a memory</button>` : ""}
+        ${s.total > 1 ? `<button class="btn ghost" id="jr-random">🎲 Play a random one</button>` : ""}
+      </div>
+    </section>
+
+    ${years.length ? `
+    <section>
+      <div class="section-head"><h2>The tape shelf</h2></div>
+      <div class="jr-shelf-wrap">
+        <div class="jr-shelf" id="jr-shelf" role="tablist" aria-label="Years">
+          ${years.map((y, i) => {
+            const meta = jrYearMeta(d, y);
+            const n = jrAllMemories(d).filter(m => +m.year === y).length;
+            const trophy = meta.award === "rob" ? "🏆" : meta.award === "emma" ? "🏅" : meta.award === "both" ? "🤝" : meta.award === "nobody" ? "🫠" : "";
+            return `<button class="jr-spine ${y === jrYear ? "active" : ""}" role="tab" aria-selected="${y === jrYear}" data-jr-year="${y}" aria-label="${y}${meta.name ? `, ${esc(meta.name)}` : ""}, ${n} memor${n === 1 ? "y" : "ies"}">
+              ${trophy ? `<span class="trophy">${trophy}</span>` : ""}
+              <span class="lbl">${y}</span>
+              <span class="nick">${meta.name ? esc(meta.name) : `Tape ${String(i + 1).padStart(2, "0")}`}</span>
+              <span class="cnt ${n ? "has" : ""}">${n ? "●".repeat(Math.min(n, 5)) + (n > 5 ? "+" : "") : "blank"}</span>
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+      <p class="jr-shelf-hint">Tap a tape, swipe across the one that's playing, or use ◀◀ and ▶▶.</p>
+    </section>
+
+    <section class="jr-deck" id="jr-deck" aria-live="polite"></section>
+    ` : `
+    <section>
+      <div class="card">
+        <h3 style="margin:0 0 4px;">First, the important bit: when did this start?</h3>
+        <p style="margin:0;color:var(--ink-soft);font-size:0.88rem;">Every year from then to now gets its own tape. Change it later by recording something earlier.</p>
+        <div class="jr-setup">
+          <select id="jr-start" aria-label="Year it started">
+            ${Array.from({ length: thisYear - 1990 + 1 }, (_, i) => thisYear - i).map(y => `<option value="${y}" ${y === thisYear - 8 ? "selected" : ""}>${y}</option>`).join("")}
+          </select>
+          <button class="btn" id="jr-start-go">Put the tapes on the shelf</button>
+        </div>
+      </div>
+    </section>`}
+
+    <section>
+      <div class="section-head"><h2>Stuck? Things worth getting on tape</h2></div>
+      <div class="skill-tags">
+        ${JR_PROMPTS.map(p => `<button class="skill-tag" data-jr-prompt="${esc(p)}">${esc(p)}</button>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Dad-isms</h2></div>
+      <p class="page-lede" style="margin-bottom:14px;">Things one of us says that the other one now says too, without meaning to.</p>
+      <div class="jr-quotes" id="jr-quotes">
+        ${dadisms.length ? dadisms.map(q => `
+          <div class="jr-quote ${q.who === "emma" ? "emma" : q.who === "both" ? "both" : ""}">
+            <q>${esc(q.text)}</q>
+            <small>— ${q.who === "emma" ? JOURNEY_FRIEND : q.who === "both" ? "both of us now, unfortunately" : esc(robName())}</small>
+            ${JOURNEY_BUILTIN.dadisms.includes(q) ? "" : `<button data-jr-quote-del="${esc(q.id)}" aria-label="Remove">✕</button>`}
+          </div>`).join("") : `<p style="margin:0;color:var(--ink-faint);font-size:0.86rem;">None yet. There's definitely at least one.</p>`}
+      </div>
+      <div class="jr-quote-add">
+        <input type="text" id="jr-quote-text" maxlength="160" placeholder="e.g. “You'll be fine, just drink some water”" aria-label="The saying">
+        <select id="jr-quote-who" aria-label="Who says it">
+          <option value="rob">${esc(robName())} says it</option>
+          <option value="emma">${JOURNEY_FRIEND} says it</option>
+          <option value="both">We both say it now</option>
+        </select>
+        <button class="btn small" id="jr-quote-add">Add</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="callout sky">
+        ${ICONS.send}
+        <div>
+          <h3>Getting these onto the other phone</h3>
+          <p>Anything recorded here lives on this phone only — nothing is uploaded anywhere. To hand the tapes over, <strong>pack them up</strong> into one file, send it however you like (AirDrop, WhatsApp, email), then <strong>unpack</strong> it on the other phone. Videos make that file big. The normal backup in Settings keeps the words but not the photos and videos, so use this for those.</p>
+          <div class="btn-row" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn small" id="jr-pack">📦 Pack up the tapes</button>
+            <button class="btn ghost small" id="jr-unpack">📬 Unpack tapes</button>
+            <input type="file" id="jr-unpack-input" accept="application/json,.json" hidden>
+          </div>
+          <p class="ap-backup-status" id="jr-pack-status" aria-live="polite" style="margin:8px 0 0;"></p>
+        </div>
+      </div>
+    </section>
+  `;
+
+  if (years.length) renderJourneyDeck();
+
+  const startGo = document.getElementById("jr-start-go");
+  if (startGo) startGo.addEventListener("click", () => {
+    const dd = jrLoad();
+    dd.startYear = +document.getElementById("jr-start").value;
+    jrSave(dd);
+    jrYear = dd.startYear;
+    renderJourney();
+  });
+  el.querySelectorAll("[data-jr-year]").forEach(b => b.addEventListener("click", () => jrGo(+b.dataset.jrYear)));
+  el.querySelectorAll("[data-jr-record]").forEach(b => b.addEventListener("click", () => jrOpenForm({ year: jrYear })));
+  el.querySelectorAll("[data-jr-prompt]").forEach(b => b.addEventListener("click", () => {
+    if (!jrYears(jrLoad()).length) { toast("Pick the year it started first"); document.getElementById("jr-start").focus(); return; }
+    jrOpenForm({ year: jrYear, prompt: b.dataset.jrPrompt });
+  }));
+  const rnd = document.getElementById("jr-random");
+  if (rnd) rnd.addEventListener("click", () => {
+    const all = jrAllMemories(jrLoad());
+    const pick = all[Math.floor(Math.random() * all.length)];
+    jrGo(+pick.year);
+    setTimeout(() => {
+      const card = document.querySelector(`[data-jr-mem="${CSS.escape(pick.id)}"]`);
+      if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+    }, 60);
+  });
+
+  document.getElementById("jr-quote-add").addEventListener("click", () => {
+    const input = document.getElementById("jr-quote-text");
+    const text = input.value.trim().replace(/^["“]|["”]$/g, "");
+    if (!text) { input.focus(); return; }
+    const dd = jrLoad();
+    dd.dadisms.push({ id: `q-${Date.now()}`, text, who: document.getElementById("jr-quote-who").value });
+    jrSave(dd);
+    renderJourney();
+    toast("Added to the dad-isms");
+  });
+  el.querySelectorAll("[data-jr-quote-del]").forEach(b => b.addEventListener("click", () => {
+    const dd = jrLoad();
+    dd.dadisms = dd.dadisms.filter(q => q.id !== b.dataset.jrQuoteDel);
+    jrSave(dd);
+    renderJourney();
+  }));
+
+  document.getElementById("jr-pack").addEventListener("click", jrPack);
+  const unpackInput = document.getElementById("jr-unpack-input");
+  document.getElementById("jr-unpack").addEventListener("click", () => unpackInput.click());
+  unpackInput.addEventListener("change", () => { if (unpackInput.files[0]) jrUnpack(unpackInput.files[0]); unpackInput.value = ""; });
+}
+
+function jrGo(year, dir) {
+  const years = jrYears(jrLoad());
+  if (!years.includes(year) || year === jrYear) return;
+  const d = dir || (year < jrYear ? "rew" : "ff");
+  jrYear = year;
+  jrForm = null; jrDraftFiles = []; jrDraftKeep = [];
+  document.querySelectorAll(".jr-spine").forEach(s => {
+    const on = +s.dataset.jrYear === year;
+    s.classList.toggle("active", on);
+    s.setAttribute("aria-selected", on);
+    if (on) s.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  });
+  renderJourneyDeck(d);
+}
+
+function renderJourneyDeck(anim) {
+  const deck = document.getElementById("jr-deck");
+  if (!deck) return;
+  const d = jrLoad();
+  const years = jrYears(d);
+  const idx = years.indexOf(jrYear);
+  const meta = jrYearMeta(d, jrYear);
+  const mems = jrAllMemories(d).filter(m => +m.year === jrYear)
+    .sort((a, b) => (a.month || 13) - (b.month || 13));
+  const builtinYear = !!JOURNEY_BUILTIN.years[jrYear];
+  deck.className = "jr-deck" + (anim ? ` jr-${anim}` : "");
+  deck.innerHTML = `
+    <div class="jr-transport">
+      <button class="jr-tbtn" data-jr-step="-1" ${idx <= 0 ? "disabled" : ""} aria-label="Previous year">◀◀ REW</button>
+      <div class="jr-now">Now playing<br><strong style="color:var(--ink);font-size:0.9rem;">${jrYear}</strong></div>
+      <button class="jr-tbtn" data-jr-step="1" ${idx >= years.length - 1 ? "disabled" : ""} aria-label="Next year">FF ▶▶</button>
+    </div>
+
+    <div class="jr-label">
+      <div class="jr-label-top"><span>Tape ${String(idx + 1).padStart(2, "0")} of ${String(years.length).padStart(2, "0")}</span><span>Do not record over</span></div>
+      <div class="jr-label-year">${jrYear}</div>
+      <input class="jr-nick" id="jr-nick" maxlength="60" value="${esc(meta.name || "")}" placeholder="${esc(JR_NICK_HINTS[jrYear % JR_NICK_HINTS.length])}" aria-label="Name this year" ${builtinYear ? "readonly" : ""}>
+      <div class="jr-award">
+        <label for="jr-award-sel">Dad of the year:</label>
+        <select id="jr-award-sel" ${builtinYear ? "disabled" : ""}>
+          ${JR_AWARDS.map(a => `<option value="${a.key}" ${(meta.award || "") === a.key ? "selected" : ""}>${esc(jrLabel(a.label))}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+
+    <div id="jr-form-slot"></div>
+
+    ${mems.length ? `<div class="jr-mems">${mems.map(jrMemCard).join("")}</div>
+      <div class="jr-record-row"><button class="btn ghost" data-jr-record-here>● Record another on this tape</button></div>` : `
+    <div class="jr-empty">
+      <span class="jr-static" aria-hidden="true">📺</span>
+      <p>Nothing on this tape. Either a quiet year, or one we've agreed never to speak of.</p>
+      <button class="btn small" data-jr-record-here>● Record something from ${jrYear}</button>
+    </div>`}
+  `;
+
+  deck.querySelectorAll("[data-jr-step]").forEach(b => b.addEventListener("click", () => {
+    const step = +b.dataset.jrStep;
+    const next = years[idx + step];
+    if (next) jrGo(next, step < 0 ? "rew" : "ff");
+  }));
+  const nick = document.getElementById("jr-nick");
+  nick.addEventListener("change", () => {
+    const dd = jrLoad();
+    dd.years[jrYear] = { ...(dd.years[jrYear] || {}), name: nick.value.trim() };
+    jrSave(dd);
+    const spine = document.querySelector(`.jr-spine[data-jr-year="${jrYear}"] .nick`);
+    if (spine) spine.textContent = nick.value.trim() || `Tape ${String(idx + 1).padStart(2, "0")}`;
+    toast("Tape relabelled");
+  });
+  document.getElementById("jr-award-sel").addEventListener("change", e => {
+    const dd = jrLoad();
+    dd.years[jrYear] = { ...(dd.years[jrYear] || {}), award: e.target.value };
+    jrSave(dd);
+    renderJourney();
+    if (e.target.value) toast("The award has been presented");
+  });
+  deck.querySelectorAll("[data-jr-record-here]").forEach(b => b.addEventListener("click", () => jrOpenForm({ year: jrYear })));
+  deck.querySelectorAll("[data-jr-edit]").forEach(b => b.addEventListener("click", () => {
+    const m = jrLoad().memories.find(x => x.id === b.dataset.jrEdit);
+    if (m) jrOpenForm({ id: m.id, year: +m.year });
+  }));
+  deck.querySelectorAll("[data-jr-del]").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm("Wipe this memory off the tape? Its photos and videos go too.")) return;
+    const dd = jrLoad();
+    const m = dd.memories.find(x => x.id === b.dataset.jrDel);
+    if (!m) return;
+    dd.memories = dd.memories.filter(x => x.id !== m.id);
+    jrSave(dd);
+    for (const it of m.media || []) { if (it.id) { jrForgetUrl(it.id); try { await jrMediaDel(it.id); } catch {} } }
+    renderJourney();
+    toast("Recorded over");
+  }));
+  deck.querySelectorAll("[data-jr-open]").forEach(b => b.addEventListener("click", () => {
+    const [id, i] = b.dataset.jrOpen.split("|");
+    jrLightbox(id, +i);
+  }));
+
+  /* swipe across the tape to change year */
+  deck.ontouchstart = e => {
+    if (e.target.closest("input, textarea, select, video, .jr-form, .jr-thumbs")) { jrSwipe = null; return; }
+    const t = e.touches[0]; jrSwipe = { x: t.clientX, y: t.clientY };
+  };
+  deck.ontouchend = e => {
+    if (!jrSwipe) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - jrSwipe.x, dy = t.clientY - jrSwipe.y;
+    jrSwipe = null;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > 50) return;
+    const next = years[idx + (dx < 0 ? 1 : -1)];
+    if (next) jrGo(next, dx < 0 ? "ff" : "rew");
+  };
+
+  jrHydrate(deck);
+  if (jrForm) jrRenderForm();
+}
+
+function jrMemCard(m) {
+  const dad = JR_DADS.find(x => x.key === m.dad);
+  const verdict = JR_VERDICTS.find(x => x.key === m.verdict);
+  const media = m.media || [];
+  const id = esc(m.id);
+  return `
+    <article class="jr-mem ${media.length ? "" : "note"}" data-jr-mem="${id}">
+      ${media.length ? `
+        <button class="jr-media-main" data-jr-open="${id}|0" aria-label="Open ${media[0].type === "video" ? "video" : "photo"} full screen">
+          <span data-jr-hydrate="${id}|0"></span>
+          ${media[0].type === "video" ? `<span class="jr-tc">▶ PLAY</span>` : ""}
+        </button>
+        ${media.length > 1 ? `<div class="jr-thumbs">${media.slice(1).map((it, i) => `<button class="jr-thumb" data-jr-open="${id}|${i + 1}" aria-label="Open ${it.type === "video" ? "video" : "photo"} ${i + 2}"><span data-jr-hydrate="${id}|${i + 1}"></span></button>`).join("")}</div>` : ""}
+      ` : ""}
+      <div class="jr-mem-body">
+        <div class="jr-when">${m.month ? `${JR_MONTHS[m.month - 1]} ` : ""}${esc(String(m.year))}</div>
+        <h3>${esc(m.title || "Untitled")}</h3>
+        ${m.story ? `<p class="jr-story">${esc(m.story)}</p>` : ""}
+        ${m.hisVersion ? `<div class="jr-his"><span>${esc(robName())}'s version of events</span><p>${esc(m.hisVersion)}</p></div>` : ""}
+        ${dad || verdict ? `<div class="jr-stamps">
+          ${dad ? `<span class="jr-stamp">${dad.emoji} ${esc(dad.stamp())}</span>` : ""}
+          ${verdict ? `<span class="jr-stamp ${verdict.key}">${verdict.emoji} ${esc(verdict.stamp)}</span>` : ""}
+        </div>` : ""}
+        <div class="jr-mem-actions">
+          ${m.builtin ? `<span class="jr-src">Part of the app</span>` : `
+            <button data-jr-edit="${id}">${m.hisVersion ? "Edit" : `Edit · add ${esc(robName())}'s side`}</button>
+            <button data-jr-del="${id}">Delete</button>`}
+        </div>
+      </div>
+    </article>`;
+}
+
+async function jrHydrate(root) {
+  const all = jrAllMemories(jrLoad());
+  for (const slot of root.querySelectorAll("[data-jr-hydrate]")) {
+    const [id, i] = slot.dataset.jrHydrate.split("|");
+    const m = all.find(x => x.id === id);
+    const it = m && (m.media || [])[+i];
+    if (!it) continue;
+    const url = await jrMediaUrl(it);
+    slot.outerHTML = jrMediaTag(url, it.type);
+  }
+}
+
+/* ---------- full-screen viewer ---------- */
+async function jrLightbox(memId, start) {
+  const m = jrAllMemories(jrLoad()).find(x => x.id === memId);
+  if (!m || !(m.media || []).length) return;
+  let lb = document.getElementById("jr-lb");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "jr-lb"; lb.className = "jr-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+    document.body.appendChild(lb);
+  }
+  let i = start;
+  const prevFocus = document.activeElement;
+  const close = () => { lb.hidden = true; lb.innerHTML = ""; document.removeEventListener("keydown", onKey); if (prevFocus) prevFocus.focus(); };
+  const onKey = e => {
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft" && i > 0) { i--; draw(); }
+    if (e.key === "ArrowRight" && i < m.media.length - 1) { i++; draw(); }
+  };
+  async function draw() {
+    const it = m.media[i];
+    const url = await jrMediaUrl(it);
+    lb.setAttribute("aria-label", m.title || "Memory");
+    lb.innerHTML = `
+      <div class="jr-lb-stage">${it.type === "video"
+        ? `<video src="${esc(url)}" controls autoplay playsinline></video>`
+        : `<img src="${esc(url)}" alt="${esc(m.title || "")}">`}</div>
+      <div class="jr-lb-cap"><strong>${esc(m.title || "")}</strong>${m.month ? JR_MONTHS[m.month - 1] + " " : ""}${esc(String(m.year))}${m.media.length > 1 ? ` · ${i + 1} of ${m.media.length}` : ""}</div>
+      <div class="jr-lb-bar">
+        ${m.media.length > 1 ? `<button data-lb="prev" ${i === 0 ? "disabled" : ""}>◀◀</button>` : ""}
+        <button data-lb="close">■ STOP</button>
+        ${m.media.length > 1 ? `<button data-lb="next" ${i === m.media.length - 1 ? "disabled" : ""}>▶▶</button>` : ""}
+      </div>`;
+    lb.querySelector('[data-lb="close"]').addEventListener("click", close);
+    const p = lb.querySelector('[data-lb="prev"]'), n = lb.querySelector('[data-lb="next"]');
+    if (p) p.addEventListener("click", () => { i--; draw(); });
+    if (n) n.addEventListener("click", () => { i++; draw(); });
+    lb.querySelector('[data-lb="close"]').focus();
+  }
+  lb.onclick = e => { if (e.target === lb || e.target.classList.contains("jr-lb-stage")) close(); };
+  lb.hidden = false;
+  document.addEventListener("keydown", onKey);
+  draw();
+}
+
+/* ---------- recording form ---------- */
+function jrOpenForm(opts) {
+  jrForm = opts;
+  jrDraftFiles.forEach(f => URL.revokeObjectURL(f.url));
+  jrDraftFiles = [];
+  const existing = opts.id ? jrLoad().memories.find(m => m.id === opts.id) : null;
+  jrDraftKeep = existing ? [...(existing.media || [])] : [];
+  if (opts.year && opts.year !== jrYear) { jrGo(opts.year); jrForm = opts; jrDraftKeep = existing ? [...(existing.media || [])] : []; }
+  jrRenderForm();
+  const slot = document.getElementById("jr-form-slot");
+  if (slot) slot.scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(() => { const t = document.getElementById("jr-f-title"); if (t && !existing) t.focus({ preventScroll: true }); }, 350);
+}
+function jrRenderForm() {
+  const slot = document.getElementById("jr-form-slot");
+  if (!slot || !jrForm) return;
+  const d = jrLoad();
+  const m = jrForm.id ? d.memories.find(x => x.id === jrForm.id) : null;
+  const v = m || { year: jrForm.year || jrYear, month: "", title: jrForm.prompt || "", story: "", hisVersion: "", dad: "", verdict: "" };
+  const years = jrYears(d);
+  slot.innerHTML = `
+    <div class="card jr-form">
+      <h3><span class="jr-rec">REC</span> ${m ? "Re-recording a memory" : "Recording a memory"}</h3>
+      <div class="field"><label for="jr-f-title">What do we call it?</label>
+        <input id="jr-f-title" maxlength="90" value="${esc(v.title)}" placeholder="e.g. The lift home from Brighton"></div>
+      <div class="field-grid two">
+        <div class="field"><label for="jr-f-year">Year</label>
+          <select id="jr-f-year">${years.map(y => `<option ${+v.year === y ? "selected" : ""}>${y}</option>`).join("")}</select></div>
+        <div class="field"><label for="jr-f-month">Month <span class="hint">(if you remember)</span></label>
+          <select id="jr-f-month"><option value="">No idea</option>${JR_MONTHS.map((mo, i) => `<option value="${i + 1}" ${+v.month === i + 1 ? "selected" : ""}>${mo}</option>`).join("")}</select></div>
+      </div>
+      <div class="field"><label for="jr-f-story">What happened</label>
+        <textarea id="jr-f-story" rows="5" placeholder="${esc(jrForm.prompt ? `${jrForm.prompt}…` : "Set the scene. Who said what. Who should have known better.")}">${esc(v.story)}</textarea></div>
+      <div class="field"><label for="jr-f-his">${esc(robName())}'s version of events <span class="hint">(leave it blank — he'll want to fill it in)</span></label>
+        <textarea id="jr-f-his" rows="3" placeholder="“That is not how it happened.”">${esc(v.hisVersion || "")}</textarea></div>
+      <div class="field"><label>Who was being the dad?</label>
+        <div class="jr-pick" data-jr-pick="dad">${JR_DADS.map(x => `<button type="button" class="chip ${v.dad === x.key ? "active" : ""}" data-val="${x.key}" aria-pressed="${v.dad === x.key}">${x.emoji} ${esc(x.label())}</button>`).join("")}</div></div>
+      <div class="field"><label>How did the parenting go?</label>
+        <div class="jr-pick" data-jr-pick="verdict">${JR_VERDICTS.map(x => `<button type="button" class="chip ${v.verdict === x.key ? "active" : ""}" data-val="${x.key}" aria-pressed="${v.verdict === x.key}">${x.emoji} ${esc(x.label)}</button>`).join("")}</div></div>
+      <div class="field"><label>Photos &amp; videos</label>
+        <div class="jr-previews" id="jr-previews"></div>
+        <span class="btn ghost small jr-file-btn">＋ Add photos or videos<input type="file" id="jr-f-files" accept="image/*,video/*" multiple aria-label="Add photos or videos"></span>
+        <p class="hint-line">Kept on this phone only. Photos are shrunk to a sensible size; videos are kept as they are, so shorter is kinder.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="jr-f-save">■ Stop &amp; save to tape</button>
+        <button class="btn ghost" id="jr-f-cancel">Cancel</button>
+      </div>
+    </div>`;
+  slot.querySelectorAll("[data-jr-pick]").forEach(group => group.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    const was = c.classList.contains("active");
+    group.querySelectorAll(".chip").forEach(x => { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+    if (!was) { c.classList.add("active"); c.setAttribute("aria-pressed", "true"); }
+  })));
+  document.getElementById("jr-f-files").addEventListener("change", e => {
+    [...e.target.files].forEach(f => {
+      const type = f.type.startsWith("video") ? "video" : "image";
+      jrDraftFiles.push({ tmp: `t-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, blob: f, type, url: URL.createObjectURL(f) });
+    });
+    e.target.value = "";
+    jrRenderPreviews();
+  });
+  document.getElementById("jr-f-cancel").addEventListener("click", () => {
+    jrDraftFiles.forEach(f => URL.revokeObjectURL(f.url));
+    jrForm = null; jrDraftFiles = []; jrDraftKeep = [];
+    slot.innerHTML = "";
+  });
+  document.getElementById("jr-f-save").addEventListener("click", jrSaveForm);
+  jrRenderPreviews();
+}
+async function jrRenderPreviews() {
+  const box = document.getElementById("jr-previews");
+  if (!box) return;
+  const kept = await Promise.all(jrDraftKeep.map(async it => ({ key: it.id || it.src, url: await jrMediaUrl(it), type: it.type, kept: true })));
+  const items = [...kept, ...jrDraftFiles.map(f => ({ key: f.tmp, url: f.url, type: f.type }))];
+  box.innerHTML = items.map(it => `
+    <div class="jr-prev">
+      ${it.type === "video" ? `<video src="${esc(it.url)}#t=0.1" preload="metadata" muted playsinline></video><span class="jr-tag">VIDEO</span>` : `<img src="${esc(it.url)}" alt="">`}
+      <button type="button" data-jr-unpick="${esc(it.key)}" aria-label="Remove">✕</button>
+    </div>`).join("");
+  box.querySelectorAll("[data-jr-unpick]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.jrUnpick;
+    jrDraftKeep = jrDraftKeep.filter(it => (it.id || it.src) !== k);
+    const f = jrDraftFiles.find(x => x.tmp === k);
+    if (f) URL.revokeObjectURL(f.url);
+    jrDraftFiles = jrDraftFiles.filter(x => x.tmp !== k);
+    jrRenderPreviews();
+  }));
+}
+async function jrSaveForm() {
+  const btn = document.getElementById("jr-f-save");
+  const title = document.getElementById("jr-f-title").value.trim();
+  const story = document.getElementById("jr-f-story").value.trim();
+  if (!title && !story && !jrDraftFiles.length && !jrDraftKeep.length) { toast("Nothing recorded yet"); document.getElementById("jr-f-title").focus(); return; }
+  const pick = k => { const a = document.querySelector(`[data-jr-pick="${k}"] .chip.active`); return a ? a.dataset.val : ""; };
+  btn.disabled = true; btn.textContent = "Saving to tape…";
+  const added = [];
+  try {
+    for (const f of jrDraftFiles) {
+      const blob = f.type === "image" ? await jrShrinkImage(f.blob) : f.blob;
+      const id = `m-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      await jrMediaPut({ id, blob, type: f.type, mime: blob.type || f.blob.type, name: f.blob.name || "" });
+      added.push({ id, type: f.type });
+    }
+  } catch {
+    for (const it of added) { try { await jrMediaDel(it.id); } catch {} }
+    btn.disabled = false; btn.textContent = "■ Stop & save to tape";
+    toast("Couldn't save those — the phone may be out of space");
+    return;
+  }
+  const d = jrLoad();
+  const existing = jrForm.id ? d.memories.find(x => x.id === jrForm.id) : null;
+  const rec = {
+    id: existing ? existing.id : `mem-${Date.now()}`,
+    year: +document.getElementById("jr-f-year").value,
+    month: +document.getElementById("jr-f-month").value || "",
+    title, story,
+    hisVersion: document.getElementById("jr-f-his").value.trim(),
+    dad: pick("dad"), verdict: pick("verdict"),
+    media: [...jrDraftKeep, ...added],
+  };
+  if (existing) {
+    const dropped = (existing.media || []).filter(it => it.id && !rec.media.some(x => x.id === it.id));
+    for (const it of dropped) { jrForgetUrl(it.id); try { await jrMediaDel(it.id); } catch {} }
+    d.memories[d.memories.indexOf(existing)] = rec;
+  } else d.memories.push(rec);
+  jrSave(d);
+  jrDraftFiles.forEach(f => URL.revokeObjectURL(f.url));
+  jrForm = null; jrDraftFiles = []; jrDraftKeep = [];
+  jrYear = rec.year;
+  renderJourney();
+  toast(existing ? "Re-recorded" : `Saved to the ${rec.year} tape`);
+  setTimeout(() => {
+    const card = document.querySelector(`[data-jr-mem="${CSS.escape(rec.id)}"]`);
+    if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash"); }
+  }, 80);
+}
+
+/* ---------- pack / unpack: phone to phone, no server ---------- */
+function jrBlobToDataUrl(blob) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+}
+async function jrPack() {
+  const status = document.getElementById("jr-pack-status");
+  const d = jrLoad();
+  if (!d.memories.length && !d.dadisms.length) { status.textContent = "Nothing recorded on this phone yet."; return; }
+  status.textContent = "Packing…";
+  try {
+    const media = [];
+    for (const m of d.memories) for (const it of m.media || []) {
+      if (!it.id) continue;
+      const rec = await jrMediaGet(it.id);
+      if (rec) media.push({ id: rec.id, type: rec.type, mime: rec.mime, data: await jrBlobToDataUrl(rec.blob) });
+    }
+    const payload = { app: "RobAJobBob", kind: "life-and-trials", version: 1, packedAt: new Date().toISOString(), journey: d, media };
+    const name = `life-and-trials-${new Date().toISOString().slice(0, 10)}.json`;
+    const file = new File([JSON.stringify(payload)], name, { type: "application/json" });
+    /* On a phone the share sheet is the useful bit — straight to AirDrop or
+       WhatsApp — rather than a download that lands somewhere in Files. */
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: "Life and Trials of Rob" }); status.textContent = `Packed ${d.memories.length} memor${d.memories.length === 1 ? "y" : "ies"}.`; return; }
+      catch (e) { if (e && e.name === "AbortError") { status.textContent = ""; return; } }
+    }
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 200);
+    status.textContent = `Packed ${d.memories.length} memor${d.memories.length === 1 ? "y" : "ies"} and ${media.length} photo${media.length === 1 ? "" : "s"}/video${media.length === 1 ? "" : "s"}.`;
+  } catch { status.textContent = "Couldn't pack the tapes on this phone."; }
+}
+async function jrUnpack(file) {
+  const status = document.getElementById("jr-pack-status");
+  status.textContent = "Unpacking…";
+  try {
+    const p = JSON.parse(await file.text());
+    if (!p || p.kind !== "life-and-trials" || !p.journey) throw new Error("not a tape pack");
+    for (const m of p.media || []) {
+      const blob = await (await fetch(m.data)).blob();
+      await jrMediaPut({ id: m.id, blob, type: m.type, mime: m.mime });
+    }
+    /* Merge, never replace: both phones may have recorded things the other
+       hasn't got, and unpacking shouldn't cost either of them anything. */
+    const d = jrLoad(), inc = p.journey;
+    let added = 0;
+    (inc.memories || []).forEach(m => {
+      const i = d.memories.findIndex(x => x.id === m.id);
+      if (i < 0) { d.memories.push(m); added++; }
+      else if (!d.memories[i].hisVersion && m.hisVersion) d.memories[i].hisVersion = m.hisVersion;
+    });
+    (inc.dadisms || []).forEach(q => { if (!d.dadisms.some(x => x.id === q.id)) d.dadisms.push(q); });
+    Object.entries(inc.years || {}).forEach(([y, meta]) => { d.years[y] = { ...meta, ...(d.years[y] || {}) }; });
+    const starts = [d.startYear, inc.startYear].map(Number).filter(Boolean);
+    if (starts.length) d.startYear = Math.min(...starts);
+    jrSave(d);
+    renderJourney();
+    document.getElementById("jr-pack-status").textContent = added ? `Unpacked ${added} new memor${added === 1 ? "y" : "ies"}.` : "Unpacked — nothing new on those tapes.";
+  } catch { status.textContent = "That file isn't a Life and Trials pack."; }
+}
+document.addEventListener("keydown", e => {
+  const view = document.getElementById("view-journey");
+  if (!view || !view.classList.contains("active") || !document.getElementById("jr-deck")) return;
+  if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (document.getElementById("jr-lb") && !document.getElementById("jr-lb").hidden) return;
+  const years = jrYears(jrLoad()), idx = years.indexOf(jrYear);
+  if (e.key === "ArrowLeft" && idx > 0) jrGo(years[idx - 1], "rew");
+  if (e.key === "ArrowRight" && idx < years.length - 1) jrGo(years[idx + 1], "ff");
+});
+
 /* ===================================== BOOT ===================================== */
 function renderAll() {
   const photo = loadPhoto();
@@ -3733,10 +5221,16 @@ function renderAll() {
   document.getElementById("strip-sub").textContent = `Hey ${profile.name} · career & travel plan`;
   const apName = document.getElementById("apName");
   if (apName && document.activeElement !== apName) apName.value = profile.name;
-  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderApply(); renderSkills(); renderToolkit(); renderProfile();
+  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderApply(); renderSkills(); renderToolkit(); renderVisas(); renderJourney(); renderProfile();
 }
 renderNav();
 renderAll();
+/* Ask the browser to treat this app's data as worth keeping. Without it, a
+   browser short on space (or Safari, for a site not opened in a while) may
+   clear localStorage and IndexedDB on its own — which here means saved
+   applications, the experience log and every Life and Trials video. Granted
+   silently where it's granted at all; refused costs nothing. */
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch {}
 /* A shared or bookmarked #apply link should open on Apply, not bounce to Home. */
 const bootTab = (location.hash || "").slice(1);
 switchTab(TABS.some(t => t.key === bootTab) ? bootTab : "home", true);

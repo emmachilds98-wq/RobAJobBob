@@ -3,7 +3,7 @@
 A personal career & travel planning app built for one specific person — Rob (Robert Kirkpatrick),
 not a generic product. It's an installable, phone-first PWA — built to live on his iPhone home
 screen, with a full responsive web view too — that sits alongside his day-to-day life at
-Bespoke Events London and helps him think through five things at once:
+Bespoke Events London and helps him think through five things at once — plus one tab that's about something else entirely (Life and Trials of Rob, below):
 
 1. **Long-term career** — he's not sure yet, and that's fine. The Career Compass turns his real
    background (Bespoke Events London, running the bar solo at Cheeky Clucker, a Music Management degree
@@ -24,7 +24,7 @@ Bespoke Events London and helps him think through five things at once:
    named where they exist), and drafts a tailored pitch, CV bullets and STAR-format interview
    prep — no external AI calls, just a transparent keyword-matching engine running entirely
    on-device. It isn't fixed to what was known when this was built either: a "Your own talking
-   points" section on the You tab lets him add anything else worth using — a project, a specific
+   points" section on the About Rob tab lets him add anything else worth using — a project, a specific
    achievement — and **every Experience Log entry from the Kit tab is matched too**, so the tool
    gets better at its job every time he records having done something. Saved applications track a
    real status (applied / interview / offer / rejected) plus free-text notes and a "next step by"
@@ -75,6 +75,53 @@ works the whole route backwards from it:
 - **A per-leg verdict** — `ok`, `tight` (starts after the cut-off but inside the roughly
   12-month first-entry window a granted visa gives, so it works only with no slack) or `blocked`
   (starts so far past it that no application lodged in time could still be used).
+
+Two dates are stricter than "before the 36th birthday" and the tab shows both. Australia's
+deadline is midnight Australian Eastern time on the day *before* the birthday, so the app
+treats that day as the last one for every leg. New Zealand only takes UK applicants who
+normally live in the UK, meaning not away for more than two years when they apply. On a
+route with a long Australian stretch first, the New Zealand leg gets its own earlier
+"apply by" date, two years after leaving.
+
+### Visas & dates
+
+A page of its own, reached from the switcher at the top of the Route tab (and a Home card), built
+to make the paperwork as hard to get wrong as possible:
+
+- **Your dates** — every date that matters, in order, with a countdown: when to apply for each
+  visa, the latest day the trip can start, when to get into Canada's IEC pool (six months before
+  the 36th birthday, because an invitation can take a few rounds), and the very last day. With no
+  start date set yet, each one is the *latest* it can happen; set a start date on the Route tab
+  and they come forward.
+- **One tap into the phone's calendar.** "Add all the dates to my calendar" builds a calendar file
+  on the phone (nothing is sent anywhere). Every date gets three nudges: a separate "3 months to
+  go" event, then alerts 30 days and 1 week before, at 9am. On an iPhone it opens the Calendar
+  "Add All" sheet. Not yet tried on a real iPhone, so worth checking once.
+- **How to apply, step by step** — for Australia, New Zealand and Canada: a big button straight to
+  the official application, the key facts, five or six numbered steps, what to sort out in the
+  first week after landing (tax file number, IRD number, SIN, bank account), and the official
+  links. UK passports are exempt from Australia's new second/third-year registration and
+  invitation process from 1 March 2027.
+- **Before you leave the UK** — passport expiry, ACRO police certificate, P85 for HMRC, voluntary
+  National Insurance, each with its gov.uk link.
+- **Roughly what it costs** — visa fees, flights, insurance and the "landing money" each visa
+  expects, converted to pounds at rough rates. For the default route that's roughly
+  £12,500–£17,500 for the whole five years *if he earned nothing at all*, and about £4,750 needed
+  before leaving. He already has savings in place, and a savings figure on the About Rob tab
+  checks the estimate against it.
+
+The Apply tab also has **"Your CV, once you're over there"**: what changes in each country (no
+photo or date of birth, a right-to-work line near the top, local phone number, the bar-work
+certificate each place needs: RSA in Australia, Serving It Right or Smart Serve in Canada).
+
+**Fewer tabs.** The bottom bar is Home, Career, Route, Apply, Kit, About, Trials. Route has a
+switcher for Route / Visas & dates / Casual jobs, and Apply has one for Check an ad / How to say
+it (the Skills tab). Old links to `#jobs` and `#skills` still work.
+
+**His own corrections.** On the About Rob tab every job in the work history has an ✎ Edit button
+(title, company, dates, description). Edits are kept separately, so "Back to the original" is
+always there, and they flow through to the Skills tab and CV copy. Cheeky Clucker is set to
+Jul 2022 – Jul 2024 as a best guess; he can fix it there.
 
 Plus concrete advice on making the most of each scheme before then, and the reasoning behind the
 default Australia → New Zealand → Canada order and what would change it.
@@ -135,7 +182,7 @@ GitHub Pages, and easy to hand-edit without a build step.
     would put other people's jobs in it.
   - `EVIDENCE_BANK` — keyword → real-experience mappings the Apply tab matches job specs against,
     each also carrying a `star` field (an interview-prep prompt for that piece of evidence).
-    Anything he adds himself via the You tab's "Your own talking points" lives in
+    Anything he adds himself via the About Rob tab's "Your own talking points" lives in
     `localStorage` under the same shape and is merged in at match time — `EVIDENCE_BANK` alone
     isn't the full picture once he's used that.
   - `SKILL_STORIES` — the Skills tab: one entry per transferable skill, each carrying the jobs
@@ -167,7 +214,7 @@ GitHub Pages, and easy to hand-edit without a build step.
 ## The Apply tab
 
 Paste a real job ad in and it's checked against three merged sources — the built-in
-`EVIDENCE_BANK`, his own talking points from the You tab, and every Experience Log entry from the
+`EVIDENCE_BANK`, his own talking points from the About Rob tab, and every Experience Log entry from the
 Kit tab — by simple, inspectable keyword matching. Nothing is sent anywhere, there's no API call
 and no AI model involved, just word-boundary matching against real, named experience (single-word
 keywords like "av" match as whole words only, so they don't false-positive inside words like
@@ -261,6 +308,49 @@ surfaces) so legibility always wins when it's asked for. Motion is equally optio
 staggered entrance, the drifting plane and the two confetti moments — finishing the Prep Kit
 checklist, and marking an application as an offer — are all off under `prefers-reduced-motion`.
 
+## Life and Trials of Rob
+
+The one tab that isn't about a job or a visa. It's the history of Rob and Emma's friendship,
+year by year, set up as a shelf of home-video tapes. The running joke is a custody hearing:
+two grown adults taking turns being the dad. Mostly Rob, sometimes Emma, and now and then
+nobody at all. Good and bad both go on tape, because the point isn't that he always got it
+right. The point is that he turned up.
+
+- **The custody hearing** is a camcorder-viewfinder card at the top. It keeps a running score
+  of *dad points* (one per memory where that person was on dad duty) and gives a "current
+  ruling" that changes with the score. It also has a **Play a random one** button.
+- **The tape shelf** has one VHS spine per year, from the year it started up to now. Each spine
+  shows the year, its nickname, how many memories are on it, and a trophy if someone won
+  *Dad of the year*. To move between years, tap a spine, swipe across the tape that's playing,
+  use the ◀◀ REW / FF ▶▶ buttons, or press the arrow keys on a keyboard. An empty year says so,
+  in character.
+- **Each memory** is a slightly crooked polaroid. It holds a title, an optional month, the
+  story, any number of photos and videos (tap to open full screen), and two rubber stamps.
+  One says **who was being the dad** (Rob / Emma / joint custody / no adults present). The
+  other says **how it went** (Dad of the year / Meant well / Questionable parenting). There's
+  a separate **"Rob's version of events"** box on every memory, left for him to argue back in.
+- **Prompts, not invented history.** Nothing about the friendship is made up. Instead the
+  page offers tappable starters ("The worst advice he ever gave (and I took)", "A lift home
+  he didn't have to give", "The time I had to be the grown-up"…), and each one opens the
+  recording form with that title already filled in.
+- **Dad-isms** is a wall of speech bubbles: things one of them says that the other now says too.
+
+**Where it's stored.** The words go in `localStorage` (`robajobbob-journey`), so the normal
+backup includes them. Photos and videos go in IndexedDB (`robajobbob-journey-media`),
+because a single phone video is bigger than localStorage's whole allowance. Photos are
+scaled down to 1800px when saved; videos are kept as they are. Nothing is uploaded. To get
+memories from one phone to the other, **Pack up the tapes** puts everything, media included,
+into one file and opens the phone's share sheet (AirDrop, WhatsApp…). **Unpack** on the
+other phone merges that file in and never overwrites what's already there.
+
+**Built-in memories.** `JOURNEY_BUILTIN` in `index.html` can hold memories that ship with
+the app and appear on every phone. Their media files go in a `journey/` folder next to
+`index.html`. Note that **this repository and its GitHub Pages site are public**: anything
+put there can be seen by anyone who has the link. That's why it ships empty, and why
+recording on the phone is the default. The service worker never caches `journey/` and
+never caches ranged requests, because Safari refuses to play a video served whole out of a
+cache.
+
 ## Settings (the cog, top right)
 
 Tap the gear icon on any screen for:
@@ -275,7 +365,7 @@ Tap the gear icon on any screen for:
   palette.
 - **Layout** — Auto (follows window width live) / Phone view / Web view. Only shown at
   desktop widths — a phone always gets the phone layout no matter what's saved.
-- **First name** — synced with the same name shown on the **You** tab.
+- **First name** — synced with the same name shown on the **About Rob** tab.
 - **Backup / restore** — exports everything (profile, route, checklist, notes, photo, saved
   applications) as one JSON file, and can restore it back on a new phone.
 - **Use previous version** — if an update ever looks wrong, swap back to the version from
@@ -283,7 +373,7 @@ Tap the gear icon on any screen for:
 
 ## Personalizing it
 
-Open the **You** tab to set his name, contact details, role, education, background, nationality,
+Open the **About Rob** tab to set his name, contact details, role, education, background, nationality,
 visa status, driving licence and certificates — everything saves to `localStorage`, so it's
 private to whoever opens it on that device. It also shows his real work history timeline, which
 is what the Apply tab's matching is built on, with a link straight through to the **Skills**
