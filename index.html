@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-lowlight="1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RobAJobBob — Career &amp; Travel Planner</title>
 <meta name="description" content="A personal career-and-5-year-working-holiday planner, built for one specific person.">
-<meta name="theme-color" id="themeColorMeta" content="#12182B">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" id="themeColorMeta" content="#110E17">
+<meta name="color-scheme" content="dark light">
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,13 +23,15 @@
   /* ---------- base tokens (overwritten at runtime by the colour engine below;
      these are just the first-paint fallback, set to the default "Sunrise" look) --------- */
   :root {
-    --paper: hsl(6 26% 97%); --paper-raised: hsl(6 36% 99%); --paper-sunk: hsl(6 22% 92%);
-    --line: hsl(6 20% 81%);
-    --ink: hsl(6 34% 12%); --ink-soft: hsl(6 19% 34%); --ink-faint: hsl(6 12% 52%);
-    --coral: hsl(8 74% 50%); --coral-ink: hsl(8 72% 30%); --coral-tint: hsl(8 62% 93%);
-    --teal: hsl(156 56% 27%); --teal-ink: hsl(156 56% 20%); --teal-tint: hsl(156 40% 89%);
-    --mustard: hsl(40 78% 42%); --mustard-ink: hsl(40 68% 27%); --mustard-tint: hsl(40 58% 89%);
-    --sky: hsl(306 46% 40%); --sky-ink: hsl(306 46% 27%); --sky-tint: hsl(306 42% 91%);
+    /* first paint is the default look — dark, Sunrise accents — so the app
+       never flashes white before the colour engine runs */
+    --paper: hsl(257.2 26% 7%); --paper-raised: hsl(257.2 22% 11%); --paper-sunk: hsl(257.2 26% 5%);
+    --line: hsl(257.2 18% 20%); --ink: hsl(257.2 30% 95%); --ink-soft: hsl(257.2 16% 76%);
+    --ink-faint: hsl(257.2 11% 58%); --coral: hsl(6.0 86% 69%); --coral-ink: hsl(6.0 80% 82%);
+    --coral-tint: hsl(6.0 40% 17%); --teal: hsl(156.0 52% 60%); --teal-ink: hsl(156.0 48% 80%);
+    --teal-tint: hsl(156.0 34% 15%); --mustard: hsl(51.0 72% 64%); --mustard-ink: hsl(51.0 64% 80%);
+    --mustard-tint: hsl(51.0 40% 15%); --sky: hsl(306.0 58% 70%); --sky-ink: hsl(306.0 52% 83%);
+    --sky-tint: hsl(306.0 36% 16%);
 
     --shadow-sm: 0 2px 10px -4px rgba(18,24,43,0.20);
     --shadow-md: 0 12px 28px -12px rgba(18,24,43,0.32);
@@ -1032,6 +1034,234 @@
   .cost-line b { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
   @media (max-width: 360px) { .cost-total { grid-template-columns: 1fr; } }
   .home-dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* ===================== DARK (the default) + polish =====================
+     Night surfaces need different light: shadows go properly black, every
+     raised surface gets a hairline highlight along its top edge, callouts
+     glow with their colour instead of being filled with it, and buttons
+     carry dark text on the bright accent, which reads better than white. */
+  :root[data-lowlight="1"] {
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.35), 0 8px 22px -12px rgba(0,0,0,0.65);
+    --shadow-md: 0 2px 6px rgba(0,0,0,0.35), 0 28px 50px -26px rgba(0,0,0,0.8);
+    --shadow-lift: 0 6px 14px -6px rgba(0,0,0,0.45), 0 24px 44px -20px rgba(0,0,0,0.75);
+    --glass: inset 0 1px 0 rgba(255,255,255,0.055);
+  }
+  :root[data-lowlight="1"] .app-frame::before {
+    opacity: 1; height: 760px;
+    background:
+      radial-gradient(60% 38% at 0% 0%, color-mix(in srgb, var(--coral) 17%, transparent), transparent 72%),
+      radial-gradient(55% 36% at 100% 2%, color-mix(in srgb, var(--sky) 15%, transparent), transparent 72%),
+      radial-gradient(80% 42% at 50% 100%, color-mix(in srgb, var(--teal) 9%, transparent), transparent 72%);
+  }
+  :root[data-lowlight="1"] .app-frame::after { opacity: 0.06; mix-blend-mode: soft-light; }
+  :root[data-lowlight="1"] :is(.card, .nav-card, .ticket, .tag-card, .visa-card, details.info, .bridge-row, .order-row) {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--paper-raised) 93%, white), var(--paper-raised) 62%);
+    box-shadow: var(--glass), var(--shadow-sm);
+  }
+  @media (hover: hover) { :root[data-lowlight="1"] :is(.card, .nav-card, .tag-card):hover { box-shadow: var(--glass), var(--shadow-lift); } }
+  :root[data-lowlight="1"] .callout {
+    background: linear-gradient(120deg, color-mix(in srgb, var(--callout-c, var(--coral)) 15%, var(--paper-raised)) 0%, var(--paper-raised) 78%);
+    border-color: color-mix(in srgb, var(--callout-c, var(--coral)) 40%, transparent);
+    box-shadow: var(--glass), var(--shadow-sm);
+  }
+  :root[data-lowlight="1"] .callout > .icon { background: color-mix(in srgb, var(--callout-c, var(--coral)) 18%, var(--paper)); }
+  :root[data-lowlight="1"] .callout::before { box-shadow: 0 0 18px var(--callout-c, var(--coral)); }
+  :root[data-lowlight="1"] .btn:not(.ghost) { color: var(--paper-sunk); background-image: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 60%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 22px -10px color-mix(in srgb, var(--coral) 70%, transparent); }
+  :root[data-lowlight="1"] .btn.ghost { background: color-mix(in srgb, var(--paper-raised) 80%, transparent); border-color: var(--line); box-shadow: var(--glass); }
+  :root[data-lowlight="1"] .chip.active { background: var(--ink); color: var(--paper); }
+  :root[data-lowlight="1"] .topstrip::before { opacity: 0.72; }
+  :root[data-lowlight="1"] .bottomnav { background: color-mix(in srgb, var(--paper-raised) 80%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); border-top-color: color-mix(in srgb, var(--line) 70%, transparent); box-shadow: 0 -10px 30px -16px rgba(0,0,0,0.8); }
+  :root[data-lowlight="1"] .navbtn.active::before { background: color-mix(in srgb, var(--coral) 22%, transparent); box-shadow: 0 0 16px -4px color-mix(in srgb, var(--coral) 60%, transparent); }
+  :root[data-lowlight="1"] :is(.hero, .jr-cam) { box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255,255,255,0.07); }
+  :root[data-lowlight="1"] .eyebrow { background: color-mix(in srgb, var(--paper-raised) 75%, transparent); box-shadow: var(--glass); }
+  :root[data-lowlight="1"] .page-title::after { box-shadow: none; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--coral) 60%, transparent)); }
+  :root[data-lowlight="1"] .field :is(input, select, textarea) { background: var(--paper-sunk); border-color: var(--line); }
+  :root[data-lowlight="1"] .subnav { background: var(--paper-sunk); box-shadow: inset 0 1px 3px rgba(0,0,0,0.4); }
+  :root[data-lowlight="1"] .subnav-btn.active { background: var(--paper-raised); box-shadow: var(--glass), var(--shadow-sm); color: var(--ink); }
+  :root[data-lowlight="1"] .progress { background: var(--paper-sunk); box-shadow: inset 0 1px 3px rgba(0,0,0,0.5); }
+  :root[data-lowlight="1"] .progress > span { box-shadow: 0 0 14px -2px color-mix(in srgb, var(--coral) 70%, transparent); }
+  @media (min-width: 560px) { :root[data-lowlight="1"] body { background: radial-gradient(90% 70% at 50% 0%, var(--paper) 0%, var(--paper-sunk) 70%); } }
+  :root[data-lowlight="1"] ::selection { background: color-mix(in srgb, var(--coral) 40%, transparent); }
+
+  /* polish, both modes: titles get a touch of tracking, headings anchor below
+     the sticky bar when the menu jumps to them, and section heads breathe */
+  .view :is(h2, h3) { scroll-margin-top: 92px; }
+  .page-lede { line-height: 1.6; }
+  .section-head { margin-bottom: 14px; }
+  section + section { margin-top: 36px; }
+
+  /* ===================== MENU: dropdowns in the side menu (and the phone drawer) ===================== */
+  .mn-btn { display: flex; }
+  [data-layout="web"] .mn-btn { display: none; }
+  .mn-group + .mn-group { margin-top: 2px; }
+  .mn-row { display: flex; align-items: center; gap: 2px; }
+  .mn-main {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; background: none; border: none;
+    padding: 10px 12px; border-radius: var(--radius-s); cursor: pointer; color: var(--ink-soft); font-size: 0.92rem; font-weight: 600;
+    transition: background .15s ease, color .15s ease;
+  }
+  .mn-main span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mn-main .icon { width: 19px; height: 19px; flex: none; }
+  .mn-main:hover { background: var(--paper-sunk); color: var(--ink); }
+  .mn-main.active { background: color-mix(in srgb, var(--coral) 16%, transparent); color: var(--coral-ink); }
+  .mn-main.active .icon { color: var(--coral); }
+  .mn-toggle { flex: none; width: 34px; height: 34px; border: none; border-radius: 10px; background: none; color: var(--ink-faint); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .mn-toggle:hover { background: var(--paper-sunk); color: var(--ink); }
+  .mn-toggle .icon { width: 16px; height: 16px; transition: transform .25s cubic-bezier(.2,.9,.3,1.2); }
+  .mn-group.open .mn-toggle .icon { transform: rotate(90deg); }
+  .mn-kids { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s cubic-bezier(.2,.8,.2,1); }
+  .mn-group.open .mn-kids { grid-template-rows: 1fr; }
+  .mn-kids-inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .28s; }
+  .mn-group.open .mn-kids-inner { visibility: visible; transition: none; }
+  .mn-kids-list { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 21px; padding-left: 12px; border-left: 1.5px solid var(--line); }
+  .mn-kid { text-align: left; background: none; border: none; padding: 7px 10px; border-radius: 9px; cursor: pointer; color: var(--ink-faint); font-size: 0.84rem; font-weight: 550; position: relative; }
+  .mn-kid:hover { color: var(--ink); background: var(--paper-sunk); }
+  .mn-kid.active { color: var(--coral-ink); font-weight: 650; }
+  .mn-kid.active::before { content: ""; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--coral); box-shadow: 0 0 8px var(--coral); }
+  .mn-kid.page::after { content: "→"; margin-left: 6px; opacity: 0.5; }
+  [data-layout="web"] .sidebar { overflow-y: auto; scrollbar-width: thin; }
+
+  .mn-overlay { position: fixed; inset: 0; z-index: 70; background: rgba(4,5,12,0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .mn-overlay.open { opacity: 1; pointer-events: auto; }
+  .mn-drawer {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 71; width: min(320px, 86%); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--paper-raised); border-right: 1px solid var(--line); box-shadow: 20px 0 60px -20px rgba(0,0,0,0.7);
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 12px calc(20px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-104%); transition: transform .32s cubic-bezier(.2,.85,.2,1); visibility: hidden;
+  }
+  .mn-drawer.open { transform: none; visibility: visible; }
+  .mn-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 14px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .mn-drawer-head strong { font-family: var(--font-display); font-size: 1.1rem; }
+  .mn-drawer-head small { display: block; font-size: 0.7rem; color: var(--ink-faint); letter-spacing: 0.06em; text-transform: uppercase; }
+  @media (min-width: 560px) { .mn-overlay, .mn-drawer { position: absolute; } }
+  [data-layout="web"] .mn-overlay, [data-layout="web"] .mn-drawer { display: none; }
+
+  /* ===================== THE ROB TAPES: the telly, the VCR, the tug of war, the reel ===================== */
+  .jr-cam { padding-bottom: 22px; }
+  .jr-tug { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 6px 0 2px; }
+  .jr-tug-end { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 0.7rem; font-weight: 650; color: var(--hero-fg-soft); min-width: 46px; }
+  .jr-tug-end .who { font-size: 2rem; line-height: 1; display: inline-block; transform-origin: 50% 90%; }
+  .jr-tug-end.rob .who { animation: jr-heave-l 1.6s ease-in-out infinite; }
+  .jr-tug-end.emma .who { animation: jr-heave-r 1.6s ease-in-out infinite .8s; }
+  @keyframes jr-heave-l { 0%, 100% { transform: rotate(-14deg) translateX(-2px); } 50% { transform: rotate(-4deg); } }
+  @keyframes jr-heave-r { 0%, 100% { transform: rotate(14deg) translateX(2px); } 50% { transform: rotate(4deg); } }
+  .jr-tug-end b { font-family: var(--font-mono); font-size: 1.15rem; color: var(--hero-accent); line-height: 1.2; }
+  .jr-rope { position: relative; height: 9px; border-radius: 999px; background: repeating-linear-gradient(118deg, #D9B27A 0 6px, #A57E47 6px 11px); box-shadow: inset 0 -1px 2px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35); }
+  .jr-rope::before { content: ""; position: absolute; left: 50%; top: -12px; bottom: -12px; width: 2px; transform: translateX(-50%); background: repeating-linear-gradient(180deg, rgba(255,255,255,.55) 0 3px, transparent 3px 6px); }
+  .jr-knot { position: absolute; top: 50%; left: var(--knot, 50%); width: 16px; height: 26px; transform: translate(-50%, -50%); border-radius: 4px; background: linear-gradient(180deg, #FF8A6B, #E5483A); box-shadow: 0 0 16px rgba(255,110,80,.7), inset 0 1px 0 rgba(255,255,255,.4); transition: left 1.3s cubic-bezier(.3,1.6,.4,1); }
+  .jr-knot::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 8px; background: #E5483A; transform: translateX(-50%); }
+  .jr-cam .jr-quip { margin-bottom: 16px; }
+
+  /* the telly */
+  .jr-tv { position: relative; border-radius: 28px; padding: 12px 12px 0; background: linear-gradient(180deg, #2B2F45 0%, #1A1D2C 60%, #13151F 100%); box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -2px 0 rgba(0,0,0,0.4); }
+  .jr-screen { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border: none; padding: 0; overflow: hidden; cursor: pointer; border-radius: 22px / 26px; background: radial-gradient(120% 90% at 50% 40%, #1B2340 0%, #090B14 75%); color: #EAF7E4; box-shadow: inset 0 0 0 3px #07080D, inset 0 0 60px rgba(0,0,0,0.85); isolation: isolate; text-align: left; }
+  .jr-screen:disabled { cursor: default; }
+  .jr-screen-media { position: absolute; inset: 0; z-index: 0; }
+  .jr-screen-media img, .jr-screen-media video { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.15) contrast(1.05); animation: jr-kb 16s ease-in-out infinite alternate; }
+  .jr-screen-media .jr-play, .jr-screen-media .jr-tc { display: none; }
+  @keyframes jr-kb { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(-3%, -2%); } }
+  /* colour bars for a tape with words but no pictures */
+  .jr-bars { position: absolute; inset: 0; background: linear-gradient(90deg, #C0C0C0 0 14.28%, #C0C000 14.28% 28.56%, #00C0C0 28.56% 42.84%, #00C000 42.84% 57.12%, #C000C0 57.12% 71.4%, #C00000 71.4% 85.68%, #0000C0 85.68% 100%); opacity: 0.55; }
+  .jr-bars::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: linear-gradient(90deg, #0000C0 0 14.28%, #111 14.28% 28.56%, #C000C0 28.56% 42.84%, #111 42.84% 57.12%, #00C0C0 57.12% 71.4%, #111 71.4% 85.68%, #C0C0C0 85.68%); }
+  /* scanlines + vignette + glass glare, over everything on the screen */
+  .jr-screen::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(160deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 32%), repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0 1px, transparent 1px 3px), radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(0,0,0,0.65) 100%); }
+  .jr-noise { position: absolute; inset: -40px; z-index: 2; pointer-events: none; opacity: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px; mix-blend-mode: screen; animation: jr-snow .35s steps(3) infinite; }
+  @keyframes jr-snow { 0% { background-position: 0 0; } 33% { background-position: -60px 40px; } 66% { background-position: 50px -30px; } 100% { background-position: -20px -70px; } }
+  .jr-tv.blank .jr-noise { opacity: 0.9; }
+  .jr-deck.jr-rew .jr-noise, .jr-deck.jr-ff .jr-noise, .jr-noise.on { animation: jr-snow .3s steps(3) infinite, jr-tune .6s ease-out forwards; }
+  .jr-deck .jr-tv.blank .jr-noise { animation: jr-snow .35s steps(3) infinite; opacity: 0.9; }
+  @keyframes jr-tune { 0% { opacity: 1; } 70% { opacity: 0.6; } 100% { opacity: 0; } }
+  .jr-roll { position: absolute; left: 0; right: 0; height: 22%; top: -25%; z-index: 3; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.10), transparent); animation: jr-roll 5.5s linear infinite; }
+  @keyframes jr-roll { to { top: 105%; } }
+  .jr-osd { position: absolute; z-index: 5; font-family: var(--font-mono); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.08em; color: #F2FFEA; text-shadow: 0 0 6px rgba(160,255,150,0.55), 0 1px 2px rgba(0,0,0,0.9); text-transform: uppercase; }
+  .jr-osd.tl { top: 14px; left: 18px; }
+  .jr-osd.tr { top: 14px; right: 18px; }
+  .jr-osd.br { bottom: 14px; right: 18px; font-size: 0.72rem; }
+  .jr-osd-year { position: absolute; z-index: 5; left: 18px; bottom: 34px; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 13vw, 3.6rem); line-height: 0.9; letter-spacing: -0.04em; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 0 24px rgba(0,0,0,.6); font-variation-settings: "opsz" 144; }
+  .jr-osd-cap { position: absolute; z-index: 5; left: 18px; right: 90px; bottom: 13px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; color: rgba(242,255,234,0.9); text-shadow: 0 1px 2px rgba(0,0,0,.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+  .jr-screen:not(:disabled):hover .jr-osd.tl { animation: jr-blink 1s steps(1) infinite; }
+  .jr-big-play { position: absolute; z-index: 5; left: 50%; top: 46%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 5px; font-size: 1.4rem; color: #fff; background: rgba(10,12,22,0.45); box-shadow: 0 0 0 2px rgba(255,255,255,0.75), 0 8px 30px rgba(0,0,0,.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: transform .2s cubic-bezier(.2,.9,.3,1.5); }
+  .jr-screen:not(:disabled):hover .jr-big-play { transform: scale(1.1); }
+  .jr-screen:not(:disabled):active .jr-big-play { transform: scale(0.94); }
+
+  /* the VCR under it */
+  .jr-vcr { display: flex; align-items: center; gap: 12px; padding: 12px 8px 14px; }
+  .jr-slot { flex: 1; min-width: 40px; height: 12px; border-radius: 4px; background: #07080D; box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08); position: relative; overflow: hidden; }
+  .jr-slot::after { content: ""; position: absolute; left: 6%; right: 6%; top: 50%; height: 2px; margin-top: -1px; background: rgba(255,255,255,0.06); }
+  .jr-deck.jr-rew .jr-slot, .jr-deck.jr-ff .jr-slot { animation: jr-gulp .5s ease; }
+  @keyframes jr-gulp { 30% { box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 0 14px rgba(255,138,107,0.6); } }
+  .jr-keys { display: flex; gap: 6px; }
+  .jr-key { min-width: 46px; height: 38px; border-radius: 10px; border: none; cursor: pointer; font-family: var(--font-mono); font-weight: 600; font-size: 0.8rem; color: #D9DDF0; background: linear-gradient(180deg, #3A3F58, #262A3C); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 3px 0 #0C0E16, 0 5px 10px rgba(0,0,0,0.4); transition: transform .08s ease, box-shadow .08s ease; }
+  .jr-key:not(:disabled):active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 #0C0E16, 0 1px 3px rgba(0,0,0,0.4); }
+  .jr-key:disabled { opacity: 0.35; cursor: default; }
+  .jr-key.play { min-width: 58px; color: #1A0A08; background: linear-gradient(180deg, #FF9C7E, #E8573F); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 3px 0 #7A2416, 0 6px 16px rgba(232,87,63,0.45); }
+  .jr-led { flex: none; font-family: var(--font-mono); font-weight: 600; font-size: 0.86rem; letter-spacing: 0.14em; color: #9CFF8A; text-shadow: 0 0 8px rgba(120,255,110,0.8); background: #050608; padding: 6px 9px; border-radius: 6px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.9); }
+  @media (max-width: 380px) {
+    .jr-slot { display: none; }
+    .jr-vcr { justify-content: space-between; }
+    .jr-key { min-width: 40px; } .jr-key.play { min-width: 50px; }
+    .jr-led { font-size: 0.74rem; letter-spacing: 0.08em; padding: 6px 7px; }
+  }
+  .jr-deck .jr-label { margin-top: 16px; }
+  .jr-deck .jr-label input.jr-nick { font-size: 1.35rem !important; margin-top: 8px; }
+
+  /* the shelf, a bit more like real cases */
+  .jr-shelf { padding-top: 20px; border-bottom: 9px solid color-mix(in srgb, var(--line) 80%, #000); box-shadow: 0 12px 18px -14px rgba(0,0,0,0.7); }
+  .jr-spine { background: linear-gradient(90deg, #0F1220 0%, #262C46 18%, #1A1F33 50%, #262C46 82%, #0F1220 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 6px 14px -6px rgba(0,0,0,0.7); }
+  .jr-spine::after { content: "VHS"; position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 0.55rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.28); }
+  .jr-spine .cnt { margin-bottom: 10px; }
+  .jr-spine.active { transform: translateY(-16px) rotate(-2deg); box-shadow: 0 0 0 2.5px var(--coral), 0 0 24px -2px color-mix(in srgb, var(--coral) 60%, transparent), var(--shadow-md); }
+
+  /* polaroids develop, stamps slam */
+  .jr-media-main img { animation: jr-develop 1.8s ease-out both; }
+  @keyframes jr-develop { 0% { filter: sepia(1) brightness(1.9) contrast(0.5) blur(3px); } 60% { filter: sepia(0.35) brightness(1.15) contrast(0.9) blur(0); } 100% { filter: none; } }
+  .jr-stamp { animation: jr-slam .5s cubic-bezier(.2,1.7,.4,1) both .35s; }
+  .jr-stamp + .jr-stamp { animation-delay: .55s; }
+  @keyframes jr-slam { 0% { opacity: 0; scale: 2.6; } 60% { opacity: 1; } 100% { opacity: 0.9; scale: 1; } }
+  :root[data-lowlight="1"] .jr-mem { background: linear-gradient(180deg, color-mix(in srgb, var(--paper-raised) 92%, white), var(--paper-raised)); box-shadow: var(--glass), var(--shadow-sm); }
+  :root[data-lowlight="1"] .jr-mem.note { background: repeating-linear-gradient(180deg, var(--paper-raised) 0 27px, color-mix(in srgb, var(--line) 70%, transparent) 27px 28px); }
+  .jr-empty { border-style: dashed; background: color-mix(in srgb, var(--paper-raised) 50%, transparent); }
+
+  /* the reel: every memory, back to back, full screen */
+  .jr-reel { position: fixed; inset: 0; z-index: 210; background: #040509; color: #F4F1EA; display: flex; flex-direction: column; }
+  .jr-reel[hidden] { display: none; }
+  .jr-reel-prog { display: flex; gap: 4px; padding: max(12px, env(safe-area-inset-top)) 14px 10px; }
+  .jr-reel-prog span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.2); overflow: hidden; }
+  .jr-reel-prog i { display: block; height: 100%; width: 0; background: #fff; }
+  .jr-reel-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; isolation: isolate; }
+  .jr-reel-stage > img { max-width: 100%; max-height: 100%; object-fit: contain; animation: jr-kb-reel 7s ease-out both; }
+  .jr-reel.paused .jr-reel-stage > img { animation-play-state: paused; }
+  @keyframes jr-kb-reel { from { transform: scale(1); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
+  .jr-reel-stage > video { max-width: 100%; max-height: 100%; background: #000; }
+  .jr-reel-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 3px), radial-gradient(120% 100% at 50% 50%, transparent 60%, rgba(0,0,0,0.6) 100%); }
+  .jr-reel-card { max-width: 34ch; padding: 24px; text-align: center; animation: jr-card-in .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes jr-card-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+  .jr-reel-card .yr { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.2em; color: #9CFF8A; text-shadow: 0 0 8px rgba(120,255,110,0.7); }
+  .jr-reel-card h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.08; margin: 10px 0 14px; color: #fff; font-variation-settings: "opsz" 144; }
+  .jr-reel-card p { margin: 0; font-size: 1rem; line-height: 1.6; color: rgba(244,241,234,0.85); white-space: pre-line; }
+  .jr-reel-card .his { margin-top: 16px; font-style: italic; color: #9FD3FF; }
+  .jr-reel-card .his span { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; margin-bottom: 3px; }
+  .jr-reel .jr-osd { z-index: 4; }
+  .jr-reel-tap { position: absolute; top: 0; bottom: 0; width: 32%; z-index: 5; border: none; background: none; cursor: pointer; }
+  .jr-reel-tap.l { left: 0; } .jr-reel-tap.r { right: 0; }
+  .jr-reel-tap.m { left: 32%; right: 32%; width: auto; }
+  .jr-reel-cap { padding: 12px 18px 4px; text-align: center; min-height: 74px; }
+  .jr-reel-cap strong { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+  .jr-reel-cap .jr-stamps { justify-content: center; margin-top: 8px; }
+  .jr-reel-cap .jr-stamp { color: #F4F1EA; }
+  .jr-reel-cap .jr-stamp.good { color: #7FE3C4; } .jr-reel-cap .jr-stamp.meant { color: #F5D27A; } .jr-reel-cap .jr-stamp.bad { color: #FF9C8A; }
+  .jr-reel-bar { display: flex; justify-content: center; gap: 8px; padding: 10px 14px max(16px, env(safe-area-inset-bottom)); }
+  .jr-reel-bar button { border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); color: #F4F1EA; border-radius: 999px; padding: 10px 16px; font-family: var(--font-mono); font-size: 0.8rem; cursor: pointer; min-width: 48px; }
+  .jr-reel-bar button:active { transform: scale(0.95); }
+  .jr-reel-end { text-align: center; animation: jr-card-in .6s ease both; }
+  .jr-reel-end h2 { font-family: var(--font-mono); letter-spacing: 0.2em; font-size: 1rem; color: #9CFF8A; text-shadow: 0 0 10px rgba(120,255,110,.7); margin-bottom: 18px; }
+  .jr-reel-end .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .jr-reel-sound { position: absolute; z-index: 6; left: 50%; bottom: 16px; transform: translateX(-50%); border: none; border-radius: 999px; padding: 8px 14px; background: rgba(0,0,0,.6); color: #fff; font-weight: 650; font-size: 0.8rem; cursor: pointer; }
+  :root[data-hc="1"] .jr-noise, :root[data-hc="1"] .jr-roll, :root[data-hc="1"] .jr-screen::after, :root[data-hc="1"] .jr-reel-stage::after { display: none; }
+  @media (prefers-reduced-motion: reduce) { .jr-noise, .jr-roll { display: none; } }
 </style>
 </head>
 <body>
@@ -1040,6 +1270,9 @@
 <div class="frame-scroll">
   <div class="topstrip">
     <div class="topstrip-inner">
+      <button class="topbtn mn-btn" id="menuBtn" type="button" aria-label="Menu" aria-controls="mnDrawer" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M4 7h16M4 12h11M4 17h16"/></svg>
+      </button>
       <div class="brand">
         <div class="brand-mark"><img src="robajobbob-icon-v2.png" alt="" width="38" height="38"></div>
         <div style="min-width:0;">
@@ -1078,6 +1311,14 @@
   </div>
 </div>
 
+  <div class="mn-overlay" id="mnOverlay"></div>
+  <nav class="mn-drawer" id="mnDrawer" aria-label="Menu" aria-hidden="true">
+    <div class="mn-drawer-head">
+      <div><small>Jump to</small><strong>Everything</strong></div>
+      <button class="topbtn" id="mnClose" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <div id="mnDrawerInner"></div>
+  </nav>
   <div class="sheet-overlay" id="sheetOverlay"></div>
   <div class="appearance-panel" id="appearancePanel" role="dialog" aria-label="Settings" aria-hidden="true">
     <button class="ap-close" id="appearanceClose" type="button" aria-label="Close">✕</button>
@@ -1098,8 +1339,8 @@
     </div>
 
     <div class="ap-row ap-toggle-row">
-      <div><p>Low-light mode</p><div class="d">A dark version of your colour theme. Off by default — never switches on by itself.</div></div>
-      <button class="ap-switch" id="lowlightSwitch" type="button" role="switch" aria-checked="false" aria-label="Low-light mode"></button>
+      <div><p>Dark mode</p><div class="d">On by default. Switch it off for a light version of your colour theme.</div></div>
+      <button class="ap-switch" id="lowlightSwitch" type="button" role="switch" aria-checked="true" aria-label="Dark mode"></button>
     </div>
 
     <div class="ap-row ap-toggle-row">
@@ -2017,16 +2258,23 @@ function computeTokens(hue, muted, dark) {
       "--sky": hsl(hue - 60, s(46), 40), "--sky-ink": hsl(hue - 60, s(46), 27), "--sky-tint": hsl(hue - 60, s(42), 91),
     };
   }
+  /* Dark surfaces lean most of the way to midnight blue whatever the theme,
+     so the page reads as night rather than as a muddy version of the light
+     colour; the theme still sets every accent and tints the surfaces a bit. */
+  const ph = mixHue(hue, 238, 0.85);
+  const ps = muted ? 12 : 26;
   return {
-    "--paper": hsl(hue, s(26), 9), "--paper-raised": hsl(hue, s(22), 14), "--paper-sunk": hsl(hue, s(24), 6),
-    "--line": hsl(hue, s(18), 24),
-    "--ink": hsl(hue, s(22), 92), "--ink-soft": hsl(hue, s(14), 72), "--ink-faint": hsl(hue, s(10), 54),
-    "--coral": hsl(hue, s(80), 70), "--coral-ink": hsl(hue, s(70), 84), "--coral-tint": hsl(hue, s(42), 20),
-    "--teal": hsl(hue + 150, s(50), 60), "--teal-ink": hsl(hue + 150, s(46), 80), "--teal-tint": hsl(hue + 150, s(32), 17),
-    "--mustard": hsl(hue + 45, s(65), 65), "--mustard-ink": hsl(hue + 45, s(60), 82), "--mustard-tint": hsl(hue + 45, s(42), 18),
-    "--sky": hsl(hue - 60, s(55), 68), "--sky-ink": hsl(hue - 60, s(50), 82), "--sky-tint": hsl(hue - 60, s(38), 18),
+    "--paper": hsl(ph, ps, 7), "--paper-raised": hsl(ph, ps * 0.85, 11), "--paper-sunk": hsl(ph, ps, 5),
+    "--line": hsl(ph, ps * 0.7, 20),
+    "--ink": hsl(ph, 30, 95), "--ink-soft": hsl(ph, 16, 76), "--ink-faint": hsl(ph, 11, 58),
+    "--coral": hsl(hue, s(86), 69), "--coral-ink": hsl(hue, s(80), 82), "--coral-tint": hsl(hue, s(40), 17),
+    "--teal": hsl(hue + 150, s(52), 60), "--teal-ink": hsl(hue + 150, s(48), 80), "--teal-tint": hsl(hue + 150, s(34), 15),
+    "--mustard": hsl(hue + 45, s(72), 64), "--mustard-ink": hsl(hue + 45, s(64), 80), "--mustard-tint": hsl(hue + 45, s(40), 15),
+    "--sky": hsl(hue - 60, s(58), 70), "--sky-ink": hsl(hue - 60, s(52), 83), "--sky-tint": hsl(hue - 60, s(36), 16),
   };
 }
+/* The short way round the colour wheel from a to b, t of the way. */
+function mixHue(a, b, t) { const d = ((b - a + 540) % 360) - 180; return a + d * t; }
 /* High contrast overrides every theme with the same fixed, near-black/white
    set — clarity wins over "make it yours" when this is switched on. */
 const HIGH_CONTRAST = {
@@ -2053,6 +2301,7 @@ function applyTheme() {
      decoration switches itself off rather than fighting the token set. */
   root.setAttribute("data-hc", savedHighContrast ? "1" : "0");
   root.setAttribute("data-lowlight", savedLowlight ? "1" : "0");
+  root.style.colorScheme = savedLowlight ? "dark" : "light";
   updateThemeColor();
 }
 function applyBright(v) {
@@ -2076,7 +2325,9 @@ function applyLayout() {
 desktopMQ.addEventListener("change", () => { if (savedLayout === "auto") applyLayout(); });
 
 var savedPalette = storeGet(K.palette) || "sunrise";
-var savedLowlight = storeGet(K.lowlight) === "1";
+/* Dark is the default: only an explicit "0" (switched off in Settings)
+   gives the light version. */
+var savedLowlight = storeGet(K.lowlight) !== "0";
 var savedHighContrast = storeGet(K.contrast) === "1";
 var savedBright = parseInt(storeGet(K.bright), 10); if (isNaN(savedBright)) savedBright = 100;
 var savedLayout = storeGet(K.layout) || "auto";
@@ -2213,7 +2464,7 @@ applyLayout();
   /* reset to default look */
   document.getElementById("appearanceReset").addEventListener("click", () => {
     savedPalette = "sunrise"; storeSet(K.palette, savedPalette);
-    savedLowlight = false; storeSet(K.lowlight, "0");
+    savedLowlight = true; storeSet(K.lowlight, "1");
     savedHighContrast = false; storeSet(K.contrast, "0");
     savedBright = 100; storeSet(K.bright, "100");
     savedLayout = "auto"; storeSet(K.layout, savedLayout);
@@ -2330,13 +2581,110 @@ const TABS = [
   { key: "skills", label: "Skills", icon: ICONS.quote, hidden: true, parent: "apply" },
   { key: "toolkit", label: "Kit", icon: ICONS.check },
   { key: "profile", label: "About Rob", short: "About", icon: ICONS.user },
-  { key: "journey", label: "Life and Trials of Rob", short: "Trials", icon: ICONS.tape },
+  { key: "journey", label: "The Rob Tapes", short: "Tapes", icon: ICONS.tape },
 ];
+/* The menu: every tab, and under each one the pages and sections inside it,
+   so "how much will it cost" or "my saved applications" is one tap from
+   anywhere. Each entry is [tab, label, heading to scroll to]; no heading
+   means the top of that tab. Same tree in the desktop side menu and the
+   phone's slide-out drawer. */
+const MENU = [
+  { tab: "home" },
+  { tab: "career", kids: [["career", "Skills already in hand", "Skills already in hand"], ["career", "The career paths", "13 paths"]] },
+  { tab: "roadmap", kids: [
+    ["roadmap", "Start date & cut-off", "When does this actually start?"],
+    ["roadmap", "The route, leg by leg", "The route, leg by leg"],
+    ["visas", "Visas & dates"],
+    ["visas", "How to apply, step by step", "How to apply"],
+    ["visas", "What it costs", "Roughly what it costs"],
+    ["jobs", "Casual jobs"],
+    ["roadmap", "Coming home", "The other side"],
+  ] },
+  { tab: "apply", kids: [
+    ["apply", "Check a job ad", "Paste the job spec"],
+    ["apply", "Saved applications", "Saved applications"],
+    ["apply", "Where to look", "Where to actually look"],
+    ["apply", "Your CV abroad", "Your CV"],
+    ["skills", "How to say it"],
+  ] },
+  { tab: "toolkit", kids: [["toolkit", "Checklist"], ["toolkit", "Experience log", "Experience Log"], ["toolkit", "Notes", "Notes to yourself"]] },
+  { tab: "profile", kids: [["profile", "Your details"], ["profile", "Work history", "Work history"], ["profile", "Talking points", "Your own talking points"]] },
+  { tab: "journey", kids: [["journey", "The tape shelf", "The tape shelf"], ["journey", "Dad-isms", "Dad-isms"], ["journey", "Share the tapes", "Getting these onto"]] },
+];
+let menuOpen = new Set();
+function menuHtml() {
+  return MENU.map(g => {
+    const t = TABS.find(x => x.key === g.tab);
+    const kids = g.kids || [];
+    return `<div class="mn-group" data-mn-group="${g.tab}">
+      <div class="mn-row">
+        <button class="mn-main" data-mn-main="${t.key}">${t.icon}<span>${esc(t.label)}</span></button>
+        ${kids.length ? `<button class="mn-toggle" data-mn-toggle="${t.key}" aria-expanded="false" aria-label="${esc(t.label)}: show what's inside">${ICONS.chevron}</button>` : ""}
+      </div>
+      ${kids.length ? `<div class="mn-kids"><div class="mn-kids-inner"><div class="mn-kids-list">${kids.map(([tab, label, head]) =>
+        `<button class="mn-kid ${!head && tab !== g.tab ? "page" : ""}" data-mn-tab="${tab}" ${head ? `data-mn-head="${esc(head)}"` : ""}>${esc(label)}</button>`).join("")}</div></div></div>` : ""}
+    </div>`;
+  }).join("");
+}
+function syncMenu(id) {
+  const navId = (TABS.find(t => t.key === id) || {}).parent || id;
+  menuOpen.add(navId);
+  document.querySelectorAll(".mn-group").forEach(g => {
+    const open = menuOpen.has(g.dataset.mnGroup);
+    g.classList.toggle("open", open);
+    const tg = g.querySelector(".mn-toggle");
+    if (tg) tg.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.querySelectorAll(".mn-main").forEach(b => b.classList.toggle("active", b.dataset.mnMain === navId));
+  document.querySelectorAll(".mn-kid").forEach(b => b.classList.toggle("active", b.dataset.mnTab === id && !b.dataset.mnHead && b.dataset.mnTab !== navId));
+}
+/* Open a tab and bring one of its sections into view. The heading is found
+   by its opening words, so the menu keeps working if a heading's tail end
+   gets reworded. */
+function jumpTo(tab, head) {
+  switchTab(tab);
+  if (!head) return;
+  setTimeout(() => {
+    const h = [...document.querySelectorAll(`#view-${tab} h2, #view-${tab} h3`)].find(x => x.textContent.trim().startsWith(head));
+    if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 90);
+}
+function setDrawer(open) {
+  const dr = document.getElementById("mnDrawer"), ov = document.getElementById("mnOverlay"), btn = document.getElementById("menuBtn");
+  dr.classList.toggle("open", open); ov.classList.toggle("open", open);
+  dr.setAttribute("aria-hidden", open ? "false" : "true");
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) setTimeout(() => { const a = dr.querySelector(".mn-main.active") || dr.querySelector(".mn-main"); if (a) a.focus({ preventScroll: true }); }, 60);
+  else if (dr.contains(document.activeElement)) btn.focus({ preventScroll: true });
+}
 function renderNav() {
   document.getElementById("bottomnav-inner").innerHTML = TABS.filter(t => !t.hidden).map(t => `<button class="navbtn" data-tab="${t.key}" aria-label="${t.label}">${t.icon}<span>${t.short || t.label}</span></button>`).join("");
-  document.getElementById("sidebarnav-inner").innerHTML = TABS.filter(t => !t.hidden).map(t => `<button class="sidenavbtn" data-tab="${t.key}">${t.icon}<span>${t.label}</span></button>`).join("");
-  document.querySelectorAll(".navbtn, .sidenavbtn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.getElementById("sidebarnav-inner").innerHTML = menuHtml();
+  document.getElementById("mnDrawerInner").innerHTML = menuHtml();
+  document.querySelectorAll(".navbtn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 }
+document.addEventListener("click", e => {
+  const main = e.target.closest("[data-mn-main]");
+  const tog = e.target.closest("[data-mn-toggle]");
+  const kid = e.target.closest("[data-mn-tab]");
+  const inDrawer = e.target.closest("#mnDrawer");
+  if (tog) {
+    const k = tog.dataset.mnToggle;
+    const open = !menuOpen.has(k);
+    open ? menuOpen.add(k) : menuOpen.delete(k);
+    document.querySelectorAll(`.mn-group[data-mn-group="${k}"]`).forEach(g => {
+      g.classList.toggle("open", open);
+      g.querySelector(".mn-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    return;
+  }
+  if (main) { switchTab(main.dataset.mnMain); if (inDrawer) setDrawer(false); return; }
+  if (kid) { jumpTo(kid.dataset.mnTab, kid.dataset.mnHead); if (inDrawer) setDrawer(false); }
+});
+document.getElementById("menuBtn").addEventListener("click", () => setDrawer(true));
+document.getElementById("mnClose").addEventListener("click", () => setDrawer(false));
+document.getElementById("mnOverlay").addEventListener("click", () => setDrawer(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("mnDrawer").classList.contains("open")) setDrawer(false); });
 function switchTab(id, fromHistory) {
   if (!TABS.some(t => t.key === id)) id = "home";
   /* Home is a read-only dashboard fed by state that changes on every other
@@ -2349,6 +2697,7 @@ function switchTab(id, fromHistory) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.querySelectorAll(".navbtn, .sidenavbtn").forEach(b => b.classList.remove("active"));
   document.getElementById(`view-${id}`).classList.add("active");
+  syncMenu(id);
   const navId = (TABS.find(t => t.key === id) || {}).parent || id;
   document.querySelectorAll(`[data-tab="${navId}"]`).forEach(b => b.classList.add("active"));
   document.getElementById("main").scrollTo({ top: 0, behavior: "smooth" });
@@ -2834,7 +3183,7 @@ function renderHome() {
         <button class="nav-card acc-sky" data-goto="apply"><span class="tile">${ICONS.send}</span><strong>Apply</strong><span>${apps.length ? `${apps.length} application${apps.length === 1 ? "" : "s"} tracked` : "Match a job spec"}</span></button>
         <button class="nav-card acc-coral" data-goto="skills"><span class="tile">${ICONS.quote}</span><strong>Skills &amp; Stories</strong><span>How to word ${SKILL_STORIES.length} of them</span></button>
         <button class="nav-card acc-teal" data-goto="toolkit"><span class="tile">${ICONS.check}</span><strong>Prep Kit</strong><span>Checklist, log &amp; notes</span></button>
-        <button class="nav-card acc-mustard" data-goto="journey"><span class="tile">${ICONS.tape}</span><strong>Life and Trials of Rob</strong><span>You, me, and who was the dad</span></button>
+        <button class="nav-card acc-mustard" data-goto="journey"><span class="tile">${ICONS.tape}</span><strong>The Rob Tapes</strong><span>You, me, and who was the dad</span></button>
       </div>
     </section>
 
@@ -4367,7 +4716,7 @@ function renderProfile() {
   });
 
   document.getElementById("p-reset").addEventListener("click", () => {
-    if (!confirm("Reset everything back to defaults? This clears your profile, route, checklist, notes, photo and the Life and Trials tapes on this device.")) return;
+    if (!confirm("Reset everything back to defaults? This clears your profile, route, checklist, notes, photo and the Rob Tapes on this device.")) return;
     Object.values(K).forEach(k => storeRemove(k));
     jrMediaClear().catch(() => {});
     applyHistoryEdits();
@@ -4641,20 +4990,20 @@ function renderJourney() {
   const dadisms = [...JOURNEY_BUILTIN.dadisms, ...d.dadisms];
   const thisYear = new Date().getFullYear();
   el.innerHTML = `
-    <div class="eyebrow">${ICONS.tape} The family archive (unofficial)</div>
-    <h1 class="page-title">Life and Trials of Rob</h1>
-    <p class="page-lede">${esc(robName())} and ${JOURNEY_FRIEND}, year by year — two grown adults taking it in turns to be the dad. Mostly him. Sometimes, worryingly, me. Pull a tape off the shelf to rewind to that year.</p>
+    <div class="eyebrow">${ICONS.tape} Life and trials, year by year</div>
+    <h1 class="page-title">The Rob Tapes</h1>
+    <p class="page-lede">${esc(robName())} and ${JOURNEY_FRIEND}${years.length ? ` since ${years[0]}` : ""} — two grown adults taking it in turns to be the dad. Mostly him. Sometimes, worryingly, me. Pick a tape, press play.</p>
 
     <section class="jr-cam" aria-label="Dad Cam">
       <div class="jr-cam-top"><span class="jr-rec">REC</span><span>PLAY ▶ SP · ${span}</span></div>
       <h2>The custody hearing</h2>
       <p class="jr-quip">${esc(jrQuip(s))}</p>
-      <div class="jr-score" aria-label="Dad points: ${esc(robName())} ${s.rob}, ${JOURNEY_FRIEND} ${s.emma}">
-        <span>🧔 ${esc(robName())} <b>${s.rob}</b></span>
-        <div class="jr-bar"><span class="rob" style="width:${robPct}%"></span><span class="emma" style="width:${100 - robPct}%"></span></div>
-        <span><b>${s.emma}</b> ${JOURNEY_FRIEND} 🙋‍♀️</span>
+      <div class="jr-tug" role="img" aria-label="Dad points: ${esc(robName())} ${s.rob}, ${JOURNEY_FRIEND} ${s.emma}">
+        <span class="jr-tug-end rob"><span class="who" aria-hidden="true">🧔</span><b>${s.rob}</b>${esc(robName())}</span>
+        <div class="jr-rope"><span class="jr-knot" id="jr-knot" data-pos="${100 - robPct}"></span></div>
+        <span class="jr-tug-end emma"><span class="who" aria-hidden="true">🙋‍♀️</span><b>${s.emma}</b>${JOURNEY_FRIEND}</span>
       </div>
-      <p class="jr-score-sub">DAD POINTS · one per time on dad duty</p>
+      <p class="jr-score-sub">DAD POINTS · a tug of war, one point per time on dad duty</p>
       <div class="hero-stats">
         ${years.length ? `<span class="hero-stat">📼 ${years.length} tape${years.length === 1 ? "" : "s"}</span>` : ""}
         <span class="hero-stat">🎞️ ${s.total} memor${s.total === 1 ? "y" : "ies"}</span>
@@ -4664,7 +5013,8 @@ function renderJourney() {
       </div>
       <div class="jr-cam-actions">
         ${years.length ? `<button class="btn" data-jr-record>● Record a memory</button>` : ""}
-        ${s.total > 1 ? `<button class="btn ghost" id="jr-random">🎲 Play a random one</button>` : ""}
+        ${s.total ? `<button class="btn ghost" id="jr-reel-all">▶ Play all the tapes</button>` : ""}
+        ${s.total > 1 ? `<button class="btn ghost" id="jr-random">🎲 Random</button>` : ""}
       </div>
     </section>
 
@@ -4751,6 +5101,11 @@ function renderJourney() {
   `;
 
   if (years.length) renderJourneyDeck();
+  /* the knot starts in the middle and gets hauled to whoever's winning */
+  const knot = document.getElementById("jr-knot");
+  if (knot) requestAnimationFrame(() => requestAnimationFrame(() => knot.style.setProperty("--knot", `${Math.max(6, Math.min(94, +knot.dataset.pos))}%`)));
+  const reelAll = document.getElementById("jr-reel-all");
+  if (reelAll) reelAll.addEventListener("click", () => jrReel(0));
 
   const startGo = document.getElementById("jr-start-go");
   if (startGo) startGo.addEventListener("click", () => {
@@ -4826,16 +5181,36 @@ function renderJourneyDeck(anim) {
     .sort((a, b) => (a.month || 13) - (b.month || 13));
   const builtinYear = !!JOURNEY_BUILTIN.years[jrYear];
   deck.className = "jr-deck" + (anim ? ` jr-${anim}` : "");
+  const shots = mems.flatMap(m => (m.media || []).map((it, i) => ({ m, it, i })));
+  const cover = shots.find(x => x.it.type === "image") || shots[0];
+  const n = mems.length;
+  jrCounterT0 = Date.now();
   deck.innerHTML = `
-    <div class="jr-transport">
-      <button class="jr-tbtn" data-jr-step="-1" ${idx <= 0 ? "disabled" : ""} aria-label="Previous year">◀◀ REW</button>
-      <div class="jr-now">Now playing<br><strong style="color:var(--ink);font-size:0.9rem;">${jrYear}</strong></div>
-      <button class="jr-tbtn" data-jr-step="1" ${idx >= years.length - 1 ? "disabled" : ""} aria-label="Next year">FF ▶▶</button>
+    <div class="jr-tv ${n ? "" : "blank"}">
+      <button class="jr-screen" id="jr-screen" ${n ? "" : "disabled"} aria-label="${n ? `Play the ${jrYear} tape` : `${jrYear}: nothing on this tape yet`}">
+        <span class="jr-screen-media">${cover ? `<span data-jr-hydrate="${esc(cover.m.id)}|${cover.i}"></span>` : n ? `<span class="jr-bars"></span>` : ""}</span>
+        <span class="jr-noise" aria-hidden="true"></span>
+        <span class="jr-roll" aria-hidden="true"></span>
+        <span class="jr-osd tl">${n ? "▶ Play" : "■ Stop"}</span>
+        <span class="jr-osd tr">SP</span>
+        ${n ? `<span class="jr-big-play" aria-hidden="true">▶</span>` : ""}
+        <span class="jr-osd-year">${jrYear}</span>
+        <span class="jr-osd-cap">${n ? (meta.name ? esc(meta.name) : `${n} memor${n === 1 ? "y" : "ies"} on this tape`) : "No signal · blank tape"}</span>
+        <span class="jr-osd br" id="jr-counter">0:00:00</span>
+      </button>
+      <div class="jr-vcr">
+        <div class="jr-keys">
+          <button class="jr-key" data-jr-step="-1" ${idx <= 0 ? "disabled" : ""} aria-label="Previous year">◀◀</button>
+          <button class="jr-key play" id="jr-play" ${n ? "" : "disabled"} aria-label="Play this tape">▶</button>
+          <button class="jr-key" data-jr-step="1" ${idx >= years.length - 1 ? "disabled" : ""} aria-label="Next year">▶▶</button>
+        </div>
+        <span class="jr-slot" aria-hidden="true"></span>
+        <span class="jr-led" aria-hidden="true">${String(idx + 1).padStart(2, "0")}·${jrYear}</span>
+      </div>
     </div>
 
     <div class="jr-label">
       <div class="jr-label-top"><span>Tape ${String(idx + 1).padStart(2, "0")} of ${String(years.length).padStart(2, "0")}</span><span>Do not record over</span></div>
-      <div class="jr-label-year">${jrYear}</div>
       <input class="jr-nick" id="jr-nick" maxlength="60" value="${esc(meta.name || "")}" placeholder="${esc(JR_NICK_HINTS[jrYear % JR_NICK_HINTS.length])}" aria-label="Name this year" ${builtinYear ? "readonly" : ""}>
       <div class="jr-award">
         <label for="jr-award-sel">Dad of the year:</label>
@@ -4856,6 +5231,7 @@ function renderJourneyDeck(anim) {
     </div>`}
   `;
 
+  ["jr-screen", "jr-play"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", () => jrReel(jrYear)); });
   deck.querySelectorAll("[data-jr-step]").forEach(b => b.addEventListener("click", () => {
     const step = +b.dataset.jrStep;
     const next = years[idx + step];
@@ -4959,6 +5335,147 @@ async function jrHydrate(root) {
     const url = await jrMediaUrl(it);
     slot.outerHTML = jrMediaTag(url, it.type);
   }
+}
+
+/* ---------- the tape counter on the telly ---------- */
+let jrCounterT0 = Date.now();
+setInterval(() => {
+  const c = document.getElementById("jr-counter");
+  if (!c || !c.offsetParent) return;
+  const t = Math.floor((Date.now() - jrCounterT0) / 1000);
+  c.textContent = `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+}, 1000);
+
+/* ---------- the reel: every memory from a year onwards, back to back ----------
+   Photos drift (6s each), videos play through, memories with no pictures
+   get a title card that stays up long enough to read. Tap the right of the
+   screen to skip, the left to go back, the middle to pause. */
+function jrReelSlides(fromYear) {
+  const all = jrAllMemories(jrLoad()).slice().sort((a, b) => (a.year - b.year) || ((a.month || 13) - (b.month || 13)));
+  const out = [];
+  all.filter(m => +m.year >= (fromYear || 0)).forEach(m => {
+    const media = m.media || [];
+    if (media.length) media.forEach((it, i) => out.push({ m, it, i }));
+    else out.push({ m });
+  });
+  return out;
+}
+function jrReel(fromYear) {
+  const slides = jrReelSlides(fromYear);
+  if (!slides.length) { toast("Nothing on the tapes yet — record something first"); return; }
+  let el = document.getElementById("jr-reel");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "jr-reel"; el.className = "jr-reel";
+    el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Playing the Rob Tapes");
+    document.body.appendChild(el);
+  }
+  const prevFocus = document.activeElement;
+  let i = 0, paused = false, ended = false, elapsed = 0, dur = 6000, last = 0, raf = 0, video = null, token = 0;
+  el.hidden = false; el.classList.remove("paused");
+  el.innerHTML = `
+    <div class="jr-reel-prog">${slides.map(() => "<span><i></i></span>").join("")}</div>
+    <div class="jr-reel-stage" id="jr-reel-stage"></div>
+    <div class="jr-reel-cap" id="jr-reel-cap" aria-live="polite"></div>
+    <div class="jr-reel-bar">
+      <button data-r="prev" aria-label="Previous">◀◀</button>
+      <button data-r="pause" id="jr-reel-pause" aria-label="Pause">❚❚</button>
+      <button data-r="next" aria-label="Next">▶▶</button>
+      <button data-r="stop">■ STOP</button>
+    </div>`;
+  const stage = el.querySelector("#jr-reel-stage"), cap = el.querySelector("#jr-reel-cap"), pauseBtn = el.querySelector("#jr-reel-pause");
+  const bars = [...el.querySelectorAll(".jr-reel-prog i")];
+  const setBars = () => bars.forEach((b, k) => { b.style.width = k < i ? "100%" : "0%"; });
+  const osd = () => `<span class="jr-osd tl">${paused ? "❚❚ Pause" : "▶ Play"}</span>`;
+  function setPaused(p) {
+    paused = p; el.classList.toggle("paused", p);
+    pauseBtn.textContent = p ? "▶" : "❚❚"; pauseBtn.setAttribute("aria-label", p ? "Play" : "Pause");
+    const o = stage.querySelector(".jr-osd.tl"); if (o) o.textContent = p ? "❚❚ Pause" : "▶ Play";
+    if (video) p ? video.pause() : video.play().catch(() => {});
+  }
+  async function show(k) {
+    ended = false;
+    i = Math.max(0, Math.min(slides.length - 1, k)); elapsed = 0; dur = 6000;
+    const my = ++token;
+    if (video) { video.pause(); video = null; }
+    setBars();
+    const sl = slides[i], m = sl.m;
+    const when = `${m.month ? JR_MONTHS[m.month - 1] + " " : ""}${m.year}`;
+    let inner;
+    if (sl.it) {
+      const url = await jrMediaUrl(sl.it);
+      if (my !== token) return;
+      inner = sl.it.type === "video" ? `<video src="${esc(url)}" playsinline></video>` : `<img src="${esc(url)}" alt="${esc(m.title || "")}">`;
+    } else {
+      const story = m.story || "";
+      dur = Math.min(14000, 5500 + story.length * 28);
+      inner = `<div class="jr-reel-card"><div class="yr">${esc(when.toUpperCase())}</div><h2>${esc(m.title || "Untitled")}</h2>${story ? `<p>${esc(story.length > 420 ? story.slice(0, 420) + "…" : story)}</p>` : ""}${m.hisVersion ? `<p class="his"><span>${esc(robName())}'s version</span>${esc(m.hisVersion.slice(0, 220))}</p>` : ""}</div>`;
+    }
+    stage.innerHTML = `${inner}<span class="jr-noise on" aria-hidden="true"></span>${osd()}<span class="jr-osd tr">${esc(when)}</span>
+      <button class="jr-reel-tap l" data-r="prev" aria-label="Previous"></button><button class="jr-reel-tap m" data-r="pause" aria-label="Pause or play"></button><button class="jr-reel-tap r" data-r="next" aria-label="Next"></button>`;
+    const dad = JR_DADS.find(x => x.key === m.dad), verdict = JR_VERDICTS.find(x => x.key === m.verdict);
+    cap.innerHTML = `${sl.it ? `<strong>${esc(m.title || "")}</strong>` : ""}${dad || verdict ? `<div class="jr-stamps">${dad ? `<span class="jr-stamp">${dad.emoji} ${esc(dad.stamp())}</span>` : ""}${verdict ? `<span class="jr-stamp ${verdict.key}">${verdict.emoji} ${esc(verdict.stamp)}</span>` : ""}</div>` : ""}`;
+    video = stage.querySelector("video");
+    if (video) {
+      video.addEventListener("ended", () => { if (video && !paused) next(); });
+      video.play().catch(() => {
+        /* a browser that won't autoplay with sound gets it muted, plus a button */
+        if (!video) return;
+        video.muted = true; video.play().catch(() => {});
+        const b = document.createElement("button"); b.className = "jr-reel-sound"; b.textContent = "🔈 Tap for sound";
+        b.addEventListener("click", ev => { ev.stopPropagation(); video.muted = false; b.remove(); });
+        stage.appendChild(b);
+      });
+      if (paused) video.pause();
+    }
+  }
+  function next() { if (i < slides.length - 1) show(i + 1); else finish(); }
+  function prev() { show(elapsed > 2500 || i === 0 ? i : i - 1); }
+  function finish() {
+    ended = true; token++;
+    if (video) { video.pause(); video = null; }
+    bars.forEach(b => { b.style.width = "100%"; });
+    stage.innerHTML = `<div class="jr-reel-end"><h2>— END OF TAPE —</h2><div class="btns"><button class="btn" data-r="again">↻ Play it again</button><button class="btn ghost" data-r="record">● Record the next one</button></div></div>`;
+    cap.innerHTML = "";
+  }
+  function tick(ts) {
+    raf = requestAnimationFrame(tick);
+    const dt = last ? Math.min(100, ts - last) : 0; last = ts;
+    if (paused || ended) return;
+    if (video) { if (video.duration && isFinite(video.duration)) { dur = video.duration * 1000; elapsed = video.currentTime * 1000; } }
+    else elapsed += dt;
+    if (bars[i]) bars[i].style.width = `${Math.min(100, (elapsed / dur) * 100)}%`;
+    if (!video && elapsed >= dur) next();
+  }
+  function close() {
+    cancelAnimationFrame(raf); token++;
+    if (video) video.pause();
+    video = null;
+    el.hidden = true; el.innerHTML = "";
+    document.removeEventListener("keydown", onKey);
+    if (prevFocus && document.contains(prevFocus)) prevFocus.focus({ preventScroll: true });
+  }
+  function onKey(e) {
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") next();
+    else if (e.key === "ArrowLeft") prev();
+    else if (e.key === " ") { e.preventDefault(); if (!ended) setPaused(!paused); }
+  }
+  el.onclick = e => {
+    const b = e.target.closest("[data-r]");
+    if (!b) return;
+    const r = b.dataset.r;
+    if (r === "stop") close();
+    else if (r === "next" && !ended) next();
+    else if (r === "prev") ended ? show(slides.length - 1) : prev();
+    else if (r === "pause" && !ended) setPaused(!paused);
+    else if (r === "again") { setPaused(false); show(0); }
+    else if (r === "record") { close(); jrOpenForm({ year: jrYear }); }
+  };
+  document.addEventListener("keydown", onKey);
+  raf = requestAnimationFrame(tick);
+  show(0);
+  setTimeout(() => pauseBtn.focus({ preventScroll: true }), 50);
 }
 
 /* ---------- full-screen viewer ---------- */
@@ -5160,12 +5677,12 @@ async function jrPack() {
       if (rec) media.push({ id: rec.id, type: rec.type, mime: rec.mime, data: await jrBlobToDataUrl(rec.blob) });
     }
     const payload = { app: "RobAJobBob", kind: "life-and-trials", version: 1, packedAt: new Date().toISOString(), journey: d, media };
-    const name = `life-and-trials-${new Date().toISOString().slice(0, 10)}.json`;
+    const name = `rob-tapes-${new Date().toISOString().slice(0, 10)}.json`;
     const file = new File([JSON.stringify(payload)], name, { type: "application/json" });
     /* On a phone the share sheet is the useful bit — straight to AirDrop or
        WhatsApp — rather than a download that lands somewhere in Files. */
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "Life and Trials of Rob" }); status.textContent = `Packed ${d.memories.length} memor${d.memories.length === 1 ? "y" : "ies"}.`; return; }
+      try { await navigator.share({ files: [file], title: "The Rob Tapes" }); status.textContent = `Packed ${d.memories.length} memor${d.memories.length === 1 ? "y" : "ies"}.`; return; }
       catch (e) { if (e && e.name === "AbortError") { status.textContent = ""; return; } }
     }
     const url = URL.createObjectURL(file);
@@ -5202,13 +5719,14 @@ async function jrUnpack(file) {
     jrSave(d);
     renderJourney();
     document.getElementById("jr-pack-status").textContent = added ? `Unpacked ${added} new memor${added === 1 ? "y" : "ies"}.` : "Unpacked — nothing new on those tapes.";
-  } catch { status.textContent = "That file isn't a Life and Trials pack."; }
+  } catch { status.textContent = "That file isn't a tape pack."; }
 }
 document.addEventListener("keydown", e => {
   const view = document.getElementById("view-journey");
   if (!view || !view.classList.contains("active") || !document.getElementById("jr-deck")) return;
   if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
   if (document.getElementById("jr-lb") && !document.getElementById("jr-lb").hidden) return;
+  if (document.getElementById("jr-reel") && !document.getElementById("jr-reel").hidden) return;
   const years = jrYears(jrLoad()), idx = years.indexOf(jrYear);
   if (e.key === "ArrowLeft" && idx > 0) jrGo(years[idx - 1], "rew");
   if (e.key === "ArrowRight" && idx < years.length - 1) jrGo(years[idx + 1], "ff");
@@ -5228,7 +5746,7 @@ renderAll();
 /* Ask the browser to treat this app's data as worth keeping. Without it, a
    browser short on space (or Safari, for a site not opened in a while) may
    clear localStorage and IndexedDB on its own — which here means saved
-   applications, the experience log and every Life and Trials video. Granted
+   applications, the experience log and every video on the Rob Tapes. Granted
    silently where it's granted at all; refused costs nothing. */
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch {}
 /* A shared or bookmarked #apply link should open on Apply, not bounce to Home. */
