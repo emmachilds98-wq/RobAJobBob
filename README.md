@@ -3,7 +3,7 @@
 A personal career & travel planning app built for one specific person — Rob (Robert Kirkpatrick),
 not a generic product. It's an installable, phone-first PWA — built to live on his iPhone home
 screen, with a full responsive web view too — that sits alongside his day-to-day life at
-Bespoke Events London and helps him think through five things at once — plus one tab that's about something else entirely (Life and Trials, below):
+Bespoke Events London and helps him think through five things at once — plus one tab that's about something else entirely (Life and Trials of Rob, below):
 
 1. **Long-term career** — he's not sure yet, and that's fine. The Career Compass turns his real
    background (Bespoke Events London, running the bar solo at Cheeky Clucker, a Music Management degree
@@ -24,7 +24,7 @@ Bespoke Events London and helps him think through five things at once — plus o
    named where they exist), and drafts a tailored pitch, CV bullets and STAR-format interview
    prep — no external AI calls, just a transparent keyword-matching engine running entirely
    on-device. It isn't fixed to what was known when this was built either: a "Your own talking
-   points" section on the You tab lets him add anything else worth using — a project, a specific
+   points" section on the About Rob tab lets him add anything else worth using — a project, a specific
    achievement — and **every Experience Log entry from the Kit tab is matched too**, so the tool
    gets better at its job every time he records having done something. Saved applications track a
    real status (applied / interview / offer / rejected) plus free-text notes and a "next step by"
@@ -75,6 +75,13 @@ works the whole route backwards from it:
 - **A per-leg verdict** — `ok`, `tight` (starts after the cut-off but inside the roughly
   12-month first-entry window a granted visa gives, so it works only with no slack) or `blocked`
   (starts so far past it that no application lodged in time could still be used).
+
+Two dates are stricter than "before the 36th birthday" and the tab shows both. Australia's
+deadline is midnight Australian Eastern time on the day *before* the birthday, so the app
+treats that day as the last one for every leg. New Zealand only takes UK applicants who
+normally live in the UK, meaning not away for more than two years when they apply. On a
+route with a long Australian stretch first, the New Zealand leg gets its own earlier
+"apply by" date, two years after leaving.
 
 Plus concrete advice on making the most of each scheme before then, and the reasoning behind the
 default Australia → New Zealand → Canada order and what would change it.
@@ -135,7 +142,7 @@ GitHub Pages, and easy to hand-edit without a build step.
     would put other people's jobs in it.
   - `EVIDENCE_BANK` — keyword → real-experience mappings the Apply tab matches job specs against,
     each also carrying a `star` field (an interview-prep prompt for that piece of evidence).
-    Anything he adds himself via the You tab's "Your own talking points" lives in
+    Anything he adds himself via the About Rob tab's "Your own talking points" lives in
     `localStorage` under the same shape and is merged in at match time — `EVIDENCE_BANK` alone
     isn't the full picture once he's used that.
   - `SKILL_STORIES` — the Skills tab: one entry per transferable skill, each carrying the jobs
@@ -167,7 +174,7 @@ GitHub Pages, and easy to hand-edit without a build step.
 ## The Apply tab
 
 Paste a real job ad in and it's checked against three merged sources — the built-in
-`EVIDENCE_BANK`, his own talking points from the You tab, and every Experience Log entry from the
+`EVIDENCE_BANK`, his own talking points from the About Rob tab, and every Experience Log entry from the
 Kit tab — by simple, inspectable keyword matching. Nothing is sent anywhere, there's no API call
 and no AI model involved, just word-boundary matching against real, named experience (single-word
 keywords like "av" match as whole words only, so they don't false-positive inside words like
@@ -261,7 +268,7 @@ surfaces) so legibility always wins when it's asked for. Motion is equally optio
 staggered entrance, the drifting plane and the two confetti moments — finishing the Prep Kit
 checklist, and marking an application as an offer — are all off under `prefers-reduced-motion`.
 
-## Life and Trials
+## Life and Trials of Rob
 
 The one tab that isn't about a job or a visa. It's the history of Rob and Emma's friendship,
 year by year, set up as a shelf of home-video tapes. The running joke is a custody hearing:
@@ -318,7 +325,7 @@ Tap the gear icon on any screen for:
   palette.
 - **Layout** — Auto (follows window width live) / Phone view / Web view. Only shown at
   desktop widths — a phone always gets the phone layout no matter what's saved.
-- **First name** — synced with the same name shown on the **You** tab.
+- **First name** — synced with the same name shown on the **About Rob** tab.
 - **Backup / restore** — exports everything (profile, route, checklist, notes, photo, saved
   applications) as one JSON file, and can restore it back on a new phone.
 - **Use previous version** — if an update ever looks wrong, swap back to the version from
@@ -326,7 +333,7 @@ Tap the gear icon on any screen for:
 
 ## Personalizing it
 
-Open the **You** tab to set his name, contact details, role, education, background, nationality,
+Open the **About Rob** tab to set his name, contact details, role, education, background, nationality,
 visa status, driving licence and certificates — everything saves to `localStorage`, so it's
 private to whoever opens it on that device. It also shows his real work history timeline, which
 is what the Apply tab's matching is built on, with a link straight through to the **Skills**
