@@ -83,6 +83,46 @@ normally live in the UK, meaning not away for more than two years when they appl
 route with a long Australian stretch first, the New Zealand leg gets its own earlier
 "apply by" date, two years after leaving.
 
+### Visas & dates
+
+A page of its own, reached from the switcher at the top of the Route tab (and a Home card), built
+to make the paperwork as hard to get wrong as possible:
+
+- **Your dates** — every date that matters, in order, with a countdown: when to apply for each
+  visa, the latest day the trip can start, when to get into Canada's IEC pool (six months before
+  the 36th birthday, because an invitation can take a few rounds), and the very last day. With no
+  start date set yet, each one is the *latest* it can happen; set a start date on the Route tab
+  and they come forward.
+- **One tap into the phone's calendar.** "Add all the dates to my calendar" builds a calendar file
+  on the phone (nothing is sent anywhere). Every date gets three nudges: a separate "3 months to
+  go" event, then alerts 30 days and 1 week before, at 9am. On an iPhone it opens the Calendar
+  "Add All" sheet. Not yet tried on a real iPhone, so worth checking once.
+- **How to apply, step by step** — for Australia, New Zealand and Canada: a big button straight to
+  the official application, the key facts, five or six numbered steps, what to sort out in the
+  first week after landing (tax file number, IRD number, SIN, bank account), and the official
+  links. UK passports are exempt from Australia's new second/third-year registration and
+  invitation process from 1 March 2027.
+- **Before you leave the UK** — passport expiry, ACRO police certificate, P85 for HMRC, voluntary
+  National Insurance, each with its gov.uk link.
+- **Roughly what it costs** — visa fees, flights, insurance and the "landing money" each visa
+  expects, converted to pounds at rough rates. For the default route that's roughly
+  £12,500–£17,500 for the whole five years *if he earned nothing at all*, and about £4,750 needed
+  before leaving. He already has savings in place, and a savings figure on the About Rob tab
+  checks the estimate against it.
+
+The Apply tab also has **"Your CV, once you're over there"**: what changes in each country (no
+photo or date of birth, a right-to-work line near the top, local phone number, the bar-work
+certificate each place needs: RSA in Australia, Serving It Right or Smart Serve in Canada).
+
+**Fewer tabs.** The bottom bar is Home, Career, Route, Apply, Kit, About, Trials. Route has a
+switcher for Route / Visas & dates / Casual jobs, and Apply has one for Check an ad / How to say
+it (the Skills tab). Old links to `#jobs` and `#skills` still work.
+
+**His own corrections.** On the About Rob tab every job in the work history has an ✎ Edit button
+(title, company, dates, description). Edits are kept separately, so "Back to the original" is
+always there, and they flow through to the Skills tab and CV copy. Cheeky Clucker is set to
+Jul 2022 – Jul 2024 as a best guess; he can fix it there.
+
 Plus concrete advice on making the most of each scheme before then, and the reasoning behind the
 default Australia → New Zealand → Canada order and what would change it.
 

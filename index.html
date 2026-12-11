@@ -979,6 +979,59 @@
   :root[data-hc="1"] .jr-cam { background: var(--hero-bg-3, var(--hero-bg)); }
   :root[data-hc="1"] .jr-mem, :root[data-hc="1"] .jr-mem:nth-child(even), :root[data-hc="1"] .jr-stamp, :root[data-hc="1"] .jr-spine.active { transform: none; }
   :root[data-hc="1"] .jr-mem.note { background: var(--paper-raised); }
+
+  /* ===================== folded tabs: the switcher at the top ===================== */
+  .subnav { display: flex; gap: 4px; padding: 4px; margin: 0 0 18px; background: var(--paper-sunk); border: 1px solid var(--line); border-radius: 999px; overflow-x: auto; }
+  .subnav-btn { flex: 1 0 auto; border: none; background: transparent; color: var(--ink-soft); font-weight: 650; font-size: 0.8rem; padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  @media (max-width: 380px) { .subnav-btn { padding: 7px 8px; font-size: 0.74rem; } }
+  .subnav-btn.active { background: var(--paper-raised); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+  /* ===================== Visas & dates ===================== */
+  .dl-row { display: flex; gap: 14px; align-items: flex-start; background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 12px 14px; box-shadow: var(--shadow-sm); }
+  .dl-row.next { border-color: var(--coral); box-shadow: 0 0 0 3px var(--coral-tint), var(--shadow-sm); }
+  .dl-when { flex: none; width: 62px; text-align: center; border-radius: 10px; background: var(--paper-sunk); padding: 6px 4px; border-top: 5px solid var(--coral); }
+  .dl-day { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1; }
+  .dl-mon { display: block; font-family: var(--font-mono); font-size: 0.62rem; color: var(--ink-faint); margin-top: 3px; text-transform: uppercase; }
+  .dl-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .dl-body strong { font-size: 0.92rem; line-height: 1.3; }
+  .dl-body span { font-size: 0.82rem; color: var(--ink-soft); }
+  .dl-body .dl-count { font-family: var(--font-mono); font-size: 0.7rem; color: var(--coral-ink); font-weight: 600; }
+  .cal-cta { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .cal-cta p { margin: 0; font-size: 0.8rem; color: var(--ink-faint); }
+  .cal-cta .btn .icon, .vg-start .icon { width: 16px; height: 16px; }
+
+  details.visa-guide { padding: 0; overflow: hidden; }
+  details.visa-guide summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; }
+  details.visa-guide summary::-webkit-details-marker { display: none; }
+  details.visa-guide summary > .icon { width: 18px; height: 18px; margin-left: auto; color: var(--ink-faint); transition: transform .2s ease; flex: none; }
+  details.visa-guide[open] summary > .icon { transform: rotate(90deg); }
+  .vg-flag { font-size: 1.6rem; line-height: 1; }
+  .vg-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .vg-title strong { font-family: var(--font-display); font-size: 1rem; }
+  .vg-title span { font-size: 0.76rem; color: var(--coral-ink); font-weight: 650; }
+  details.visa-guide > *:not(summary) { margin-left: 16px; margin-right: 16px; }
+  details.visa-guide > *:last-child { margin-bottom: 16px; }
+  .vg-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .vg-facts span { font-size: 0.74rem; font-weight: 650; padding: 4px 10px; border-radius: 999px; background: var(--teal-tint); color: var(--teal-ink); }
+  .vg-start { text-decoration: none; margin-bottom: 6px; }
+  .vg-steps { margin: 12px 0 0; padding-left: 22px; font-size: 0.87rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 9px; }
+  .vg-steps li::marker { font-family: var(--font-mono); font-weight: 600; color: var(--coral-ink); }
+  .vg-land { margin: 0; padding-left: 18px; font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 6px; }
+  .vg-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; }
+  .vg-links a, .bg-row a { color: var(--sky-ink); font-weight: 650; }
+  .bg-row p { margin: 0 0 6px; font-size: 0.86rem; color: var(--ink-soft); }
+  .bg-row a { font-size: 0.82rem; }
+
+  .cost-total { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cost-total > div { background: var(--paper-sunk); border-radius: var(--radius-s); padding: 10px 12px; }
+  .cost-total strong { display: block; font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -0.01em; }
+  .cost-ok { margin-top: 12px; font-size: 0.86rem; color: var(--ink-soft); background: var(--teal-tint); border-radius: var(--radius-s); padding: 10px 12px; }
+  .cost-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 0.85rem; }
+  .cost-line span { display: flex; flex-direction: column; color: var(--ink); }
+  .cost-line small { color: var(--ink-faint); font-size: 0.74rem; }
+  .cost-line b { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+  @media (max-width: 360px) { .cost-total { grid-template-columns: 1fr; } }
+  .home-dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -1013,6 +1066,7 @@
       <section id="view-home" class="view active"></section>
       <section id="view-career" class="view"></section>
       <section id="view-roadmap" class="view"></section>
+      <section id="view-visas" class="view"></section>
       <section id="view-jobs" class="view"></section>
       <section id="view-apply" class="view"></section>
       <section id="view-skills" class="view"></section>
@@ -1219,7 +1273,7 @@ const EMPLOYMENT_HISTORY = [
     "Work on site in London and support colleagues there — setup, pack-down and hands-on help wherever the event needs it.",
     "Work across the supplier and cost side of event delivery — what is hired, what is bought, and what it costs to get it on site.",
   ] },
-  { id: "clucker", title: "Bartender & Server", company: "Cheeky Clucker", period: "Jul 2022 – present on your last CV", detail: "Led the bar on its own floor — regularly supervisor, often fully solo including closing, inside a busy high-street restaurant.", cv: [
+  { id: "clucker", title: "Bartender & Server", company: "Cheeky Clucker", period: "Jul 2022 – Jul 2024", detail: "Led the bar on its own floor — regularly supervisor, often fully solo including closing, inside a busy high-street restaurant.", cv: [
     "Ran the bar on its own floor entirely solo, including opening, closing and cash-up procedures, inside a busy high-street restaurant.",
     "Held supervisor responsibility on the bar — directing service and handling escalations at peak times.",
     "Resolved customer issues at the point they happened, with no supervisor on the floor to escalate to.",
@@ -1616,6 +1670,29 @@ const SKILL_STORIES = [
 function skillsForJob(jobId) {
   return SKILL_STORIES.filter(s => s.proof.some(p => p.job === jobId));
 }
+/* His own corrections to the work history above (a date, a job title, a
+   line of description), kept separately so the shipped version is always
+   there to go back to. Applied in place on load, so everything that reads
+   EMPLOYMENT_HISTORY — the Skills tab, the CV copy, this tab — sees them. */
+const EMPLOYMENT_HISTORY_ORIGINAL = EMPLOYMENT_HISTORY.map(h => ({ ...h }));
+const HISTORY_EDITABLE = ["title", "company", "period", "detail"];
+function loadHistoryEdits() { try { return JSON.parse(storeGet(K.historyEdits) || "{}"); } catch { return {}; } }
+function applyHistoryEdits() {
+  const edits = loadHistoryEdits();
+  EMPLOYMENT_HISTORY.forEach(h => {
+    const orig = EMPLOYMENT_HISTORY_ORIGINAL.find(o => o.id === h.id);
+    HISTORY_EDITABLE.forEach(f => { h[f] = (edits[h.id] && edits[h.id][f]) || orig[f]; });
+  });
+}
+function saveHistoryEdit(id, fields) {
+  const edits = loadHistoryEdits();
+  const orig = EMPLOYMENT_HISTORY_ORIGINAL.find(o => o.id === id);
+  const changed = {};
+  HISTORY_EDITABLE.forEach(f => { if (fields[f] && fields[f] !== orig[f]) changed[f] = fields[f]; });
+  if (Object.keys(changed).length) edits[id] = changed; else delete edits[id];
+  storeSet(K.historyEdits, JSON.stringify(edits));
+  applyHistoryEdits();
+}
 function jobById(id) { return EMPLOYMENT_HISTORY.find(h => h.id === id) || null; }
 function proofLabel(p) {
   if (p.label) return p.label;
@@ -1737,11 +1814,14 @@ const K = {
   palette: PFX + "palette", lowlight: PFX + "lowlight", contrast: PFX + "contrast",
   bright: PFX + "bright", usePrevious: PFX + "use-previous", layout: PFX + "layout",
   applications: PFX + "applications", experience: PFX + "experience", customEvidence: PFX + "custom-evidence",
-  journey: PFX + "journey",
+  journey: PFX + "journey", historyEdits: PFX + "history-edits",
 };
 function storeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function storeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
 function storeRemove(k) { try { localStorage.removeItem(k); } catch {} }
+/* Rob's own corrections to the work history go on now that the storage
+   keys exist (calling it any earlier silently reads nothing). */
+applyHistoryEdits();
 
 function loadProfile() { try { return { ...DEFAULT_PROFILE, ...JSON.parse(storeGet(K.profile) || "{}") }; } catch { return { ...DEFAULT_PROFILE }; } }
 function saveProfile(p) { storeSet(K.profile, JSON.stringify(p)); }
@@ -2244,16 +2324,17 @@ const TABS = [
   { key: "home", label: "Home", icon: ICONS.home },
   { key: "career", label: "Career", icon: ICONS.compass },
   { key: "roadmap", label: "Route", icon: ICONS.route },
-  { key: "jobs", label: "Jobs", icon: ICONS.ticket },
+  { key: "visas", label: "Visas & dates", icon: ICONS.flag, hidden: true, parent: "roadmap" },
+  { key: "jobs", label: "Jobs", icon: ICONS.ticket, hidden: true, parent: "roadmap" },
   { key: "apply", label: "Apply", icon: ICONS.send },
-  { key: "skills", label: "Skills", icon: ICONS.quote },
+  { key: "skills", label: "Skills", icon: ICONS.quote, hidden: true, parent: "apply" },
   { key: "toolkit", label: "Kit", icon: ICONS.check },
   { key: "profile", label: "About Rob", short: "About", icon: ICONS.user },
   { key: "journey", label: "Life and Trials of Rob", short: "Trials", icon: ICONS.tape },
 ];
 function renderNav() {
-  document.getElementById("bottomnav-inner").innerHTML = TABS.map(t => `<button class="navbtn" data-tab="${t.key}" aria-label="${t.label}">${t.icon}<span>${t.short || t.label}</span></button>`).join("");
-  document.getElementById("sidebarnav-inner").innerHTML = TABS.map(t => `<button class="sidenavbtn" data-tab="${t.key}">${t.icon}<span>${t.label}</span></button>`).join("");
+  document.getElementById("bottomnav-inner").innerHTML = TABS.filter(t => !t.hidden).map(t => `<button class="navbtn" data-tab="${t.key}" aria-label="${t.label}">${t.icon}<span>${t.short || t.label}</span></button>`).join("");
+  document.getElementById("sidebarnav-inner").innerHTML = TABS.filter(t => !t.hidden).map(t => `<button class="sidenavbtn" data-tab="${t.key}">${t.icon}<span>${t.label}</span></button>`).join("");
   document.querySelectorAll(".navbtn, .sidenavbtn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 }
 function switchTab(id, fromHistory) {
@@ -2264,10 +2345,12 @@ function switchTab(id, fromHistory) {
      unsaved draft state (a pasted job spec, an in-progress route edit) that
      a blanket re-render would wipe, so they're left alone here. */
   if (id === "home") renderHome();
+  if (id === "visas") renderVisas();
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.querySelectorAll(".navbtn, .sidenavbtn").forEach(b => b.classList.remove("active"));
   document.getElementById(`view-${id}`).classList.add("active");
-  document.querySelectorAll(`[data-tab="${id}"]`).forEach(b => b.classList.add("active"));
+  const navId = (TABS.find(t => t.key === id) || {}).parent || id;
+  document.querySelectorAll(`[data-tab="${navId}"]`).forEach(b => b.classList.add("active"));
   document.getElementById("main").scrollTo({ top: 0, behavior: "smooth" });
   window.scrollTo({ top: 0, behavior: "smooth" });
   /* Installed on a home screen there's no browser chrome to go back with, so
@@ -2283,6 +2366,381 @@ window.addEventListener("popstate", e => {
   const id = (e.state && e.state.tab) || (location.hash || "#home").slice(1);
   switchTab(id, true);
 });
+
+/* ===================================== VISAS & DATES =====================================
+   Everything Rob needs to actually *do* about the visas, in the order he'll
+   need it: the dates (with calendar reminders that go off well before each
+   one), what each application involves step by step with the official link to
+   start it, what it all roughly costs, and the paperwork on either side.
+   The dates come from the same route and deadline engine as the Route tab, so
+   changing the route changes them. */
+
+/* Rough conversion rates for the cost estimate only, early December 2026.
+   Good enough to size a budget, not to transfer money with. */
+const ROUGH_GBP = { AUD: 0.51, NZD: 0.45, CAD: 0.54 };
+const COST_FACTS = {
+  au417: { amount: 840, cur: "AUD" },          // first 417, Home Affairs, checked Dec 2026
+  auFunds: { amount: 5000, cur: "AUD" },       // "usually around AUD 5,000" to show at application
+  nzVisa: { amount: 770, cur: "NZD" },         // "from NZD 770", Immigration NZ
+  nzFundsPerMonth: { amount: 350, cur: "NZD" },
+  nzMedical: { amount: 300, cur: "GBP" },      // medical + chest X-ray for stays over 12 months (rough UK panel-clinic price)
+  caIec: { amount: 187.75 + 100 + 85, cur: "CAD" }, // IEC fee + open work permit holder fee + biometrics, IRCC fee list
+  caFunds: { amount: 2500, cur: "CAD" },
+  insurancePerMonth: { amount: 45, cur: "GBP" }, // long-stay working-holiday cover, rough
+  landingMin: { amount: 2000, cur: "GBP" },    // bond + first weeks before the first pay, per country
+};
+const ROUGH_FLIGHTS = {  // one-way, economy, booked ahead — rough
+  "uk-australia": 900, "uk-newzealand": 950, "uk-canada": 450,
+  "australia-newzealand": 220, "australia-canada": 1000, "newzealand-canada": 1000,
+};
+function toGbp(x) { return x.cur === "GBP" ? x.amount : x.amount * ROUGH_GBP[x.cur]; }
+function flightCost(a, b) { return ROUGH_FLIGHTS[`${a}-${b}`] || ROUGH_FLIGHTS[`${b}-${a}`] || 800; }
+function roundTo(n, step) { return Math.round(n / step) * step; }
+function gbp(n) { return "£" + Math.round(n).toLocaleString("en-GB"); }
+
+function tripCost() {
+  const built = computeRoadmap(profile.travelStartDate || undefined);
+  const legs = built.filter(p => p.country);
+  const countries = [];
+  legs.forEach(l => { if (!countries.includes(l.country)) countries.push(l.country); });
+  const monthsIn = c => legs.filter(l => l.country === c).reduce((s, l) => s + l.months, 0);
+  const lines = [];
+  /* visas */
+  const auVisas = legs.filter(l => l.country === "australia").reduce((n, l) => n + (l.monthsKey === "australia_ext" ? Math.max(1, Math.round(l.months / 12)) : 1), 0);
+  if (auVisas) lines.push({ group: "Visas", label: `Australia 417 × ${auVisas}`, gbp: toGbp(COST_FACTS.au417) * auVisas, note: `AUD ${COST_FACTS.au417.amount} each` });
+  if (countries.includes("newzealand")) {
+    lines.push({ group: "Visas", label: "New Zealand working holiday", gbp: toGbp(COST_FACTS.nzVisa), note: `from NZD ${COST_FACTS.nzVisa.amount}` });
+    if (monthsIn("newzealand") > 12) lines.push({ group: "Visas", label: "NZ medical & chest X-ray", gbp: COST_FACTS.nzMedical.amount, note: "needed for stays over 12 months" });
+  }
+  if (countries.includes("canada")) {
+    const parts = monthsIn("canada") > 24 ? 2 : 1;
+    lines.push({ group: "Visas", label: `Canada IEC${parts > 1 ? " × 2" : ""}`, gbp: toGbp(COST_FACTS.caIec) * parts, note: "IEC + work permit + biometrics fees" });
+  }
+  /* flights: home → each country in order → home */
+  const stops = ["uk", ...countries, "uk"];
+  let flights = 0;
+  for (let i = 0; i < stops.length - 1; i++) flights += flightCost(stops[i], stops[i + 1]);
+  lines.push({ group: "Getting there", label: `${stops.length - 1} flights, there and home`, gbp: flights, note: "one-way, booked ahead" });
+  const totalMonths = legs.reduce((s, l) => s + l.months, 0);
+  lines.push({ group: "Getting there", label: `Travel insurance, ${totalMonths} months`, gbp: COST_FACTS.insurancePerMonth.amount * totalMonths, note: "long-stay working-holiday cover" });
+  /* landing money: the bigger of what each visa wants to see and a sensible
+     floor for a bond and the weeks before the first pay */
+  const landing = {
+    australia: Math.max(toGbp(COST_FACTS.auFunds), COST_FACTS.landingMin.amount),
+    newzealand: Math.max(toGbp(COST_FACTS.nzFundsPerMonth) * Math.min(monthsIn("newzealand") || 12, 36), COST_FACTS.landingMin.amount),
+    canada: Math.max(toGbp(COST_FACTS.caFunds), COST_FACTS.landingMin.amount),
+  };
+  countries.forEach(c => lines.push({ group: "Landing money", label: `${COUNTRY_META[c].short}: to land with`, gbp: landing[c], note: c === "australia" ? "visa expects ~AUD 5,000" : c === "newzealand" ? "visa expects NZD 350 a month" : "visa expects CAD 2,500" }));
+  const total = lines.reduce((s, l) => s + l.gbp, 0);
+  /* What actually has to be in the bank before leaving: only the first
+     country — he's working the whole time, so later landing money and
+     later fees can come out of what he earns there. */
+  const first = countries[0];
+  const upfront = first ? (lines.filter(l => l.group === "Visas" && l.label.toLowerCase().startsWith(COUNTRY_META[first].short.toLowerCase().slice(0, 6))).reduce((s, l) => s + l.gbp, 0)
+    + flightCost("uk", first) + COST_FACTS.insurancePerMonth.amount * 12 + landing[first]) : 0;
+  return { lines, total, low: roundTo(total * 0.85, 500), high: roundTo(total * 1.2, 500), upfront: roundTo(upfront * 1.1, 250), first };
+}
+
+/* ---------- the dates ---------- */
+function routeDeadlines() {
+  const startVal = profile.travelStartDate || "";
+  const cutoff = ageCapCutoffDate();
+  /* No start date yet: plan backwards from the latest start that still fits,
+     so every date here is a genuine "no later than" — never a date worked
+     out as if he left today, which would quietly drop ones already passed. */
+  const latest = latestViableStart(computeRoadmap(startVal || undefined), cutoff);
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const built = computeRoadmap(startVal || (latest ? ymd(latest.date) : undefined));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const out = [];
+  const firstLeg = built.find(b => b.country);
+  if (!startVal && latest) out.push({ key: "start-by", date: latest.date, emoji: "🛫", title: "Latest day to start the trip", what: `Start any later and ${(COUNTRY_META[latest.leg.country] || {}).short || "the last country"} no longer fits before the age cut-off. Set a real start date on the Route tab once it's decided.` });
+  if (startVal && firstLeg) out.push({ key: "start", date: firstLeg.from, emoji: "🛫", title: "The trip starts", what: "Flights booked, P85 sent to HMRC, insurance live." });
+  built.forEach(phase => {
+    if (!phase.country) return;
+    const elig = legEligibility(phase, cutoff);
+    if (!elig || elig.level === "blocked") return;
+    let date = elig.lodgeBy, extra = "";
+    if (phase.country === "newzealand" && firstLeg && firstLeg !== phase) {
+      const awayLimit = addMonths(firstLeg.from, 24);
+      if (awayLimit < date) { date = awayLimit; extra = " Two years after leaving the UK, so it's New Zealand's 'normally live in the UK' rule that sets this date, not your age."; }
+    }
+    if (phase.country === "canada" && cutoff) {
+      const safe = addMonths(cutoff, -6);
+      if (safe < date) { date = safe; extra = " Six months before your 36th birthday, because an invitation can take a few rounds to arrive and it has to come before then."; }
+    }
+    const t = phase.country === "australia" && phase.monthsKey === "australia_ext"
+      ? { emoji: "🇦🇺", title: "Apply for your next Australia 417", what: "In ImmiAccount, before the current one runs out. UK passport: no farm work and no registration needed." }
+      : phase.country === "australia" ? { emoji: "🇦🇺", title: "Apply for the Australia working holiday visa (417)", what: "Online in ImmiAccount, from the UK. Takes around 3 months — don't book flights until it's granted." }
+      : phase.country === "newzealand" ? { emoji: "🇳🇿", title: "Apply for the New Zealand working holiday visa", what: "Online. Pick 12, 23 or 36 months. Then arrive within 12 months of it being issued." }
+      : { emoji: "🇨🇦", title: "Get your Canada IEC profile into the pool", what: "Invitations come in rounds, so the earlier the better. You must be invited before your 36th birthday." };
+    const byLatest = !startVal ? " This is the latest it can be if you leave on the last possible day — leave earlier and it comes forward." : "";
+    out.push({ key: `lodge-${phase.monthsKey || phase.country}`, date, emoji: t.emoji, title: t.title, what: t.what + extra + byLatest });
+  });
+  const last = lastLodgeDay();
+  if (last) out.push({ key: "last-day", date: last, emoji: "🎂", title: "LAST DAY to apply for any working holiday visa", what: "Australia closes at midnight Australian time tonight (about 3pm UK time). Turning 36 tomorrow ends eligibility for all three." });
+  return out.filter(d => d.date >= today).sort((a, b) => a.date - b.date);
+}
+
+function icsEscape(t) { return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function icsFold(line) {
+  const out = []; let s = line;
+  while (s.length > 74) { out.push(s.slice(0, 74)); s = " " + s.slice(74); }
+  out.push(s);
+  return out.join("\r\n");
+}
+function icsDay(d) { return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; }
+/* Each deadline becomes an all-day event that alerts 30 days and 7 days
+   before (at 9am), plus a separate "3 months to go" heads-up event with its
+   own alert — so there are three nudges on the phone before every date, and
+   the first one comes with time to actually do something about it. */
+function buildIcs(deadlines) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const url = location.href.split("#")[0] + "#visas";
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RobAJobBob//Travel deadlines//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Rob's travel deadlines"];
+  const alarm = (trigger, text) => ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEscape(text)}`, `TRIGGER:${trigger}`, "END:VALARM"];
+  deadlines.forEach(d => {
+    const next = new Date(d.date.getFullYear(), d.date.getMonth(), d.date.getDate() + 1);
+    L.push("BEGIN:VEVENT", `UID:robajobbob-${d.key}@robajobbob`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${icsDay(d.date)}`, `DTEND;VALUE=DATE:${icsDay(next)}`,
+      `SUMMARY:${icsEscape(`${d.emoji} ${d.title}`)}`, `DESCRIPTION:${icsEscape(`${d.what}\n\nStep by step: ${url}`)}`, `URL:${url}`,
+      ...alarm("-P29DT15H", `30 days to go: ${d.title}`), ...alarm("-P6DT15H", `1 week to go: ${d.title}`), "END:VEVENT");
+    const heads = new Date(d.date.getFullYear(), d.date.getMonth() - 3, d.date.getDate());
+    if (heads > new Date()) {
+      const hn = new Date(heads.getFullYear(), heads.getMonth(), heads.getDate() + 1);
+      L.push("BEGIN:VEVENT", `UID:robajobbob-${d.key}-heads-up@robajobbob`, `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${icsDay(heads)}`, `DTEND;VALUE=DATE:${icsDay(hn)}`,
+        `SUMMARY:${icsEscape(`⏳ 3 months to go: ${d.title}`)}`, `DESCRIPTION:${icsEscape(`Due ${fmtFullDate(d.date)}. ${d.what}\n\nStep by step: ${url}`)}`, `URL:${url}`,
+        ...alarm("PT9H", `3 months to go: ${d.title}`), "END:VEVENT");
+    }
+  });
+  L.push("END:VCALENDAR");
+  return L.map(icsFold).join("\r\n") + "\r\n";
+}
+function addDeadlinesToCalendar() {
+  const deadlines = routeDeadlines();
+  if (!deadlines.length) { toast("No upcoming dates to add"); return; }
+  const ics = buildIcs(deadlines);
+  /* On an iPhone, opening the calendar file (rather than downloading it)
+     is what brings up "Add All" in Calendar; a download just lands in Files. */
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isIOS) { location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); return; }
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "rob-travel-deadlines.ics";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 200);
+  toast("Calendar file ready — open it to add the dates");
+}
+
+/* ---------- the step-by-step guides ---------- */
+const VISA_GUIDES = [
+  {
+    country: "australia", flag: "🇦🇺", name: "Australia — Working Holiday visa (417)",
+    start: { label: "Start the application (ImmiAccount)", url: "https://online.immi.gov.au/lusc/login" },
+    facts: ["Ages 18–35 for UK passports", "12 months, then a 2nd and 3rd year", "AUD 840 (first visa)", "~3 months to process"],
+    steps: [
+      "Make an <strong>ImmiAccount</strong> and apply online — you have to be <strong>outside Australia</strong> when you apply for the first one.",
+      "Have ready: your passport, and proof of <strong>about AUD 5,000</strong> (bank statements) plus enough for a flight out.",
+      "Pay the fee (AUD 840 when last checked) and submit. Then wait — it's <strong>around three months</strong>. <strong>Don't book flights until it's granted.</strong>",
+      "Once granted you have <strong>12 months to arrive</strong>. The 12 months on the visa start when you land.",
+      "2nd and 3rd years: with a UK passport there's <strong>no farm work</strong> and <strong>no registration or invitation</strong> needed (the new invitation system from 1 March 2027 doesn't apply to UK passports). Apply in ImmiAccount before the current one runs out.",
+    ],
+    land: ["Get a <strong>Tax File Number</strong> online — it's free and takes a few minutes once you're in Australia. Without one you're taxed at the top rate.", "On your first day at any job, fill in the TFN declaration and tick the <strong>working holiday maker</strong> box.", "Employers pay into a <strong>super</strong> (pension) fund for you — you can claim it back when you leave Australia."],
+    links: [
+      { label: "First Working Holiday visa (official)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/first-working-holiday-417" },
+      { label: "Second year (official)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/second-working-holiday-417" },
+      { label: "UK passport arrangements", url: "https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news/arrangements-uk-passport-holders" },
+      { label: "Apply for a Tax File Number", url: "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/foreign-passport-holders-permanent-migrants-and-temporary-visitors-tfn-application" },
+      { label: "Tax for working holiday makers", url: "https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/working-holiday-makers" },
+    ],
+  },
+  {
+    country: "newzealand", flag: "🇳🇿", name: "New Zealand — UK Working Holiday visa",
+    start: { label: "Start the application", url: "https://onlineservices.immigration.govt.nz/?WHS" },
+    facts: ["Ages 18–35", "12, 23 or 36 months", "From NZD 770", "80% decided within 4 weeks"],
+    steps: [
+      "Apply online and <strong>choose the length</strong>: 12, 23 or 36 months. Asking for the longer one now saves a second application later.",
+      "Longer than 12 months means a <strong>medical and chest X-ray</strong> at an approved clinic. 24 months or more in total also needs a <strong>police certificate</strong> (from ACRO in the UK).",
+      "Have ready: a passport valid <strong>3 months beyond</strong> the visa, <strong>NZD 350 for every month</strong> of the stay, a ticket out or the money for one, and proof you <strong>normally live in the UK</strong>.",
+      "That last one matters: you <strong>can't have been away from the UK for more than 2 years</strong> when you apply — so apply before your second year abroad is up.",
+      "Once it's issued you have <strong>12 months to arrive</strong>, and it can't be delayed or cancelled — so don't apply too early either.",
+    ],
+    land: ["Get an <strong>IRD number</strong> (New Zealand's tax number) before your first pay.", "You can work any temporary job, but not a permanent one."],
+    links: [
+      { label: "UK Working Holiday visa (official)", url: "https://www.immigration.govt.nz/visas/united-kingdom-working-holiday-visa/" },
+      { label: "Get an IRD number", url: "https://www.ird.govt.nz/managing-my-tax/ird-numbers" },
+      { label: "UK police certificate (ACRO)", url: "https://www.acro.police.uk/" },
+    ],
+  },
+  {
+    country: "canada", flag: "🇨🇦", name: "Canada — IEC Working Holiday",
+    start: { label: "Start with International Experience Canada", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec.html" },
+    facts: ["Ages 18–35", "24 months, then a 2nd go of 12", "About CAD 373 in fees", "Invitations come in rounds"],
+    steps: [
+      "Make an <strong>IRCC account</strong>, check you're eligible, and submit a <strong>profile into the Working Holiday pool</strong>. Do this early — invitations are drawn in rounds and aren't guaranteed.",
+      "Wait for an <strong>Invitation to Apply</strong>. You have to be <strong>invited before your 36th birthday</strong> — after that you can still finish applying.",
+      "Once you accept it, you have <strong>exactly 20 days</strong> to submit the work permit application (the deadline is in UTC, not UK time).",
+      "You'll need: a <strong>police certificate from every country you've lived in for 6+ months in a row</strong> since you were 18 — the UK, and Australia and New Zealand too if you've been there that long. Plus your CV, a photo, proof of <strong>CAD 2,500</strong>, and <strong>biometrics</strong> (fingerprints and photo at a centre).",
+      "Fees: IEC CAD 187.75 + open work permit CAD 100 + biometrics CAD 85.",
+      "When it's approved you get a <strong>Port of Entry letter</strong>. Buy <strong>health insurance for the whole stay</strong> after that — your work permit is cut short to whenever the insurance ends.",
+    ],
+    land: ["Show the Port of Entry letter at the airport — the work permit is issued there.", "Apply for a <strong>SIN</strong> (Social Insurance Number) — online is fastest, and you can start work as soon as you've applied."],
+    links: [
+      { label: "IEC: who can apply (pick United Kingdom)", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility/eligibility-by-country.html" },
+      { label: "How the pools work", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/pools.html" },
+      { label: "Submit the work permit application", url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/apply-work-permit.html" },
+      { label: "Current fees (IRCC fee list)", url: "https://ircc.canada.ca/english/information/fees/fees.asp" },
+      { label: "SIN for temporary residents", url: "https://www.canada.ca/en/employment-social-development/services/sin/temporary-residents.html" },
+    ],
+  },
+];
+const BEFORE_YOU_GO = [
+  { html: "<strong>Check your passport's expiry date.</strong> A Canadian work permit can't last longer than the passport, and New Zealand wants it valid 3 months past the visa. If it runs out partway through five years, renew it before you go.", link: { label: "Renew a UK passport", url: "https://www.gov.uk/renew-adult-passport" } },
+  { html: "<strong>Get a UK police certificate</strong> when Canada (or a 24-month+ New Zealand stay) asks for one — ACRO issues it.", link: { label: "ACRO police certificates", url: "https://www.acro.police.uk/" } },
+  { html: "<strong>Tell HMRC you're leaving</strong> with a P85, so your UK tax is settled properly (and any overpaid tax comes back).", link: { label: "P85: leaving the UK", url: "https://www.gov.uk/government/publications/income-tax-leaving-the-uk-getting-your-tax-right-p85" } },
+  { html: "<strong>Think about voluntary National Insurance</strong> for the years away, so they still count toward your State Pension.", link: { label: "Voluntary NI contributions", url: "https://www.gov.uk/voluntary-national-insurance-contributions" } },
+];
+
+let visasOpen = null;
+function renderVisas() {
+  const el = document.getElementById("view-visas");
+  if (!el) return;
+  const deadlines = routeDeadlines();
+  const cost = tripCost();
+  const saved = profile.savingsAmount || 0;
+  const startVal = profile.travelStartDate || "";
+  const order = (profile.countryOrder || DEFAULT_PROFILE.countryOrder);
+  const guides = order.map(c => VISA_GUIDES.find(g => g.country === c)).filter(Boolean);
+  if (visasOpen === null) visasOpen = guides[0] ? guides[0].country : null;
+  const groups = ["Visas", "Getting there", "Landing money"];
+  el.innerHTML = `
+    ${subnav("visas")}
+    <div class="eyebrow">${ICONS.flag} Doing the paperwork</div>
+    <h1 class="page-title">Visas &amp; dates</h1>
+    <p class="page-lede">Every date that matters, what to do for each visa step by step, and roughly what it all costs. One tap puts the dates in your phone's calendar with reminders well before each one.</p>
+
+    <section>
+      <div class="section-head"><h2>Your dates</h2></div>
+      ${!startVal ? `<p class="save-note" style="margin:0 0 10px;">No start date set yet, so each date is the <strong>latest</strong> that step can happen. Once the start date's decided, set it on the <strong>Route</strong> tab and add them to the calendar again — the dates come forward.</p>` : ""}
+      <div class="stack" style="gap:10px;">
+        ${deadlines.map((d, i) => {
+          const days = daysUntil(d.date);
+          return `<div class="dl-row ${i === 0 ? "next" : ""}">
+            <div class="dl-when"><span class="dl-day">${d.date.getDate()}</span><span class="dl-mon">${d.date.toLocaleDateString(undefined, { month: "short" })} ${d.date.getFullYear()}</span></div>
+            <div class="dl-body"><strong>${d.emoji} ${esc(d.title)}</strong><span>${esc(d.what)}</span><span class="dl-count">${days <= 0 ? "Today" : days === 1 ? "Tomorrow" : `${days.toLocaleString()} days away`}${i === 0 ? " · next up" : ""}</span></div>
+          </div>`;
+        }).join("") || `<p class="save-note">No upcoming dates — check the Route tab.</p>`}
+      </div>
+      <div class="cal-cta">
+        <button class="btn" id="cal-add">${ICONS.calendar} Add all ${deadlines.length} to my calendar</button>
+        <p>Each one goes in with alerts <strong>30 days</strong> and <strong>1 week</strong> before, plus a <strong>3-months-to-go</strong> heads-up — so nothing creeps up. If the route changes, tap it again.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>How to apply, step by step</h2></div>
+      <p class="page-lede" style="margin-bottom:12px;">In the order you'll need them. Each one starts with the official link — always apply on the government site itself, never through a paid "visa service".</p>
+      <div class="stack">
+        ${guides.map(g => {
+          const dl = deadlines.find(d => d.emoji === g.flag);
+          return `
+          <details class="card visa-guide" data-guide="${g.country}" ${visasOpen === g.country ? "open" : ""}>
+            <summary>
+              <span class="vg-flag">${g.flag}</span>
+              <span class="vg-title"><strong>${esc(g.name)}</strong>${dl ? `<span>Apply by ${fmtFullDate(dl.date)}</span>` : ""}</span>
+              ${ICONS.chevron}
+            </summary>
+            <div class="vg-facts">${g.facts.map(f => `<span>${esc(f)}</span>`).join("")}</div>
+            <a class="btn vg-start" href="${g.start.url}" target="_blank" rel="noopener">${esc(g.start.label)} ${ICONS.arrowRight}</a>
+            <ol class="vg-steps">${g.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+            <p class="proof-label" style="margin-top:14px;">Once you land</p>
+            <ul class="vg-land">${g.land.map(s => `<li>${s}</li>`).join("")}</ul>
+            <p class="proof-label" style="margin-top:14px;">Official links</p>
+            <div class="vg-links">${g.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
+          </details>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Before you leave the UK</h2></div>
+      <div class="stack" style="gap:10px;">
+        ${BEFORE_YOU_GO.map(b => `<div class="card bg-row"><p>${b.html}</p><a href="${b.link.url}" target="_blank" rel="noopener">${esc(b.link.label)} ↗</a></div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Roughly what it costs</h2></div>
+      <div class="card cost-card">
+        <div class="cost-total">
+          <div><span class="proof-label">The whole route, if nothing were earned</span><strong>${gbp(cost.low)}–${gbp(cost.high)}</strong></div>
+          <div><span class="proof-label">Needed before leaving</span><strong>~${gbp(cost.upfront)}</strong></div>
+        </div>
+        <div class="cost-ok">${saved
+          ? (saved >= cost.upfront
+              ? `✅ <strong>Covered.</strong> ${gbp(saved)} put aside comfortably covers getting to ${esc(COUNTRY_META[cost.first].short)} and set up${saved >= cost.high ? " — and the whole route on top, without earning a penny" : ""}.`
+              : `⚠️ ${gbp(saved)} put aside — about ${gbp(cost.upfront - saved)} short of the before-you-leave figure.`)
+          : `✅ <strong>Already saved.</strong> ${profile.savingsNote && profile.savingsNote !== "Savings already in place" ? esc(profile.savingsNote) + ". " : ""}You'll be working the whole way round, so only the first country really has to come out of savings — after that, wages pay for the next leg.`}</div>
+        ${groups.map(gname => `
+          <p class="proof-label" style="margin-top:14px;">${gname}</p>
+          ${cost.lines.filter(l => l.group === gname).map(l => `<div class="cost-line"><span>${esc(l.label)}<small>${esc(l.note)}</small></span><b>${gbp(l.gbp)}</b></div>`).join("")}`).join("")}
+        <p class="save-note" style="margin-top:12px;">Built from the official fees and funds rules (checked ${fmtFullDate(new Date(FACTS_LAST_VERIFIED))}), rough flight and insurance prices, and rough exchange rates. "Landing money" is what each visa wants to see in your account, and what covers a rent bond and the weeks before your first pay. It isn't spent on the visa. Set an exact savings figure on the <strong>About Rob</strong> tab to check it against.</p>
+      </div>
+    </section>
+  `;
+  document.getElementById("cal-add").addEventListener("click", addDeadlinesToCalendar);
+  el.querySelectorAll("details.visa-guide").forEach(d => d.addEventListener("toggle", () => { if (d.open) visasOpen = d.dataset.guide; }));
+}
+
+/* ---------- folded tabs ----------
+   Nine tabs didn't fit a phone. Jobs and Visas now live inside Route, and
+   Skills inside Apply, reached from a switcher at the top of each — the
+   old #jobs / #skills links still work. */
+const SUBNAV = [
+  [["roadmap", "🗺️ Route"], ["visas", "🛂 Visas & dates"], ["jobs", "🎟️ Casual jobs"]],
+  [["apply", "📨 Check an ad"], ["skills", "🗣️ How to say it"]],
+];
+function subnav(key) {
+  const group = SUBNAV.find(g => g.some(([k]) => k === key));
+  if (!group) return "";
+  return `<div class="subnav" role="tablist">${group.map(([k, l]) => `<button class="subnav-btn ${k === key ? "active" : ""}" role="tab" aria-selected="${k === key}" data-goto-sub="${k}">${l}</button>`).join("")}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-goto-sub]");
+  if (b) { e.preventDefault(); switchTab(b.dataset.gotoSub); }
+});
+
+/* What changes about a CV in each country. Kept short on purpose: the
+   right-to-work line is the bit that actually gets him hired. */
+const ABROAD_CV_TIPS = [
+  { flag: "🇦🇺", label: "Australia — a \"resume\"",
+    line: "Working Holiday visa (subclass 417) — full work rights until [visa end date]. Available immediately.",
+    tips: [
+      "2 pages, no photo, no date of birth — that's normal there, not rude.",
+      "Get an Australian mobile number and put it at the top; a UK number gets skipped.",
+      "Bar work needs an <strong>RSA</strong> (Responsible Service of Alcohol) certificate for that state — a few hours online, do it in the first week.",
+      "You can only work 6 months for any one employer on this visa, so don't be thrown when they ask.",
+      "Two referees with phone numbers — Bespoke Events London and Cheeky Clucker managers. Tell them an Aussie might ring at 2am their time.",
+      "Pay goes into an Australian bank account, and they'll ask for your <strong>TFN</strong> (tax file number) on day one — it's free, see Visas &amp; dates.",
+    ] },
+  { flag: "🇳🇿", label: "New Zealand — a \"CV\"",
+    line: "Working Holiday visa — open work rights until [visa end date]. Available immediately.",
+    tips: [
+      "2 pages, no photo, no date of birth. Kiwi managers like it plain and friendly.",
+      "NZ mobile number at the top, and an NZ bank account for pay.",
+      "They'll need your <strong>IRD number</strong> (tax number) — apply online once you've landed.",
+      "Running a bar there? The duty manager licence starts with a short <strong>LCQ</strong> course. Bartending doesn't need it.",
+    ] },
+  { flag: "🇨🇦", label: "Canada — a \"résumé\"",
+    line: "Open work permit (IEC Working Holiday) — valid until [permit end date]. Available immediately.",
+    tips: [
+      "1–2 pages, no photo, no date of birth, and never put your SIN on it.",
+      "Bar work needs the province's alcohol course: <strong>Serving It Right</strong> in BC, <strong>Smart Serve</strong> in Ontario. Both online.",
+      "Apply for your <strong>SIN</strong> (Social Insurance Number) straight away — you can start work once you've applied.",
+      "Canadians expect a short cover letter more than the UK does. The Apply tool above gives you the lines.",
+    ] },
+];
 
 /* ===================================== HOME ===================================== */
 function renderHome() {
@@ -2346,6 +2804,11 @@ function renderHome() {
         <div>
           <h3>Timing is the thing to get right</h3>
           <p>UK working-holiday eligibility runs right through age 35 on all three — Australia, New Zealand and Canada — so the real cut-off is your 36th birthday, not your 35th${cutoff ? `: <strong>${fmtFullDate(cutoff)}</strong>, ${cutoffDays.toLocaleString()} days away, when you're ${currentAge()} now` : ""}. Every application has to be lodged before then, not finished by then${cutoff ? ` — and Australia's actually closes the day before, so treat <strong>${fmtFullDate(lastLodgeDay())}</strong> as the last day` : ""}.${latest ? ` And working backwards from the route as it currently stands, the trip itself has to start by <strong>${fmtFullDate(latest.date)}</strong> for ${esc(COUNTRY_META[latest.leg.country] ? COUNTRY_META[latest.leg.country].short : latest.leg.title)} to still fit.` : ""} The <strong>Route</strong> tab has the leg-by-leg version.</p>
+          ${(() => { const nx = routeDeadlines()[0]; return nx ? `<p style="margin-top:8px;"><strong>Next up:</strong> ${nx.emoji} ${esc(nx.title)} — ${fmtFullDate(nx.date)}.</p>` : ""; })()}
+          <div class="home-dl">
+            <button class="btn small" id="home-cal">${ICONS.calendar} Put the dates in my calendar</button>
+            <button class="btn ghost small" data-goto="visas">How to apply ${ICONS.arrowRight}</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2366,6 +2829,7 @@ function renderHome() {
       <div class="nav-grid">
         <button class="nav-card acc-coral" data-goto="career"><span class="tile">${ICONS.compass}</span><strong>Career Compass</strong><span>${CAREER_PATHS.length} real paths from here</span></button>
         <button class="nav-card acc-teal" data-goto="roadmap"><span class="tile">${ICONS.route}</span><strong>Travel Route</strong><span>5 years, visa-checked</span></button>
+        <button class="nav-card acc-sky" data-goto="visas"><span class="tile">${ICONS.flag}</span><strong>Visas &amp; Dates</strong><span>Step by step, plus calendar alerts</span></button>
         <button class="nav-card acc-mustard" data-goto="jobs"><span class="tile">${ICONS.ticket}</span><strong>Casual Jobs</strong><span>What funds the trip</span></button>
         <button class="nav-card acc-sky" data-goto="apply"><span class="tile">${ICONS.send}</span><strong>Apply</strong><span>${apps.length ? `${apps.length} application${apps.length === 1 ? "" : "s"} tracked` : "Match a job spec"}</span></button>
         <button class="nav-card acc-coral" data-goto="skills"><span class="tile">${ICONS.quote}</span><strong>Skills &amp; Stories</strong><span>How to word ${SKILL_STORIES.length} of them</span></button>
@@ -2385,6 +2849,8 @@ function renderHome() {
     </section>
   `;
   el.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.goto)));
+  const homeCal = document.getElementById("home-cal");
+  if (homeCal) homeCal.addEventListener("click", addDeadlinesToCalendar);
 }
 
 /* ===================================== CAREER ===================================== */
@@ -2504,6 +2970,7 @@ function renderRoadmap() {
   const facts = factsAge();
 
   el.innerHTML = `
+    ${subnav("roadmap")}
     <div class="eyebrow">${ICONS.route} 5-year plan</div>
     <h1 class="page-title">The Travel Route</h1>
     <p class="page-lede">A working-holiday run through ${esc(countryOrderPhrase())}, laid out against realistic visa lengths. Everything below is editable.</p>
@@ -2774,6 +3241,7 @@ function renderJobs() {
   const filters = [{ key: "all", flag: "🌏", short: "All" }, ...Object.entries(COUNTRY_META).map(([k, m]) => ({ key: k, ...m }))];
 
   el.innerHTML = `
+    ${subnav("jobs")}
     <div class="eyebrow">${ICONS.ticket} Fund the trip</div>
     <h1 class="page-title">Casual Jobs Explorer</h1>
     <p class="page-lede">Bar work, excursions, flight attending and more — the social, adventurous jobs that fund the trip. Worth doing on purpose, but the long-term career is the point of the trip; these are the fuel.</p>
@@ -3047,6 +3515,7 @@ function renderApply() {
   /* An index into a list that just changed underneath us is worse than none. */
   if (applyDraft.editIndex !== null && !saved[applyDraft.editIndex]) applyDraft.editIndex = null;
   el.innerHTML = `
+    ${subnav("apply")}
     <div class="eyebrow">${ICONS.send} Job applications</div>
     <h1 class="page-title">Apply</h1>
     <p class="page-lede">Paste a real job ad below and it's checked against your actual background — Bespoke Events London, Cheeky Clucker, Foot Asylum, Tesco, the BIMM degree, the label/promotions and marketing work, and anything added on the <strong>About Rob</strong> tab — to show what to lead with and what's worth covering off first.</p>
@@ -3071,6 +3540,20 @@ function renderApply() {
             </div>
           </div>`).join("")}
       </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Your CV, once you're over there</h2></div>
+      <p class="page-lede" style="margin-bottom:12px;">Same CV, three small tweaks per country. The big one everywhere: say near the top that you've got the right to work, and until when — it's the first thing a manager checks.</p>
+      <div class="stack grid-cards">
+        ${ABROAD_CV_TIPS.map(c => `
+          <details class="card disclose">
+            <summary><strong>${c.flag} ${esc(c.label)}</strong></summary>
+            <p class="say-copy" style="margin:10px 0;">${esc(c.line)}</p>
+            <ul class="vg-land">${c.tips.map(t => `<li>${t}</li>`).join("")}</ul>
+          </details>`).join("")}
+      </div>
+      <p class="save-note" style="margin-top:10px;">Want a tidy-up first? The <a href="https://nationalcareers.service.gov.uk/careers-advice/cv-sections" target="_blank" rel="noopener">National Careers Service CV guide</a> is free and short. The visa steps themselves are on <a href="#visas" data-goto-sub="visas">Visas &amp; dates</a>.</p>
     </section>
 
     <section>
@@ -3447,6 +3930,7 @@ function renderSkillsResults() {
 function renderSkills() {
   const el = document.getElementById("view-skills");
   el.innerHTML = `
+    ${subnav("skills")}
     <div class="eyebrow">${ICONS.quote} Saying it, not just having it</div>
     <h1 class="page-title">Skills &amp; Stories</h1>
     <p class="page-lede">You've already done all of this. The hard part is saying it the way an application wants to hear it — so every skill here is traced back to the actual jobs that prove it, then written three ways, because an application asks for it three ways: a bullet on a CV, a sentence in a cover letter, and something you'd actually say out loud in the room. Tap <strong>Copy</strong> on whichever one you need.</p>
@@ -3669,6 +4153,7 @@ function renderToolkit() {
 
 /* ===================================== PROFILE ===================================== */
 let ceEditIndex = null;
+let historyEditId = null;
 function renderProfile() {
   const el = document.getElementById("view-profile");
   const photo = loadPhoto();
@@ -3704,6 +4189,7 @@ function renderProfile() {
         <div class="field"><label for="p-visa">Visa status</label><input type="text" id="p-visa" value="${esc(profile.visaStatus)}" /></div>
         <div class="field"><label>Age</label><p style="margin:0; padding:10px 12px; font-size:0.94rem; color:var(--ink-soft);">${profile.birthDate ? `${currentAge()} (born ${fmtFullDate(new Date(profile.birthDate))})` : "Not set"} <span class="hint">— computed automatically, always current</span></p></div>
         <div class="field"><label for="p-savings">Savings note</label><input type="text" id="p-savings" value="${esc(profile.savingsNote)}" /></div>
+        <div class="field"><label for="p-savings-amt">Savings put aside for the trip <span class="hint">(£, optional — the Route tab's cost estimate checks against it)</span></label><input type="number" inputmode="numeric" min="0" step="100" id="p-savings-amt" value="${profile.savingsAmount ? esc(String(profile.savingsAmount)) : ""}" placeholder="e.g. 15000" /></div>
         <div class="field"><label for="p-certs">Certificates / quals</label><input type="text" id="p-certs" value="${esc(profile.certsNote)}" /></div>
         <div class="field">
           <label for="p-driving">Full driving licence?</label>
@@ -3747,16 +4233,36 @@ function renderProfile() {
 
     <section>
       <div class="section-head"><h2>Work history</h2></div>
-      <p class="page-lede" style="margin-bottom:12px;">What the Apply tab's matching is actually built on.</p>
+      <p class="page-lede" style="margin-bottom:12px;">What the Apply tab's matching is actually built on. Something wrong — a date, a job title? Tap <strong>Edit</strong> on it and fix it here; the CV wording everywhere else picks it up.</p>
       <div class="stack">
-        ${EMPLOYMENT_HISTORY.map(h => `
+        ${EMPLOYMENT_HISTORY.map(h => {
+          const edited = !!loadHistoryEdits()[h.id];
+          return historyEditId === h.id ? `
+          <div class="card hist-edit">
+            <div class="field-grid two">
+              <div class="field"><label for="he-title">Job title</label><input type="text" id="he-title" value="${esc(h.title)}"></div>
+              <div class="field"><label for="he-company">Company</label><input type="text" id="he-company" value="${esc(h.company)}"></div>
+            </div>
+            <div class="field" style="margin-top:12px;"><label for="he-period">When <span class="hint">(however it reads best — e.g. "Jul 2022 – Jul 2024", or "Current")</span></label><input type="text" id="he-period" value="${esc(h.period)}"></div>
+            <div class="field" style="margin-top:12px;"><label for="he-detail">What you did there</label><textarea id="he-detail" rows="3">${esc(h.detail)}</textarea></div>
+            <div class="btn-row">
+              <button class="btn small" data-he-save="${esc(h.id)}">Save</button>
+              <button class="btn ghost small" data-he-cancel>Cancel</button>
+              ${edited ? `<button class="btn ghost small" data-he-revert="${esc(h.id)}">Put back the original</button>` : ""}
+            </div>
+          </div>` : `
           <div class="card">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; align-items:baseline;">
               <h3 style="font-size:0.94rem;">${esc(h.title)} <span style="color:var(--ink-faint); font-weight:500;">— ${esc(h.company)}</span></h3>
               <span class="mono" style="font-size:0.72rem; color:var(--ink-faint); white-space:nowrap;">${esc(h.period)}</span>
             </div>
             <p style="font-size:0.85rem; color:var(--ink-soft); margin:6px 0 0;">${esc(h.detail)}</p>
-          </div>`).join("")}
+            <div style="display:flex; gap:12px; align-items:center; margin-top:10px;">
+              <button class="say-copy" data-he-edit="${esc(h.id)}">✎ Edit</button>
+              ${edited ? `<span class="save-note" style="margin:0;">Edited by you</span>` : ""}
+            </div>
+          </div>`;
+        }).join("")}
       </div>
       <div class="btn-row"><button class="btn ghost small" data-goto="skills">${ICONS.quote} See what each of these proves, and how to word it</button></div>
     </section>
@@ -3809,6 +4315,33 @@ function renderProfile() {
   `;
 
   el.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.goto)));
+  el.querySelectorAll("[data-he-edit]").forEach(b => b.addEventListener("click", () => {
+    historyEditId = b.dataset.heEdit;
+    renderProfile();
+    const t = document.getElementById("he-period");
+    if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.focus({ preventScroll: true }); }
+  }));
+  el.querySelectorAll("[data-he-cancel]").forEach(b => b.addEventListener("click", () => { historyEditId = null; renderProfile(); }));
+  el.querySelectorAll("[data-he-save]").forEach(b => b.addEventListener("click", () => {
+    saveHistoryEdit(b.dataset.heSave, {
+      title: document.getElementById("he-title").value.trim(),
+      company: document.getElementById("he-company").value.trim(),
+      period: document.getElementById("he-period").value.trim(),
+      detail: document.getElementById("he-detail").value.trim(),
+    });
+    historyEditId = null;
+    toast("Work history updated");
+    renderAll();
+  }));
+  el.querySelectorAll("[data-he-revert]").forEach(b => b.addEventListener("click", () => {
+    const edits = loadHistoryEdits();
+    delete edits[b.dataset.heRevert];
+    storeSet(K.historyEdits, JSON.stringify(edits));
+    applyHistoryEdits();
+    historyEditId = null;
+    toast("Back to the original");
+    renderAll();
+  }));
   document.getElementById("p-save").addEventListener("click", () => {
     profile = {
       ...profile,
@@ -3824,6 +4357,7 @@ function renderProfile() {
       nationalityNote: document.getElementById("p-nationality").value.trim() || DEFAULT_PROFILE.nationalityNote,
       visaStatus: document.getElementById("p-visa").value.trim() || DEFAULT_PROFILE.visaStatus,
       savingsNote: document.getElementById("p-savings").value.trim() || DEFAULT_PROFILE.savingsNote,
+      savingsAmount: Math.max(0, parseInt(document.getElementById("p-savings-amt").value, 10) || 0),
       certsNote: document.getElementById("p-certs").value.trim() || DEFAULT_PROFILE.certsNote,
       drivingLicence: document.getElementById("p-driving").value === "1",
     };
@@ -3836,6 +4370,7 @@ function renderProfile() {
     if (!confirm("Reset everything back to defaults? This clears your profile, route, checklist, notes, photo and the Life and Trials tapes on this device.")) return;
     Object.values(K).forEach(k => storeRemove(k));
     jrMediaClear().catch(() => {});
+    applyHistoryEdits();
     profile = loadProfile();
     toast("Reset to defaults");
     renderAll();
@@ -4686,7 +5221,7 @@ function renderAll() {
   document.getElementById("strip-sub").textContent = `Hey ${profile.name} · career & travel plan`;
   const apName = document.getElementById("apName");
   if (apName && document.activeElement !== apName) apName.value = profile.name;
-  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderApply(); renderSkills(); renderToolkit(); renderJourney(); renderProfile();
+  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderApply(); renderSkills(); renderToolkit(); renderVisas(); renderJourney(); renderProfile();
 }
 renderNav();
 renderAll();
