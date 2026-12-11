@@ -3,7 +3,7 @@
   "short_name": "RobAJobBob",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FBF6F5",
+  "background_color": "#110E17",
   "theme_color": "#101A31",
   "icons": [
     {

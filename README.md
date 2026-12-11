@@ -3,7 +3,7 @@
 A personal career & travel planning app built for one specific person — Rob (Robert Kirkpatrick),
 not a generic product. It's an installable, phone-first PWA — built to live on his iPhone home
 screen, with a full responsive web view too — that sits alongside his day-to-day life at
-Bespoke Events London and helps him think through five things at once — plus one tab that's about something else entirely (Life and Trials of Rob, below):
+Bespoke Events London and helps him think through five things at once — plus one tab that's about something else entirely (The Rob Tapes, below):
 
 1. **Long-term career** — he's not sure yet, and that's fine. The Career Compass turns his real
    background (Bespoke Events London, running the bar solo at Cheeky Clucker, a Music Management degree
@@ -302,13 +302,24 @@ navigation cards, section headings with an accent rule, hand-drawn underlines un
 titles, passport-stamp marks on the route tickets, and a light paper grain over the whole page.
 
 All of it is derived from the same design tokens the colour engine sets, so every one of the
-fifteen themes, low-light mode and the brightness slider still work exactly as before —
+fifteen themes, dark mode and the brightness slider still work exactly as before —
 and **high contrast switches the decoration off entirely** (no grain, no gradients, no tinted
 surfaces) so legibility always wins when it's asked for. Motion is equally optional: the
 staggered entrance, the drifting plane and the two confetti moments — finishing the Prep Kit
 checklist, and marking an application as an offer — are all off under `prefers-reduced-motion`.
 
-## Life and Trials of Rob
+## The menu
+
+On a computer the side menu has a dropdown under each tab listing what's inside it: the
+sub-pages (Visas & dates, Casual jobs, How to say it) and the main sections (What it costs,
+Saved applications, Work history, Dad-isms…). One tap opens the tab and scrolls straight to
+that section. On a phone, the ☰ button at the top left opens the same menu as a slide-out
+drawer, so nothing is more than two taps away. The tree is the `MENU` list in `index.html`;
+each entry names a tab and the opening words of the heading to jump to.
+
+## The Rob Tapes
+
+(It used to be called "Life and Trials of Rob". That's now the line above the title.)
 
 The one tab that isn't about a job or a visa. It's the history of Rob and Emma's friendship,
 year by year, set up as a shelf of home-video tapes. The running joke is a custody hearing:
@@ -316,13 +327,26 @@ two grown adults taking turns being the dad. Mostly Rob, sometimes Emma, and now
 nobody at all. Good and bad both go on tape, because the point isn't that he always got it
 right. The point is that he turned up.
 
-- **The custody hearing** is a camcorder-viewfinder card at the top. It keeps a running score
-  of *dad points* (one per memory where that person was on dad duty) and gives a "current
-  ruling" that changes with the score. It also has a **Play a random one** button.
+- **The custody hearing** is a camcorder-viewfinder card at the top. The score is a **tug of
+  war**: Rob and Emma heave on a rope, and the knot gets hauled toward whoever has more *dad
+  points* (one per memory where that person was on dad duty). A "current ruling" changes with
+  the score. Buttons: record a memory, **▶ Play all the tapes**, and 🎲 Random.
+- **The telly.** The year that's playing is on an old CRT TV: scanlines, a rolling bar, a VCR
+  on-screen display with a ticking tape counter, and that year's first photo slowly drifting
+  across the screen. A year with words but no pictures shows colour bars; a blank year shows
+  snow and NO SIGNAL. Changing tape bursts into static. Under it, a VCR with chunky ◀◀ ▶ ▶▶
+  keys and a green LED readout.
+- **Press play** (the big ▶ on the screen or the VCR key) and every memory from that year
+  onwards plays back to back, full screen: photos drift for 6 seconds, videos play through
+  (with sound where the phone allows it, otherwise a "tap for sound" button), and memories
+  with no pictures get a title card that stays up long enough to read. Progress bars across
+  the top, tap right to skip, left to go back, the middle (or space) to pause, and an END OF
+  TAPE screen at the finish.
+- **Photos develop** like a polaroid as they appear, and the rubber stamps slam down.
 - **The tape shelf** has one VHS spine per year, from the year it started up to now. Each spine
   shows the year, its nickname, how many memories are on it, and a trophy if someone won
   *Dad of the year*. To move between years, tap a spine, swipe across the tape that's playing,
-  use the ◀◀ REW / FF ▶▶ buttons, or press the arrow keys on a keyboard. An empty year says so,
+  use the ◀◀ / ▶▶ keys on the VCR, or press the arrow keys on a keyboard. An empty year says so,
   in character.
 - **Each memory** is a slightly crooked polaroid. It holds a title, an optional month, the
   story, any number of photos and videos (tap to open full screen), and two rubber stamps.
@@ -359,8 +383,12 @@ Tap the gear icon on any screen for:
   and all four accent colours shift together), generated at runtime from one seed hue per
   theme rather than hand-written per colour.
 - **Brightness** — an 80–120% screen filter, with Dim/Normal/Bright presets.
-- **Low-light mode** — a manual dark mode. It never follows the phone's system dark-mode
-  setting on its own, only ever switched on from here.
+- **Dark mode** — **on by default.** Dark surfaces lean most of the way to midnight blue
+  whatever theme is picked, so the page reads as night rather than a muddy copy of the light
+  colours; the theme still sets every accent. In dark, cards get a hairline highlight along
+  their top edge, callouts glow with their colour rather than being filled with it, buttons
+  carry dark text on the bright accent, and the bottom bar is frosted glass. Switch it off
+  for the light version; it never follows the phone's own setting.
 - **High contrast** — overrides the chosen theme with a fixed, maximum-clarity black/white
   palette.
 - **Layout** — Auto (follows window width live) / Phone view / Web view. Only shown at
