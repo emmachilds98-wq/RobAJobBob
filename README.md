@@ -110,12 +110,38 @@ to make the paperwork as hard to get wrong as possible:
   before leaving. He already has savings in place, and a savings figure on the About Rob tab
   checks the estimate against it.
 
+### Van life
+
+The fourth page in the Route switcher (also in the menu), for living out of a van in Australia
+and New Zealand. It's built around two things specific to Rob: he's very tall, and he'd be
+driving on a UK car licence.
+
+- **The short answer** up top: a long, high-roof van (Sprinter, Transit, Crafter or Ducato),
+  bed running front to back at least queen length, 3,500 kg or less on the plate, a shower off
+  the back doors plus a gym membership, and in NZ a certified self-contained van.
+- **Which van fits you.** Type his height in once (it's saved with the profile as `heightCm`)
+  and every van gets a verdict: whether he can stand up under each roof height, and whether a
+  bed can go across or has to run lengthways. It also works out the bed length he needs and
+  what that's called in an AU/NZ advert ("double" is only 188 cm; "queen" is 203 cm).
+- **The bed: which way round.** Layouts ranked for someone tall, best first.
+- **What you're allowed to drive.** A licence passed after 1997 is category B, so 3,500 kg is
+  the limit in both countries, plus the NZ and NSW time limits on driving with a UK licence.
+- **Washing.** Rear-door shower curtain or tent with a 12 V pump (easy to make), a solar roof
+  tank, an inside shower, a gym membership, and everywhere else you can get a shower.
+- **Where you can sleep in it.** NZ's self-contained rules since 7 June 2026 (fixed toilet,
+  green warrant) and Australia's council-by-council rules, plus the apps.
+- **Buying, hiring and selling**, and a checklist for before handing over any money.
+
+The data is `VAN_TYPES`, `VAN_LICENCE`, `VAN_WASH`, `VAN_CAMPING`, `VAN_BUY` and `VAN_CHECKS`,
+with their own `VAN_FACTS_CHECKED` date. The van sizes are rough inside measurements, enough
+to rule a van in or out. The page says to measure the real one.
+
 The Apply tab also has **"Your CV, once you're over there"**: what changes in each country (no
 photo or date of birth, a right-to-work line near the top, local phone number, the bar-work
 certificate each place needs: RSA in Australia, Serving It Right or Smart Serve in Canada).
 
 **Fewer tabs.** The bottom bar is Home, Career, Route, Apply, Kit, About, Trials. Route has a
-switcher for Route / Visas & dates / Casual jobs, and Apply has one for Check an ad / How to say
+switcher for Route / Visas & dates / Casual jobs / Van life, and Apply has one for Check an ad / How to say
 it (the Skills tab). Old links to `#jobs` and `#skills` still work.
 
 **His own corrections.** On the About Rob tab every job in the work history has an ✎ Edit button

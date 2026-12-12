@@ -1301,6 +1301,7 @@
       <section id="view-roadmap" class="view"></section>
       <section id="view-visas" class="view"></section>
       <section id="view-jobs" class="view"></section>
+      <section id="view-van" class="view"></section>
       <section id="view-apply" class="view"></section>
       <section id="view-skills" class="view"></section>
       <section id="view-toolkit" class="view"></section>
@@ -1437,6 +1438,7 @@ const DEFAULT_PROFILE = {
   travelStartDate: "",
   countryOrder: ["australia", "newzealand", "canada"],
   birthYear: 1994,
+  heightCm: 0,
 };
 /* ===================================== THE CURRENT EMPLOYER =====================================
    Researched from public sources rather than assumed, because knowing what the
@@ -2577,6 +2579,7 @@ const TABS = [
   { key: "roadmap", label: "Route", icon: ICONS.route },
   { key: "visas", label: "Visas & dates", icon: ICONS.flag, hidden: true, parent: "roadmap" },
   { key: "jobs", label: "Jobs", icon: ICONS.ticket, hidden: true, parent: "roadmap" },
+  { key: "van", label: "Van life", icon: ICONS.car, hidden: true, parent: "roadmap" },
   { key: "apply", label: "Apply", icon: ICONS.send },
   { key: "skills", label: "Skills", icon: ICONS.quote, hidden: true, parent: "apply" },
   { key: "toolkit", label: "Kit", icon: ICONS.check },
@@ -2598,6 +2601,9 @@ const MENU = [
     ["visas", "How to apply, step by step", "How to apply"],
     ["visas", "What it costs", "Roughly what it costs"],
     ["jobs", "Casual jobs"],
+    ["van", "Van life"],
+    ["van", "Which van fits", "Which van fits"],
+    ["van", "Washing in a van", "Washing"],
     ["roadmap", "Coming home", "The other side"],
   ] },
   { tab: "apply", kids: [
@@ -3047,7 +3053,7 @@ function renderVisas() {
    Skills inside Apply, reached from a switcher at the top of each — the
    old #jobs / #skills links still work. */
 const SUBNAV = [
-  [["roadmap", "🗺️ Route"], ["visas", "🛂 Visas & dates"], ["jobs", "🎟️ Casual jobs"]],
+  [["roadmap", "🗺️ Route"], ["visas", "🛂 Visas & dates"], ["jobs", "🎟️ Casual jobs"], ["van", "🚐 Van life"]],
   [["apply", "📨 Check an ad"], ["skills", "🗣️ How to say it"]],
 ];
 function subnav(key) {
@@ -3624,6 +3630,219 @@ function renderJobs() {
     </div>
   `;
   el.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => { jobsFilter = b.dataset.filter; renderJobs(); }));
+}
+
+/* ===================================== VAN LIFE =====================================
+   Living out of a van in Australia and New Zealand. Built around the two
+   things that are specific to Rob: he's very tall, so most "backpacker vans"
+   are the wrong van, and he's driving on a UK car licence, which decides how
+   heavy a van he can take. Everything that changes (licence time limits, the
+   NZ self-contained rules) carries its official link and the date it was
+   checked, same convention as FACTS_LAST_VERIFIED. */
+const VAN_FACTS_CHECKED = "2026-12-12";
+
+/* Rough INSIDE measurements in cm, from the makers' load-space figures, for
+   the roof heights you actually see on conversions. Width is wall to wall
+   at bed height (above the wheel arches). "About" figures: enough to rule a
+   van in or out, then measure the real one with a tape. */
+const VAN_TYPES = [
+  { name: "Mercedes Sprinter", roofs: [["high roof", 194], ["super-high roof", 214]], width: 178,
+    note: "The tall person's default. Comfortable cab, rear-wheel drive, lots of rental and conversion firms use it. Some are plated over 3,500 kg: check the plate." },
+  { name: "Ford Transit (the big one)", roofs: [["H2 roof", 189], ["H3 roof", 203]], width: 178,
+    note: "Common in both countries, cheaper to fix than a Sprinter, good driving position. Only the H3 lets most tall people stand straight." },
+  { name: "VW Crafter / MAN TGE", roofs: [["high roof", 196], ["super-high roof", 219]], width: 183,
+    note: "The tallest inside of the lot, and a big cab. Newer, so dearer second-hand." },
+  { name: "Fiat Ducato (and Peugeot Boxer, Citroën Relay)", roofs: [["H2 roof", 193], ["H3 roof", 217]], width: 187,
+    note: "The widest inside, which is why so many motorhomes are built on it. Front-wheel drive: fine on tarmac, poor on sand and wet grass." },
+  { name: "Toyota HiAce", roofs: [["standard roof", 134], ["high roof", 164], ["pop-top, roof up", 205]], width: 176,
+    note: "The classic backpacker van, cheap and nearly unbreakable. Too low to stand in unless it has a pop-top, and in older ones the driver sits over the front wheels with little legroom. Sit in the driver's seat before anything else." },
+];
+
+/* Standard mattress lengths as they're sold in Australia and NZ: the word in
+   the listing tells you the length before you've seen the van. */
+const BED_SIZES = [["Double", 188, 137], ["Queen", 203, 153], ["King", 203, 183]];
+
+const VAN_LICENCE = [
+  { flag: "🇬🇧", title: "What your UK licence covers",
+    html: "You passed your test after 1 January 1997, so your licence is <strong>category B: vehicles up to 3,500 kg</strong> (the maximum laden weight on the van's plate, not what it weighs empty). Abroad you can only drive what your own licence covers, so <strong>3,500 kg is your limit in both countries</strong>. That still covers nearly every van conversion, including every van on this page." },
+  { flag: "🇳🇿", title: "New Zealand",
+    html: "You can drive on your UK licence for a limited time from each arrival. That's normally 12 months; it's <strong>temporarily 18 months</strong> at the moment and due to go back to 12. Past that, swap it for an NZ licence. The UK is on NZ's exempt list, so it's paperwork, an eyesight check and a fee, no driving test.",
+    links: [["Driving in NZ on an overseas licence (NZTA)", "https://nzta.govt.nz/driver-licences/new-residents-and-visitors/driving-on-nz-roads"], ["Converting a UK licence (NZTA)", "https://nzta.govt.nz/driver-licences/new-residents-and-visitors/converting-to-nz-driver-licence/converting-a-car-licence/converting-a-car-licence-from-an-exempt-country"]] },
+  { flag: "🇦🇺", title: "Australia",
+    html: "Each state sets its own rule. In <strong>New South Wales</strong> a temporary visa holder can drive on an overseas licence for <strong>6 months</strong>, then needs a NSW licence to keep driving. Other states differ, so check the state you're living in once you land. A UK licence swaps for an Australian one without a test.",
+    links: [["NSW: driving on an overseas licence", "https://www.nsw.gov.au/driving-boating-and-transport/driver-and-rider-licences/visiting-moving-nsw/visiting-from-overseas-or-interstate"]] },
+  { flag: "⚖️", title: "The plate is what counts",
+    html: "Some Sprinters and some of the big six-berth rental motorhomes are plated at 4,000–5,000 kg. Find the plate (GVM in Australia, GVM or GLW in NZ) and check it says 3,500 kg or less. If a hire company says their bigger motorhome is fine on a car licence, ask them to confirm that for a <strong>UK</strong> licence, by email." },
+];
+
+const VAN_LAYOUTS = [
+  { emoji: "✅", title: "Twin single beds running front to back, joined into one big bed",
+    html: "The best layout for someone tall. Two long benches down each side at the back, each about 2 m long, with a slat or cushion between them that turns them into a king-size bed. Plenty of rental motorhomes use it, so you can try it before you buy one." },
+  { emoji: "✅", title: "A fixed double running lengthways",
+    html: "The bed stays made, with storage underneath for a big bag, surf kit or a water tank. In a van 1.8 m wide it leaves a narrow gap beside it, so it suits one person better than two. Make sure it's a queen length (203 cm), not a double (188 cm)." },
+  { emoji: "👍", title: "A seat area that folds out into a lengthways bed",
+    html: "More room in the day, a bit more faff every night. Fine if the cushions lie flat with no gap that lands under your hips." },
+  { emoji: "❌", title: "A bed across the back of the van",
+    html: "This is the most common layout in vans built in Europe, and it only works if you're shorter than the van is wide. These vans are 1.76–1.87 m wide inside, so for someone tall the bed has to run front to back. \"Flared\" sides, bumps moulded into the walls, add about 10 cm, which still isn't enough if you're well over six foot." },
+];
+
+const VAN_CHECKS = [
+  "<strong>Lie on the bed</strong> with your shoes off and arms over your head. About 10 cm spare at your head and your feet, measured inside the walls, not the size the advert gives the mattress.",
+  "<strong>Sit up in bed.</strong> No cupboards or roof above it that you'll hit your head on every morning.",
+  "<strong>Stand up inside with the door shut.</strong> If you can't stand straight, you'll be stooping to cook, change and wash for months.",
+  "<strong>Driver's seat pushed all the way back:</strong> knees clear of the wheel, and you can see traffic lights without ducking. Try a long drive in a hire van first.",
+  "<strong>The plate says 3,500 kg or less</strong> (see above).",
+  "<strong>Its paperwork is in date.</strong> NZ: a WoF (Warrant of Fitness), its rego (licence label), road user charges (RUC) if it's diesel, and the green self-contained warrant. Australia: rego, with a few months left on it, in the state you're in.",
+  "<strong>Pay for an independent inspection</strong> before buying. In NZ, the AA and VTNZ both do pre-purchase checks. In Australia, the state motoring club (NRMA, RACV, RACQ, RAC WA and others) or a mobile mechanic does.",
+  "<strong>Somewhere for water and power:</strong> a leisure battery that charges as you drive (and ideally a solar panel), a fresh water tank, and a fan or roof vent. Australia gets very hot; NZ gets cold at night, so a small diesel heater is worth having there.",
+];
+
+const VAN_WASH = [
+  { emoji: "🚿", title: "A shower off the back doors (the tall person's answer)",
+    html: "With the back doors open there's no ceiling to hit. The simplest set-up: a <strong>shower curtain or pop-up shower tent</strong> hung off the open doors or the awning, a slatted mat to stand on, and a <strong>12 V shower pump</strong> sitting in a 20 litre water container, plugged into the van's 12 V socket. All of that costs well under £100 and packs into a crate. For hot water, add a <strong>portable gas water heater</strong> (Joolca's HOTTAP is the well-known Australian one), or warm the container in the sun all day.",
+    make: "Easy to build yourself: a curtain rail or tension pole across the back door frame, curtain clipped on with magnets, a drain mat, and a hook for the pump's shower head. No drilling into the van needed." },
+  { emoji: "☀️", title: "A water tank on the roof",
+    html: "A long aluminium tank on the roof rack that the sun heats up while you drive, with a hose and shower head at the end. You pump it up with a bike pump, so it needs no power. RoadShower is the Australian brand most people mean. It costs more, but there's nothing to fill or carry each time.",
+    make: "Buy-and-fit: bolts onto standard roof bars." },
+  { emoji: "🛁", title: "A shower inside the van",
+    html: "Only the bigger vans have room for one, usually a small cubicle that's also where the toilet goes. Check the ceiling height <strong>inside the cubicle</strong>, which is often lower than the rest of the van. It's warm and private in an NZ winter, but in Australia you'll use the outdoor one far more." },
+  { emoji: "🏋️", title: "A gym membership",
+    html: "The trick most long-term van people use. <strong>Anytime Fitness</strong> has clubs all over Australia and New Zealand, open 24/7, and a membership gets you into other clubs while you travel. Hot showers, wherever you are, for about the price of a few campsite nights a month. Check the travel rules when you sign up." },
+  { emoji: "🏕️", title: "Everywhere else you can wash",
+    html: "Holiday parks and caravan parks (most let non-guests use a shower for a few dollars), council swimming pools, truck-stop showers at big service stations in Australia, and cold beach showers (fine for rinsing off the sea, never with soap). In NZ, some DOC campsites have showers too." },
+];
+
+const VAN_CAMPING = [
+  { flag: "🇳🇿", title: "New Zealand: you'll want a certified self-contained van",
+    html: "Since 7 June 2026, a van can only be certified self-contained if it has a <strong>toilet fixed to the floor</strong> (a portable loo no longer counts), as well as fresh and grey water tanks. A certified van carries a <strong>green warrant card</strong>, which has to be on show. Lots of free and cheap spots are for certified vans only, and camping in the wrong place in a van that isn't means a fine. So in NZ it's worth buying or renting a van that's already certified, and checking the warrant is in date. A shower isn't part of the rules. Never let washing-up or shower water drain onto the ground; empty it at a dump station.",
+    links: [["Freedom camping (DOC)", "https://www.doc.govt.nz/parks-and-recreation/things-to-do/camping/freedom-camping/"], ["Freedom camping rules (MBIE)", "https://www.mbie.govt.nz/freedomcamping"]] },
+  { flag: "🇦🇺", title: "Australia: it depends on the council",
+    html: "There's no national self-contained rule. Each council and state park decides, and many towns ban sleeping in a vehicle on the street. Free rest areas on the highways, national park campsites and showgrounds are the backbone of cheap van travel there. A fixed toilet isn't required, though a few sites do ask for \"fully self-contained\" vans." },
+  { flag: "📱", title: "Apps to find where you're allowed to stop",
+    html: "<strong>CamperMate</strong> (free, both countries) and <strong>WikiCamps</strong> (a small one-off fee, both countries) show free spots, paid sites, dump stations and showers, with recent reviews saying whether a spot's still allowed. <strong>Rankers</strong> is good for NZ too." },
+];
+
+const VAN_BUY = [
+  { emoji: "🔑", title: "Hire for a few weeks, buy for a few months",
+    html: "Over a whole working holiday, buying almost always works out cheaper, because you sell the van again at the end. Hiring makes sense for a first trip of a couple of weeks, and it's the best way to find out which layout you can actually sleep in before you spend real money." },
+  { emoji: "🛒", title: "Where to buy",
+    html: "<strong>NZ:</strong> Trade Me Motors, Facebook Marketplace and the backpacker van groups. <strong>Australia:</strong> Gumtree, Facebook Marketplace and Carsales. You can buy and register a vehicle on a working holiday visa in both. You'll need a local address (a hostel or a friend's address is fine)." },
+  { emoji: "📅", title: "Timing",
+    html: "Vans are cheapest at the end of the season, when everyone's flying out (autumn: April–May), and dearest at the start of summer (October–December). Buy at the end, sell at the start, if the route lets you. Don't ship a van between Australia and NZ. Sell it and buy another." },
+  { emoji: "🚐", title: "Hire firms to try layouts in",
+    html: "Spaceships, Jucy and Travellers Autobarn are the cheaper end. Britz, Maui, Apollo and Mighty have bigger motorhomes, many with the twin-single layout. For almost free hire, <strong>Imoova</strong> and <strong>Transfercar</strong> list relocation deals: drive a hire van to where the company needs it for a dollar a day." },
+  { emoji: "🛡️", title: "Insurance",
+    html: "In Australia, registration includes basic injury cover (CTP). In NZ, injuries are covered by ACC. In both, get third-party property insurance on top, at the least, so hitting someone's car doesn't cost you the trip. Your working holiday travel insurance may not cover your own vehicle; check before you rely on it." },
+];
+
+function cmToFeet(cm) { const inches = Math.round(cm / 2.54); return `${Math.floor(inches / 12)}′${inches % 12}″`; }
+function vanFitHtml() {
+  const h = profile.heightCm || 0;
+  if (!h) return `<p class="save-note" style="margin:0 0 10px;">Put your height in above and each van gets a verdict for you.</p>`;
+  const bed = Math.ceil((h + 10) / 5) * 5;
+  const bedWord = BED_SIZES.find(([, len]) => len >= bed);
+  return `
+    <div class="cost-ok" style="margin:0 0 12px;">At ${h} cm (${cmToFeet(h)}), you need a bed at least <strong>${bed} cm long</strong>. ${bedWord
+      ? `In an advert that means <strong>${bedWord[0].toLowerCase()} or bigger</strong>${bedWord[0] !== "Double" ? `; a "double" is only ${BED_SIZES[0][1]} cm` : ""}.`
+      : `That's longer than any standard mattress (they stop at 203 cm), so look for a custom-built bed, or the twin-single layout, where you can sleep corner to corner.`}
+    ${VAN_TYPES.every(v => v.width < bed) ? ` None of these vans is wide enough for that to go across, so the bed must run <strong>front to back</strong>.` : ""}</div>
+    <div class="stack" style="gap:10px;">
+      ${VAN_TYPES.map(v => {
+        const across = v.width >= bed;
+        return `<div class="card bg-row">
+          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">${esc(v.name)}</strong></p>
+          <div class="vg-facts" style="margin-bottom:8px;">
+            ${v.roofs.map(([label, ih]) => {
+              const gap = ih - h;
+              const verdict = gap >= 3 ? "stand up straight" : gap >= -8 ? "slight stoop" : "sit or stoop";
+              return `<span style="${gap >= 3 ? "" : "background:var(--mustard-tint);color:var(--mustard-ink);"}">${esc(label)} ~${ih} cm: ${verdict}</span>`;
+            }).join("")}
+            <span style="${across ? "" : "background:var(--mustard-tint);color:var(--mustard-ink);"}">~${v.width} cm wide: ${across ? "bed can go across" : "bed lengthways only"}</span>
+          </div>
+          <p>${esc(v.note)}</p>
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+
+function renderVan() {
+  const el = document.getElementById("view-van");
+  if (!el) return;
+  const h = profile.heightCm || "";
+  el.innerHTML = `
+    ${subnav("van")}
+    <div class="eyebrow">${ICONS.car} Home on wheels</div>
+    <h1 class="page-title">Van life</h1>
+    <p class="page-lede">A van to live in through Australia and New Zealand: which one fits someone tall, what your UK licence lets you drive, where to wash, and the rules on where you can sleep in it.</p>
+
+    <div class="callout teal" style="margin-bottom:22px;">
+      ${ICONS.sparkle}
+      <div><h3>The short answer</h3>
+      <p>A <strong>long, high-roof van</strong> (a Mercedes Sprinter, Ford Transit, VW Crafter or Fiat Ducato), with the bed running <strong>front to back</strong>, at least queen length, and <strong>3,500 kg or less</strong> on its plate so your licence covers it. Wash with a <strong>shower off the back doors</strong> plus a gym membership. In New Zealand, make sure it's <strong>certified self-contained</strong> (green warrant, fixed toilet). A HiAce is only worth it if it has a pop-top roof.</p></div>
+    </div>
+
+    <section>
+      <div class="section-head"><h2>Which van fits you</h2></div>
+      <div class="field" style="max-width:280px; margin-bottom:12px;">
+        <label for="van-height">Your height <span class="hint">(cm; 6′4″ is 193 cm)</span></label>
+        <input type="number" inputmode="numeric" min="140" max="230" id="van-height" value="${esc(String(h))}" placeholder="e.g. 193" />
+      </div>
+      <div id="van-fit">${vanFitHtml()}</div>
+      <p class="save-note" style="margin-top:10px;">Rough inside heights and widths from the makers' figures. A conversion's floor, insulation and ceiling take a few centimetres off the height, so always measure the actual van with a tape.</p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>The bed: which way round</h2></div>
+      <div class="stack" style="gap:10px;">
+        ${VAN_LAYOUTS.map(l => `<div class="card bg-row"><p><strong style="color:var(--ink);">${l.emoji} ${esc(l.title)}</strong></p><p>${l.html}</p></div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>What you're allowed to drive</h2></div>
+      <div class="stack" style="gap:10px;">
+        ${VAN_LICENCE.map(l => `<div class="card bg-row"><p><strong style="color:var(--ink);">${l.flag} ${esc(l.title)}</strong></p><p>${l.html}</p>${(l.links || []).map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("<br>")}</div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Washing</h2></div>
+      <p class="page-lede" style="margin-bottom:12px;">Being tall, standing up to shower inside a van is rarely possible, so most of the answer is outside the van. Mix and match.</p>
+      <div class="stack" style="gap:10px;">
+        ${VAN_WASH.map(w => `<div class="card bg-row"><p><strong style="color:var(--ink);">${w.emoji} ${esc(w.title)}</strong></p><p>${w.html}</p>${w.make ? `<p style="margin-top:6px;"><span class="proof-label">Make or buy</span><br>${esc(w.make)}</p>` : ""}</div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Where you can sleep in it</h2></div>
+      <div class="stack" style="gap:10px;">
+        ${VAN_CAMPING.map(c => `<div class="card bg-row"><p><strong style="color:var(--ink);">${c.flag} ${esc(c.title)}</strong></p><p>${c.html}</p>${(c.links || []).map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("<br>")}</div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Buying, hiring and selling</h2></div>
+      <div class="stack" style="gap:10px;">
+        ${VAN_BUY.map(b => `<div class="card bg-row"><p><strong style="color:var(--ink);">${b.emoji} ${esc(b.title)}</strong></p><p>${b.html}</p></div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Before you hand over any money</h2></div>
+      <div class="card">
+        <ol class="vg-steps" style="margin:0;">${VAN_CHECKS.map(c => `<li>${c}</li>`).join("")}</ol>
+      </div>
+      <p class="save-note" style="margin-top:12px;">Licence and camping rules checked ${fmtFullDate(new Date(VAN_FACTS_CHECKED))}. They change (NZ's licence time limit and self-contained rules both have in the last two years), so check the official links again before you buy.</p>
+    </section>
+  `;
+  const inp = document.getElementById("van-height");
+  inp.addEventListener("input", () => {
+    const v = parseInt(inp.value, 10);
+    const ok = v >= 140 && v <= 230;
+    profile = { ...profile, heightCm: ok ? v : 0 };
+    saveProfile(profile);
+    document.getElementById("van-fit").innerHTML = vanFitHtml();
+  });
 }
 
 /* ===================================== APPLY ===================================== */
@@ -5739,7 +5958,7 @@ function renderAll() {
   document.getElementById("strip-sub").textContent = `Hey ${profile.name} · career & travel plan`;
   const apName = document.getElementById("apName");
   if (apName && document.activeElement !== apName) apName.value = profile.name;
-  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderApply(); renderSkills(); renderToolkit(); renderVisas(); renderJourney(); renderProfile();
+  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderVan(); renderApply(); renderSkills(); renderToolkit(); renderVisas(); renderJourney(); renderProfile();
 }
 renderNav();
 renderAll();
