@@ -3755,12 +3755,12 @@ const VAN_READY = [
    living space, 1.78 m wide). Labels split on "|" into two lines. The
    sliding door is on the left of the van, the kerb side in AU and NZ. */
 const VAN_PLANS = [
-  { title: "Fixed double at the back, lengthways", fit: "The simplest good layout. The bed stays made with storage under it, the kitchen runs down one side and the seats sit by the sliding door.",
-    zones: [["bed", 340, 10, 200, 135, "Double|2 m long"], ["kit", 120, 10, 210, 62, "Kitchen + fridge"], ["seat", 120, 128, 140, 58, "Seats"], ["store", 340, 150, 200, 38, "Storage"]] },
-  { title: "Two long benches that turn into one big bed", fit: "Two sofas facing each other in the day, slid together at night into a bed wider than a double. Each bench is long enough to sleep on.",
-    zones: [["bed", 330, 10, 210, 60, "Bench, 2.1 m"], ["infill", 330, 74, 210, 50, "Slats at night"], ["bed", 330, 128, 210, 60, "Bench, 2.1 m"], ["kit", 120, 10, 200, 62, "Kitchen + fridge"]] },
+  { title: "Fixed double at the back, lengthways", fit: "The simplest and cheapest layout. The bed stays made with storage under it, the kitchen runs down one side and the seats sit by the sliding door. Head at the back doors, feet towards the open end.",
+    zones: [["bed", 352, 10, 188, 135, "Double|1.88 × 1.35 m"], ["kit", 120, 10, 210, 62, "Kitchen + fridge"], ["seat", 120, 128, 140, 58, "Seats"], ["store", 352, 150, 188, 38, "Storage"]] },
+  { title: "Sofa by day, double at night", fit: "A base that's a sofa in the day and slides out to a full double at night, with a standard double foam mattress folded in half on top. More room in the day, a minute's work each night.",
+    zones: [["store", 352, 10, 188, 38, "Storage"], ["infill", 352, 53, 188, 75, "Pulls out|to a double"], ["bed", 352, 128, 188, 60, "Sofa by day"], ["kit", 120, 10, 200, 62, "Kitchen + fridge"]] },
   { title: "Double plus a washroom (for NZ self-contained)", fit: "Gives up some living space for a small room with a fixed toilet and shower, which is what NZ certification needs.",
-    zones: [["bed", 340, 10, 200, 135, "Double|2 m long"], ["wet", 240, 10, 94, 100, "Loo +|shower"], ["kit", 120, 10, 114, 62, "Kitchen"], ["seat", 120, 128, 120, 58, "Seats"], ["store", 340, 150, 200, 38, "Storage"]] },
+    zones: [["bed", 352, 10, 188, 135, "Double|1.88 × 1.35 m"], ["wet", 250, 10, 94, 100, "Loo +|shower"], ["kit", 120, 10, 124, 62, "Kitchen"], ["seat", 120, 128, 120, 58, "Seats"], ["store", 352, 150, 188, 38, "Storage"]] },
 ];
 
 function vanPlanSvg(plan) {
@@ -3786,7 +3786,7 @@ const VAN_FITOUT = [
   { emoji: "🔥", title: "Cooking and heat",
     html: "Gas (LPG) hob, or an induction hob if the battery's big enough. A <strong>diesel heater</strong> runs off the van's fuel tank and makes NZ winters bearable. A <strong>roof fan</strong> (Maxxfan or Fiamma) makes Australian summers bearable." },
   { emoji: "💧", title: "Water", html: "A fresh water tank (60–100 L) with a 12 V pump, a grey water tank under the van for the sink, and a filter if you'll fill up from campsite taps." },
-  { emoji: "🛏️", title: "The bed", html: "Double width (about 1.35–1.4 m), and at 6ft 3 you want it <strong>about 2 m long</strong>. A standard double mattress is only 1.88 m, so on a build, have the base and mattress made to length, or check before buying a finished one. Insulation and blackout blinds matter as much as the mattress." },
+  { emoji: "🛏️", title: "The bed", html: "A <strong>standard double mattress</strong> (1.88 × 1.35 m): cheap, and easy to replace anywhere (Kmart, IKEA, Facebook Marketplace). At 6ft 3 it's a few centimetres short, which is fine as long as the <strong>foot end is left open</strong>: no wall, board or cupboard there, so your feet can go past the end. Sleeping slightly diagonally gives more room, and a foam topper makes a cheap mattress comfortable. Blackout blinds and insulation matter as much as the mattress." },
   { emoji: "🔒", title: "Security", html: "A lockable box bolted inside for passport, laptop and cash, and a cheap GPS tracker. Vans with a backpacker look get broken into at trailheads." },
 ];
 
@@ -3851,12 +3851,12 @@ function renderVan() {
     <div class="callout teal" style="margin-bottom:22px;">
       ${ICONS.sparkle}
       <div><h3>The short answer</h3>
-      <p>A <strong>long-wheelbase, high-roof van</strong> (Sprinter, Crafter, Transit H3 or Ducato) with a <strong>double bed running front to back, about 2 m long</strong>, plated at <strong>3,500 kg or less</strong>. Lithium battery and solar for power, your phone or a router for internet, a shower off the back doors. In NZ, make sure it's <strong>certified self-contained</strong>.</p></div>
+      <p>A <strong>long-wheelbase, high-roof van</strong> (Sprinter, Crafter, Transit H3 or Ducato) with a <strong>standard double bed running front to back</strong>, foot end left open, plated at <strong>3,500 kg or less</strong>. Lithium battery and solar for power, your phone or a router for internet, a shower off the back doors. In NZ, make sure it's <strong>certified self-contained</strong>.</p></div>
     </div>
 
     <section>
       <div class="section-head"><h2>Vans that fit you</h2></div>
-      <p class="page-lede" style="margin-bottom:12px;">At 6ft 3 (about 1.91 m) you need around <strong>1.95 m</strong> inside to stand up straight, after the floor and ceiling of a conversion. The vans are about 1.78–1.87 m wide inside, which is why the bed has to run <strong>front to back</strong>: across, it's too short.</p>
+      <p class="page-lede" style="margin-bottom:12px;">At 6ft 3 (about 1.91 m) you need around <strong>1.95 m</strong> inside to stand up straight, after the floor and ceiling of a conversion. The vans are about 1.78–1.87 m wide inside, so a standard double (1.88 m) only fits <strong>front to back</strong>.</p>
       <div class="stack" style="gap:10px;">
         ${VAN_MAKES.map(v => `<div class="card bg-row ${v.pick ? "van-pick" : ""}">
           <p><strong style="color:var(--ink);">${esc(v.name)}</strong>${v.pick ? ` <span class="must-chip">Good pick</span>` : ""}</p>
@@ -3876,7 +3876,7 @@ function renderVan() {
       <div class="stack">
         ${VAN_PLANS.map(p => `<div class="card"><h3 style="font-size:0.98rem; margin:0 0 4px;">${esc(p.title)}</h3><p style="font-size:0.85rem; color:var(--ink-soft); margin:0 0 10px;">${esc(p.fit)}</p>${vanPlanSvg(p)}</div>`).join("")}
       </div>
-      <p class="save-note" style="margin-top:10px;">Avoid a bed across the back (too short for you) and beds over the cab (only in bigger motorhomes, which tend to be over 3,500 kg).</p>
+      <p class="save-note" style="margin-top:10px;">Avoid beds over the cab (only in bigger motorhomes, which tend to be over 3,500 kg).</p>
     </section>
 
     <section>
