@@ -146,28 +146,23 @@ The fourth page in the Route switcher, for living out of a van in Australia and 
 Written for Rob as he is (about 6ft 3, UK car licence, keeping it cheap), so there's nothing
 to fill in, and it skips the basics he already knows.
 
-The page opens with the short answer and an **On this page** index. The side menu lists the
-same sections under Van life, indented under their page so it's clear where each one lives
-(the same goes for Visas & dates and Country guides). Both come from `VAN_SECTIONS`. In order:
+The page opens with the short answer (Plan A: a UK-built van shipped out; Plan B: buy one
+there) and an **On this page** index. Every section folds away under its heading; the first
+two start open, and the index, side menu and search open a section when they jump to it. The
+side menu lists the same sections, indented under Van life. Both come from `VAN_SECTIONS`.
+Text is kept to short rows rather than paragraphs. In order:
 
-1. **Licence and the law.** The must-knows first (3,500 kg plate limit, NZ and NSW time
-   limits, no international permit, NZ self-containment and fixed toilet, EWOF and gas
-   certificates, rego, insurance), with the detail and official links in a dropdown.
-2. **Ready-made vans.** What to check before paying, then each kind of van with its asking
-   price and whether it fits him (fits / check headroom / too small), for Australia and NZ,
-   and where to look.
-3. **Layouts and what they cost.** Three floor plans with a standard double (1.88 m) running
-   front to back and the bulkhead shelving, each with a rough build cost.
-4. **Vans to build from.** Makes with inside heights, and the price of an older high-roof van.
-5. **Storage and where everything goes.** A numbered side view (bulkhead shelves, lockers,
-   kitchen, router and aerial, solar, water tank, electrics cupboard, under-bed garage, grey
-   tank) and short cards on each.
-6. **Kit and what it costs.** Build totals, cheap and better prices for each essential, and
-   what each part does in a dropdown.
-7. **Internet**, **build order**, **where to sleep**, **on the road**, **washing**, and
+1. **Licence and the law**: the must-knows, with detail and official links in a dropdown.
+2. **Bringing a van from the UK** (Plan A): why, rough costs in pounds, the rules that
+   shape it (12-month carnet, a UK van away 12+ months counts as exported, can't be sold
+   there, AU/NZ temporary import, RoRo shipping and biosecurity, go gas-free) and a UK van
+   vs buy-there comparison.
+3. **Buying one out there**: checks, asking prices with a fit tag, where to look.
+4. **Layouts and what they cost**, **vans to build from**, **storage**, **kit and what it
+   costs**, **internet**, **build order**, **where to sleep**, **on the road**, **washing**,
    **hiring and selling**.
 
-Data: `VAN_MUST`, `VAN_LEGAL`, `VAN_READY_CHECKS`, `VAN_READY`, `VAN_WHERE_TO_BUY`,
+Data: `VAN_MUST`, `VAN_LEGAL`, `VAN_UK_WHY`, `VAN_UK_COSTS`, `VAN_UK_RULES`, `VAN_UK_VS`, `VAN_READY_CHECKS`, `VAN_READY`, `VAN_WHERE_TO_BUY`,
 `VAN_PLANS`, `VAN_MAKES`, `VAN_SIDE_KEY`, `VAN_STORAGE`, `VAN_PRICES`, `VAN_FITOUT`,
 `VAN_WIFI`, `VAN_BUILD_STEPS`, `VAN_CAMPING`, `VAN_TRAVEL`, `VAN_WASH`, `VAN_BUY`. Rules carry
 `VAN_FACTS_CHECKED` and prices `VAN_PRICES_CHECKED` (AUD unless marked NZD, asking prices).

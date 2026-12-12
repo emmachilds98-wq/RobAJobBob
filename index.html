@@ -1065,6 +1065,30 @@
   .fit-yes { background: var(--teal-tint); color: var(--teal-ink); }
   .fit-check { background: var(--mustard-tint); color: var(--mustard-ink); }
   .fit-no { background: var(--coral-tint); color: var(--coral-ink); }
+  .van-sec { margin-bottom: 14px; }
+  .van-sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .van-sec > summary::-webkit-details-marker { display: none; }
+  .van-sec > summary .section-head { margin-bottom: 0; }
+  .van-sec > summary > .icon { width: 18px; height: 18px; color: var(--ink-faint); transition: transform .2s ease; flex: none; }
+  .van-sec[open] > summary > .icon { transform: rotate(90deg); }
+  .van-sec[open] > summary { margin-bottom: 12px; }
+  .van-sec:not([open]) > summary { padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .van-sec-body { margin-bottom: 18px; }
+  .van-intro { font-size: 0.86rem; color: var(--ink-soft); margin: 0 0 10px; }
+  .van-rows { list-style: none; margin: 0; padding: 6px 16px; }
+  .van-rows li { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 0.84rem; color: var(--ink-soft); line-height: 1.45; }
+  .van-rows li:last-child { border-bottom: 0; }
+  .van-rows strong { color: var(--ink); }
+  .van-rows .vr-ico { flex: none; width: 1.4em; text-align: center; color: var(--coral-ink); }
+  .van-rows .van-tall { margin: 0; display: inline; font-size: inherit; }
+  .van-rows a { color: var(--sky-ink); font-weight: 600; white-space: nowrap; }
+  .van-vs { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .van-vs th, .van-vs td { text-align: left; padding: 7px 6px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  .van-vs tr:last-child th, .van-vs tr:last-child td { border-bottom: 0; }
+  .van-vs th { color: var(--ink); font-weight: 650; }
+  .van-vs tr:first-child th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-faint); }
+  .van-vs td { color: var(--ink-soft); }
+  .save-note a { margin-right: 8px; white-space: nowrap; }
   .res-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .res-list li { display: flex; flex-direction: column; gap: 2px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 0.86rem; }
   .res-list li:first-child { padding-top: 0; }
@@ -2715,10 +2739,11 @@ const TABS = [
    always match. Each is [label, the heading's opening words]. */
 const VAN_SECTIONS = [
   ["Licence & the law", "Licence and the law"],
-  ["Ready-made vans & prices", "Ready-made vans"],
+  ["Bringing a UK van", "Bringing a van from the UK"],
+  ["Buying one out there", "Buying one out there"],
   ["Layouts & build costs", "Layouts and what they cost"],
   ["Vans to build from", "Vans to build from"],
-  ["Storage & where it all goes", "Storage and where everything goes"],
+  ["Storage", "Storage and where everything goes"],
   ["Kit & prices", "Kit and what it costs"],
   ["Internet", "Internet in the van"],
   ["Build order", "Build order"],
@@ -2790,7 +2815,10 @@ function jumpTo(tab, head) {
   if (!head) return;
   setTimeout(() => {
     const h = [...document.querySelectorAll(`#view-${tab} h2, #view-${tab} h3`)].find(x => x.textContent.trim().startsWith(head));
-    if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!h) return;
+    const fold = h.closest("details");
+    if (fold) fold.open = true;
+    h.scrollIntoView({ behavior: "smooth", block: "start" });
   }, 90);
 }
 function setDrawer(open) {
@@ -3787,15 +3815,15 @@ const VAN_FACTS_CHECKED = "2026-12-12";
 
 /* The vans worth looking at. `tall` is the honest answer for someone 6ft 3. */
 const VAN_MAKES = [
-  { name: "Mercedes Sprinter", tall: "High roof ~1.94 m inside: just about. Super-high ~2.14 m: easily.", note: "The default for a reason: comfortable to drive, rear-wheel drive, loads of conversions and parts. Some are plated over 3,500 kg; check." , pick: true },
-  { name: "VW Crafter / MAN TGE", tall: "High roof ~1.96 m, super-high ~2.19 m.", note: "The roomiest inside and a big cab. Newer, so dearer.", pick: true },
-  { name: "Ford Transit (the large one)", tall: "H3 roof ~2.03 m. Avoid the H2 (~1.89 m).", note: "Cheaper to buy and fix than a Sprinter, easy to drive. Very common in both countries.", pick: true },
-  { name: "Fiat Ducato (Peugeot Boxer, Citroën Relay)", tall: "H2 ~1.93 m, H3 ~2.17 m.", note: "The widest inside, which is why most factory motorhomes are built on it. Front-wheel drive, so not for sand or wet grass.", pick: true },
-  { name: "Renault Master / Nissan Interstar", tall: "High roof ~1.9–2.0 m.", note: "Often cheaper than the big names for the same size. Fewer conversions about." },
-  { name: "LDV Deliver 9", tall: "High-roof versions get close to standing height.", note: "A Chinese van that's popular and cheap in Australia and NZ. Good value new; resale is weaker." },
-  { name: "Toyota HiAce", tall: "Standard ~1.34 m, high roof ~1.64 m. Only with a pop-top roof.", note: "Near-unbreakable and easy to sell on, which is why every backpacker has one. Too low for you without a pop-top, and older ones are cramped in the driver's seat." },
-  { name: "Hyundai Staria Load / iLoad, VW Transporter", tall: "Pop-top only.", note: "Mid-size vans. Nice to drive, but too small to live in at your height without a pop-top." },
-  { name: "Toyota Coaster / Mitsubishi Rosa (bus conversions)", tall: "Plenty of headroom.", note: "Popular \"bus life\" builds in NZ, but they're usually over 3,500 kg, so your licence doesn't cover them. Look, don't buy." },
+  { name: "Mercedes Sprinter", tall: "High roof ~1.94 m (just), super-high ~2.14 m", note: "The default: easy to drive, parts everywhere. Some plated over 3,500 kg.", pick: true },
+  { name: "VW Crafter / MAN TGE", tall: "High ~1.96 m, super-high ~2.19 m", note: "Roomiest inside. Newer, so dearer.", pick: true },
+  { name: "Ford Transit (large)", tall: "H3 ~2.03 m; avoid H2 (~1.89 m)", note: "Cheapest of the big four to buy and fix.", pick: true },
+  { name: "Fiat Ducato / Peugeot Boxer / Citroën Relay", tall: "H2 ~1.93 m, H3 ~2.17 m", note: "Widest inside. Front-wheel drive: not for sand.", pick: true },
+  { name: "Renault Master / Vauxhall Movano / Nissan Interstar", tall: "High roof ~1.9–2.0 m", note: "Often cheaper for the same size." },
+  { name: "LDV Deliver 9", tall: "High roof, near standing height", note: "Cheap new in AU/NZ; weaker resale." },
+  { name: "Toyota HiAce", tall: "~1.34–1.64 m: pop-top only", note: "Bulletproof and easy to sell, but too low for you without a pop-top." },
+  { name: "VW Transporter, Hyundai Staria", tall: "Pop-top only", note: "Too small to live in at your height." },
+  { name: "Toyota Coaster / Mitsubishi Rosa buses", tall: "Plenty", note: "Usually over 3,500 kg: not on your licence." },
 ];
 
 /* The things that matter most, shown first on the page. */
@@ -3811,25 +3839,25 @@ const VAN_MUST = [
 /* Buying one already built: what to check, then what each kind costs.
    Prices are asking prices seen in late 2026 (AUD, or NZD where marked). */
 const VAN_READY_CHECKS = [
-  "<strong>Stand up inside and lie on the bed.</strong> High roof or pop-top; a double running front to back.",
+  "<strong>Stand up and lie on the bed.</strong>",
   "<strong>Plate 3,500 kg or less.</strong>",
-  "<strong>Papers in date:</strong> rego, roadworthy (WoF in NZ), and certificates for the electrics, gas and (NZ) self-containment.",
-  "<strong>Independent inspection</strong>: the AA or VTNZ in NZ, a motoring club or mobile mechanic in Australia.",
+  "<strong>Papers in date:</strong> rego, WoF/roadworthy, electrics, gas, NZ self-containment.",
+  "<strong>Independent inspection</strong> (AA/VTNZ in NZ, motoring club in AU).",
 ];
 const VAN_READY = [
   { flag: "🇦🇺", title: "In Australia", rows: [
-    { name: "Ex-rental campervan", price: "varies", fit: "check", note: "Apollo, Britz, Maui and Jucy sell off their older fleet. Apollo RV Sales gives a 3-year warranty and a 90-point check. Most are high-roof 2-berths: check the headroom and that the bed's a lengthways double." },
-    { name: "Private self-build, Sprinter high roof", price: "$70,000–85,000", fit: "yes", note: "2014–20, 200,000+ km, usually self-contained. Simpler or older builds go for less." },
-    { name: "Part-built high-roof van", price: "$20,000–40,000", fit: "yes", note: "Insulated, bed in, electrics half done. The cheapest way in if the paperwork's there." },
-    { name: "Older HiAce pop-top", price: "$35,000–70,000", fit: "check", note: "2008–12. Standing room only with the roof up." },
-    { name: "Backpacker van", price: "$15,000–25,000", fit: "no", note: "Low-roof HiAces and people-movers. Cheap, often with buy-back, but too low for you." },
-    { name: "New factory campervan (Trakka, Jayco, Sunliner)", price: "$150,000+", fit: "check", note: "Out of budget new; worth a look second-hand." },
+    { name: "Ex-rental campervan", price: "varies", fit: "check", note: "Apollo, Britz, Maui, Jucy. Apollo RV Sales: 3-year warranty, 90-point check." },
+    { name: "Private self-build, Sprinter high roof", price: "$70,000–85,000", fit: "yes", note: "2014–20, 200,000+ km, usually self-contained." },
+    { name: "Part-built high-roof van", price: "$20,000–40,000", fit: "yes", note: "Cheapest way in, if the paperwork's there." },
+    { name: "Older HiAce pop-top", price: "$35,000–70,000", fit: "check", note: "2008–12. Stand only with the roof up." },
+    { name: "Backpacker van", price: "$15,000–25,000", fit: "no", note: "Low-roof HiAces and people-movers." },
+    { name: "New factory campervan (Trakka, Jayco, Sunliner)", price: "$150,000+", fit: "check", note: "Worth a look second-hand." },
   ] },
   { flag: "🇳🇿", title: "In New Zealand (NZD)", rows: [
-    { name: "Older high-roof van, certified", price: "$25,000–35,000", fit: "check", note: "e.g. an LDV V80 around 2015. Check the headroom and the certificate's expiry date." },
-    { name: "Ex-rental campervan", price: "varies", fit: "check", note: "Usually already certified self-contained. The safest second-hand buy." },
-    { name: "New HiAce conversion", price: "$80,000–120,000", fit: "check", note: "Certified, with a cassette toilet. High-roof versions only." },
-    { name: "Cheapest certified vans", price: "from $11,000", fit: "no", note: "e.g. a Nissan Serena. Far too small for you." },
+    { name: "Older high-roof van, certified", price: "$25,000–35,000", fit: "check", note: "e.g. LDV V80, around 2015. Check the certificate's expiry." },
+    { name: "Ex-rental campervan", price: "varies", fit: "check", note: "Usually already certified. The safest second-hand buy." },
+    { name: "New HiAce conversion", price: "$80,000–120,000", fit: "check", note: "Certified. High-roof versions only." },
+    { name: "Cheapest certified vans", price: "from $11,000", fit: "no", note: "e.g. Nissan Serena." },
   ] },
 ];
 const VAN_WHERE_TO_BUY = [
@@ -3837,6 +3865,39 @@ const VAN_WHERE_TO_BUY = [
   ["New Zealand", "Trade Me Motors, Facebook Marketplace, Backpacker Board, backpacker van groups"],
 ];
 const VAN_FIT_LABEL = { yes: ["Fits you", "fit-yes"], check: ["Check headroom", "fit-check"], no: ["Too small", "fit-no"] };
+
+/* Bringing a van from the UK. The working assumption is that this is the
+   better plan: built at home, at his own pace, then shipped. The limits are
+   real, so they're listed plainly. Prices in pounds, rough, late 2026. */
+const VAN_UK_WHY = [
+  "Build it at home, with time, help and UK shops, before you go.",
+  "Bigger, cheaper choice of high-roof vans, with known history.",
+  "Ready to live in the day it lands; it comes home with you.",
+];
+const VAN_UK_RULES = [
+  "<strong>Carnet (CPD):</strong> lets a visitor bring a vehicle in duty-free. Get it before shipping (ADAC issues them to UK residents). It lasts <strong>12 months</strong>, and the security can be more than the van's value (around 150% for AU/NZ).",
+  "<strong>12 months, one country.</strong> A UK van away 12 months or more counts as exported, and must stay UK taxed, MOT'd and insured while away, so plan one stint, then ship it home.",
+  "<strong>Can't sell it there.</strong> It must leave before the carnet ends, or duty and GST are due.",
+  "<strong>Australia:</strong> no import approval needed with a carnet; you can't leave the country without it.",
+  "<strong>New Zealand:</strong> carnet or a refundable Customs deposit, up to 12 months; needs a WoF and visitor registration.",
+  "<strong>Shipping:</strong> roll-on roll-off only (a high roof won't fit a container), empty of loose gear, about 6–7 weeks at sea, spotless for biosecurity.",
+  "<strong>Build it to fit there:</strong> go gas-free (UK bottles can't be refilled there), and expect a local inspection of the 230 V side.",
+];
+const VAN_UK_COSTS = [
+  ["Older high-roof van (Sprinter, Transit, Crafter)", "£6,000–15,000"],
+  ["Basic build parts", "£3,000–5,000"],
+  ["Shipping UK → Australia or NZ (RoRo)", "£2,500–4,500"],
+  ["Shipping home again", "£2,500–4,500"],
+  ["Cleaning, port and inspection fees", "£500–1,500"],
+  ["Carnet fee (plus a refundable security)", "a few hundred"],
+];
+const VAN_UK_VS = [
+  ["", "UK van", "Buy there"],
+  ["Cost", "Van + build + ~£6–10k shipping", "Pay, then sell: lose the difference"],
+  ["Ready", "Day it lands (after ~2 months shipping)", "1–3 weeks of searching"],
+  ["Time limit", "12 months, one country", "None"],
+  ["At the end", "Ship it home", "Sell it"],
+];
 
 
 /* Three layouts that work at 6ft 3. Drawn top-down, cab on the left, in
@@ -3911,33 +3972,26 @@ function vanSideSvg() {
 }
 
 const VAN_STORAGE = [
-  { emoji: "🧱", title: "The bulkhead (the wall behind the seats)",
-    html: "Most ex-work vans have a steel wall behind the seats. <strong>Keep it</strong>: it's free, quieter and warmer, stops loose gear flying forward, hides your stuff from the cab windows, and is a ready-made wall for shelves and a wardrobe. Fix into the frame with rivnuts, not through the thin panel. Only remove it (it's bolted in) if you want swivel seats." },
-  { emoji: "🛏️", title: "Under the bed",
-    html: "Build the platform high enough to sit up in bed (about 60–70 cm in a high roof). Underneath becomes a <strong>\"garage\"</strong> opened from the back doors: water tank, electrics, tools, chairs, shower kit. Low dividers stop things sliding." },
-  { emoji: "🗄️", title: "Walls and ceiling",
-    html: "Overhead lockers along both walls for clothes and food, fixed to the van's ribs. Cheap extras: ceiling cargo nets, a back-door organiser, hooks, and L-track to strap things to." },
-  { emoji: "⚡", title: "Where the electrics go",
-    html: "Battery, DC-DC charger, solar controller, inverter and fuse box all in <strong>one cupboard</strong>, as close together as possible: short, thick cables are safer and waste less power. Under the bed or in the bulkhead unit both work. Give it air, a fuse on every circuit, and a main switch you can reach quickly." },
-  { emoji: "📶", title: "Where the internet kit goes",
-    html: "If you use a router, put it high up in a locker near the middle of the van, on its own fused 12 V feed. The aerial goes on the roof directly above it, with the cable through the same sealed gland as the solar cable, so there's only one hole to keep watertight." },
-  { emoji: "💧", title: "Where the water goes",
-    html: "The fresh tank inside, low down and ahead of the back wheels: it's less likely to freeze, and its weight (60–100 kg full) stays low and central. Pump and filter right next to it. The grey tank goes under the van, or use a portable one under the sink." },
-  { emoji: "⚖️", title: "Weight",
-    html: "Heavy things low and between the wheels. A big van fitted out, with full tanks and your gear, gets close to <strong>3,500 kg</strong> quickly. Weigh it empty when you buy it and again when it's finished, at a public weighbridge. Over 3,500 kg you're over your licence and likely uninsured." },
+  { emoji: "🧱", title: "Keep the bulkhead", html: "The steel wall behind the seats is free storage: shelves and a wardrobe on it, quieter, safer, hides your gear. Fix with rivnuts into the frame." },
+  { emoji: "🛏️", title: "Garage under the bed", html: "Bed about 60–70 cm up (you can still sit up). Underneath, reached from the back doors: tanks, electrics, tools, shower kit." },
+  { emoji: "🗄️", title: "Walls and ceiling", html: "Overhead lockers both sides; cargo nets, a back-door organiser and L-track for the rest." },
+  { emoji: "⚡", title: "Electrics", html: "Everything in one ventilated cupboard, cables short, a fuse on every circuit, a main switch you can reach." },
+  { emoji: "📶", title: "Router", html: "High in a locker, aerial right above it, sharing the solar cable's roof gland." },
+  { emoji: "💧", title: "Water", html: "Fresh tank inside, low and ahead of the back wheels; grey tank under the van." },
+  { emoji: "⚖️", title: "Weight", html: "Heavy things low and central. Weigh it empty and finished: it gets near <strong>3,500 kg</strong> fast." },
 ];
 
 /* A sensible order for a self-build, so nothing gets ripped out later. */
 const VAN_BUILD_STEPS = [
-  "<strong>Buy it and weigh it</strong> empty. 3,500 kg minus that is everything the build, water and you can weigh.",
-  "<strong>Fix rust and leaks</strong>, then sound-deaden and insulate. Use wool or closed-cell foam; nothing that holds water.",
-  "<strong>Cut the holes</strong>: roof fan, any windows, and a sealed cable gland for the solar and aerial.",
-  "<strong>Run every cable and water pipe</strong> before the walls go on, and label each cable at both ends.",
-  "<strong>Floor, then walls and ceiling</strong> (thin plywood is cheapest).",
-  "<strong>Bed platform and bulkhead storage first</strong>: they set everything else. Then the kitchen and lockers.",
-  "<strong>Electrics.</strong> 12 V is DIY if you know what you're doing. Anything 230/240 V is done by a licensed electrician, and in NZ needs an electrical warrant.",
-  "<strong>Water and gas.</strong> Gas is fitted and certified by a licensed gasfitter.",
-  "<strong>Certify and weigh again.</strong> In NZ, get the self-contained certificate. Weigh it full of water and gear.",
+  "<strong>Weigh it empty.</strong> 3,500 kg minus that is your whole build budget in kilos.",
+  "<strong>Rust, leaks, insulation</strong> (wool or closed-cell foam).",
+  "<strong>Cut holes:</strong> fan, windows, one sealed roof gland.",
+  "<strong>Run all cables and pipes</strong> before walls; label both ends.",
+  "<strong>Floor, walls, ceiling</strong> (thin ply).",
+  "<strong>Bed and bulkhead storage</strong>, then kitchen and lockers.",
+  "<strong>Electrics:</strong> 12 V DIY; 230/240 V by a licensed electrician.",
+  "<strong>Water, then gas</strong> by a licensed gasfitter (or skip gas: see below).",
+  "<strong>Certify and weigh again</strong> full of water and gear.",
 ];
 
 /* Rough prices, Australian dollars unless marked NZD. Snapshots from
@@ -3977,20 +4031,18 @@ function priceTable(rows, cols) {
 
 /* Fitting it out: what each system needs, kept to one line where possible. */
 const VAN_FITOUT = [
-  { emoji: "🔋", title: "Power",
-    html: "A <strong>lithium leisure battery</strong> (100–200 Ah) that runs the fridge, lights, fan and charging. It charges three ways: from the engine while you drive (a <strong>DC-DC charger</strong>), from <strong>solar panels</strong> on the roof (200–400 W is plenty for one person), and from campsite power when you plug in. A small <strong>inverter</strong> runs a laptop. Victron, Renogy, Enerdrive (Australian) and Redarc (Australian) are the brands you'll see." },
-  { emoji: "🧊", title: "Fridge", html: "A 12 V compressor fridge, not a cool box. Dometic, Engel and Bushman are the usual ones. It's the biggest thing on your battery." },
-  { emoji: "🔥", title: "Cooking and heat",
-    html: "Gas (LPG) hob, or an induction hob if the battery's big enough. A <strong>diesel heater</strong> runs off the van's fuel tank and makes NZ winters bearable. A <strong>roof fan</strong> (Maxxfan or Fiamma) makes Australian summers bearable." },
-  { emoji: "💧", title: "Water", html: "A fresh water tank (60–100 L) with a 12 V pump, a grey water tank under the van for the sink, and a filter if you'll fill up from campsite taps." },
-  { emoji: "🛏️", title: "The bed", html: "A <strong>standard double mattress</strong> (1.88 × 1.35 m): cheap, and easy to replace anywhere (Kmart, IKEA, Facebook Marketplace). At 6ft 3 it's a few centimetres short, which is fine as long as the <strong>foot end is left open</strong>: no wall, board or cupboard there, so your feet can go past the end. Sleeping slightly diagonally gives more room, and a foam topper makes a cheap mattress comfortable. Blackout blinds and insulation matter as much as the mattress." },
-  { emoji: "🔒", title: "Security", html: "A lockable box bolted inside for passport, laptop and cash, and a cheap GPS tracker. Vans with a backpacker look get broken into at trailheads." },
+  { emoji: "🔋", title: "Power", html: "Lithium battery charged by the engine (DC-DC), solar (200–400 W) and hook-up. Inverter for the laptop. Victron, Renogy, Redarc, Enerdrive." },
+  { emoji: "🧊", title: "Fridge", html: "12 V compressor, not a cool box: Dometic, Engel, Bushman. Biggest draw on the battery." },
+  { emoji: "🔥", title: "Cooking and heat", html: "Gas hob, or <strong>go gas-free</strong>: induction hob on a 200 Ah+ battery, no gas certificate needed. Diesel heater for NZ winters, roof fan for Aussie summers." },
+  { emoji: "💧", title: "Water", html: "60–100 L fresh tank, 12 V pump, grey tank, filter." },
+  { emoji: "🛏️", title: "Bed", html: "Standard double (1.88 × 1.35 m), <strong>foot end left open</strong> so your feet can go past. Add a foam topper." },
+  { emoji: "🔒", title: "Security", html: "Bolted lockbox for passport and laptop, cheap GPS tracker." },
 ];
 
 const VAN_WIFI = [
-  { title: "Your phone's hotspot", html: "The simplest start, and enough for most people. In Australia, <strong>Telstra</strong> (or Boost, which uses Telstra's network) has by far the best coverage outside the cities. In NZ, One NZ and Spark cover the most." },
-  { title: "A 4G/5G router with a roof aerial", html: "A router with its own SIM, mounted in the van with an aerial on the roof, gets signal where a phone in your pocket won't and keeps your phone free. Teltonika and Netgear are common. In Australia, plug-in <strong>signal boosters are illegal</strong>; a roof aerial into a router is fine, and the only legal \"booster\" is a carrier-approved one like Cel-Fi." },
-  { title: "Starlink", html: "Satellite internet that works almost anywhere with a clear view of the sky: the outback, the NZ West Coast, remote DOC campsites. The <strong>Starlink Mini</strong> is small and runs from the van's 12 V system. Kit about $350–600; roaming in Australia about $105 a month for 100 GB, and it can be paused. Only worth it if you'll work online or spend weeks off-grid." },
+  { emoji: "📱", title: "Phone hotspot", html: "Enough for most. Best coverage: <strong>Telstra</strong> (or Boost) in AU, One NZ or Spark in NZ." },
+  { emoji: "📡", title: "4G/5G router + roof aerial", html: "Better signal, frees your phone. Teltonika, Netgear. Plug-in <strong>boosters are illegal in AU</strong> (Cel-Fi is the approved one)." },
+  { emoji: "🛰️", title: "Starlink Mini", html: "Works almost anywhere with open sky. Kit about $350–600; AU roaming about $105/month for 100 GB, can be paused. Only if you'll work online or go remote." },
 ];
 
 /* The legal side: the licence, then what the van itself needs. */
@@ -4008,31 +4060,29 @@ const VAN_LEGAL = [
 ];
 
 const VAN_TRAVEL = [
-  { emoji: "🦘", title: "Australia is huge", html: "Hundreds of kilometres between towns. Carry spare water and diesel in the outback, and don't drive at dusk or at night out there: kangaroos and cattle on the road wreck vans. Give road trains plenty of room." },
-  { emoji: "🌉", title: "NZ is slow", html: "Narrow, winding roads and one-lane bridges, so drives take far longer than the map says. Book the van on the <strong>Interislander</strong> or <strong>Bluebridge</strong> ferry between the islands well ahead in summer." },
-  { emoji: "🧭", title: "Apps", html: "<strong>CamperMate</strong> (free) and <strong>WikiCamps</strong> (small one-off fee) in both countries show where you're allowed to stop, plus dump stations, showers and water." },
+  { emoji: "🦘", title: "Australia", html: "Huge gaps between towns: carry water and diesel. No driving at dusk or night in the outback (kangaroos, cattle)." },
+  { emoji: "🌉", title: "New Zealand", html: "Slow, narrow roads, one-lane bridges. Book the Interislander or Bluebridge ferry early in summer." },
+  { emoji: "🧭", title: "Apps", html: "<strong>CamperMate</strong> and <strong>WikiCamps</strong>: legal spots, dump stations, showers, water." },
 ];
 
 const VAN_WASH = [
-  { emoji: "🚿", title: "A shower off the back doors", html: "With the back doors open there's no ceiling to hit. A shower curtain or pop-up shower tent hung off the doors, a slatted mat, and a <strong>12 V shower pump</strong> in a 20 litre water container. Under $150, and easy to make: a tension rod or rail across the door frame, curtain held with magnets, no drilling. For hot water, a portable gas heater like Joolca's HOTTAP." },
-  { emoji: "☀️", title: "A solar water tank on the roof", html: "A long tank on the roof rack that the sun heats while you drive, pumped up with a bike pump. RoadShower is the Australian one. Costs more, but nothing to fill or carry." },
-  { emoji: "🏋️", title: "A gym membership", html: "<strong>Anytime Fitness</strong> has 24/7 clubs all over Australia and NZ, and membership gets you into other clubs while you travel: hot showers anywhere. Holiday parks, council pools and truck stops do showers for a few dollars too." },
+  { emoji: "🚿", title: "Back-door shower", html: "Curtain or pop-up tent off the open doors (no ceiling to hit), 12 V pump in a 20 L container. Under $150. Joolca HOTTAP for hot water." },
+  { emoji: "☀️", title: "Roof solar tank", html: "RoadShower: heats while you drive." },
+  { emoji: "🏋️", title: "Gym", html: "<strong>Anytime Fitness</strong>: 24/7 showers all over AU and NZ. Pools and holiday parks for a few dollars." },
 ];
 
 const VAN_CAMPING = [
-  { flag: "🇳🇿", title: "New Zealand: certified self-contained matters",
-    html: "Since 7 June 2026, a van is only certified self-contained with a <strong>toilet fixed to the floor</strong> (a portable loo no longer counts) and fresh and grey water tanks. The <strong>green warrant card</strong> has to be on show. Lots of free spots are for certified vans only, and camping in the wrong place means a fine. Never drain shower or washing-up water onto the ground; empty it at a dump station." },
-  { flag: "🇦🇺", title: "Australia: it's council by council",
-    html: "No national rule. Many towns ban sleeping in a vehicle on the street; highway rest areas, national park campsites and showgrounds are the cheap options." },
+  { flag: "🇳🇿", title: "New Zealand", html: "Free spots need a <strong>certified self-contained</strong> van: fixed toilet, tanks, green warrant on show. Fines otherwise. Never dump grey water on the ground." },
+  { flag: "🇦🇺", title: "Australia", html: "Council by council. Rest areas, national park sites and showgrounds are the cheap options." },
 ];
 
 const VAN_BUY = [
-  { emoji: "🔑", title: "Hire first", html: "A week or two in a hired van shows which layout you sleep well in. Spaceships, Jucy and Travellers Autobarn are cheap; Britz, Maui and Apollo have bigger vans. <strong>Imoova</strong> and <strong>Transfercar</strong> do relocations for about a dollar a day." },
-  { emoji: "📅", title: "Buy and sell at the right time", html: "Buy at the end of the season (April–May), sell at the start (October–December). What you pay minus what you sell for is the real cost. Don't ship a van between countries; sell it and buy another. You can buy and register one on a working holiday visa with a local address (a hostel's is fine)." },
+  { emoji: "🔑", title: "Hire first", html: "A week in a hired van shows which layout suits you. Imoova and Transfercar relocations cost about $1 a day." },
+  { emoji: "📅", title: "Timing", html: "Buy end of season (April–May), sell at the start (October–December). Buying and registering on a working holiday visa is fine with a local address." },
 ];
 
 function vanCards(list, keyEmoji = "emoji") {
-  return `<div class="stack" style="gap:10px;">${list.map(c => `<div class="card bg-row"><p><strong style="color:var(--ink);">${c[keyEmoji] ? c[keyEmoji] + " " : ""}${esc(c.title)}</strong></p><p>${c.html}</p>${(c.links || []).map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("<br>")}</div>`).join("")}</div>`;
+  return `<ul class="van-rows card">${list.map(c => `<li><span class="vr-ico">${c[keyEmoji] || "•"}</span><div><strong>${esc(c.title)}</strong> ${c.html}${(c.links || []).map(([label, url]) => ` <a href="${url}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("")}</div></li>`).join("")}</ul>`;
 }
 
 function readyRows(rows) {
@@ -4042,8 +4092,10 @@ function readyRows(rows) {
   }).join("")}</ul>`;
 }
 
-function vanSection(head, body) {
-  return `<section><div class="section-head"><h2>${head}</h2></div>${body}</section>`;
+/* Each section folds: the heading is the summary. The first two start open;
+   the page index and the menu open a section when they jump to it. */
+function vanSection(head, body, open) {
+  return `<details class="van-sec" ${open ? "open" : ""}><summary><div class="section-head"><h2>${head}</h2></div>${ICONS.chevron}</summary><div class="van-sec-body">${body}</div></details>`;
 }
 
 function renderVan() {
@@ -4053,51 +4105,56 @@ function renderVan() {
     ${subnav("van")}
     <div class="eyebrow">${ICONS.car} Home on wheels</div>
     <h1 class="page-title">Van life</h1>
-    <p class="page-lede">A van to live and travel in through Australia and New Zealand, for someone 6ft 3. Where to take it is on <a href="#places" data-goto-sub="places">Country guides</a>.</p>
+    <p class="page-lede">A van to live in through Australia and New Zealand, for someone 6ft 3. Where to take it: <a href="#places" data-goto-sub="places">Country guides</a>.</p>
 
     <div class="callout teal" style="margin-bottom:16px;">
       ${ICONS.sparkle}
       <div><h3>The short answer</h3>
-      <p>A <strong>high-roof van plated at 3,500 kg or less</strong> (Sprinter, Crafter, Transit H3 or Ducato) with a <strong>standard double running front to back</strong>. Cheapest way in: <strong>an older or part-built high-roof van, about $20,000–40,000 all in</strong>. In NZ, make sure it's <strong>certified self-contained</strong>.</p></div>
+      <p><strong>Plan A:</strong> build a high-roof van in the UK (3,500 kg or less, standard double front to back) and ship it out for one country, up to 12 months. <strong>Plan B:</strong> buy one there, about $20,000–40,000, and sell it at the end.</p></div>
     </div>
 
     <nav class="van-toc card" aria-label="On this page">
-      <p class="proof-label">On this page</p>
+      <p class="proof-label">On this page · tap to open</p>
       <div class="van-toc-grid">${VAN_SECTIONS.map(([label, head], n) => `<button type="button" data-mn-tab="van" data-mn-head="${esc(head)}"><span>${n + 1}</span>${esc(label)}</button>`).join("")}</div>
     </nav>
 
     ${vanSection("Licence and the law", `
-      <div class="card"><p class="proof-label">The must-knows</p><ul class="van-must">${VAN_MUST.map(m => `<li>${m}</li>`).join("")}</ul></div>
-      <details class="disclose" style="margin-top:12px;">
-        <summary>${ICONS.chevron} The detail, and official links</summary>
+      <div class="card"><ul class="van-must">${VAN_MUST.map(m => `<li>${m}</li>`).join("")}</ul></div>
+      <details class="disclose" style="margin-top:10px;">
+        <summary>${ICONS.chevron} Detail and official links</summary>
         <div style="margin-top:10px;">${vanCards(VAN_LEGAL, "flag")}</div>
-      </details>`)}
+      </details>`, true)}
 
-    ${vanSection("Ready-made vans", `
-      <p class="page-lede" style="margin-bottom:12px;">The quickest way into a van you can live in, and often no dearer than building one. Before you pay:</p>
-      <div class="card"><ol class="vg-steps" style="margin-top:0;">${VAN_READY_CHECKS.map(c => `<li>${c}</li>`).join("")}</ol></div>
-      <div class="stack" style="gap:10px; margin-top:12px;">
+    ${vanSection("Bringing a van from the UK", `
+      <div class="card">
+        <p class="proof-label">Why it's Plan A</p>
+        <ul class="van-must">${VAN_UK_WHY.map(m => `<li>${m}</li>`).join("")}</ul>
+      </div>
+      <div class="card" style="margin-top:10px;"><p class="proof-label">Rough cost</p>${priceTable(VAN_UK_COSTS)}</div>
+      <div class="card" style="margin-top:10px;"><p class="proof-label">The rules that shape it</p><ul class="van-must">${VAN_UK_RULES.map(m => `<li>${m}</li>`).join("")}</ul></div>
+      <div class="card" style="margin-top:10px;"><p class="proof-label">UK van or buy there?</p>
+        <table class="van-vs">${VAN_UK_VS.map((r, n) => `<tr>${r.map((c, k) => n === 0 || k === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>
+      </div>
+      <p class="save-note" style="margin-top:10px;">Best fit: one long stint in one country, then ship it home, and buy locally for the other. Get shipping quotes for a high-roof van early: they're priced by size. <a href="https://www.abf.gov.au/importing-exporting-and-manufacturing/temporary-imports/carnets/cpd-carnets" target="_blank" rel="noopener">AU carnets ↗</a> <a href="https://nzta.govt.nz/vehicles/importing-a-vehicle/exceptions/importing-a-vehicle-temporarily/" target="_blank" rel="noopener">NZ temporary imports ↗</a> <a href="https://www.gov.uk/taking-vehicles-out-of-uk" target="_blank" rel="noopener">Taking a vehicle out of the UK ↗</a></p>`, true)}
+
+    ${vanSection("Buying one out there", `
+      <div class="card"><p class="proof-label">Before you pay</p><ol class="vg-steps" style="margin-top:0;">${VAN_READY_CHECKS.map(c => `<li>${c}</li>`).join("")}</ol></div>
+      <div class="stack" style="gap:10px; margin-top:10px;">
         ${VAN_READY.map(g => `<div class="card bg-row"><p><strong style="color:var(--ink);">${g.flag} ${esc(g.title)}</strong></p>${readyRows(g.rows)}</div>`).join("")}
       </div>
-      <ul class="res-list card" style="margin-top:12px;">${VAN_WHERE_TO_BUY.map(([c, w]) => `<li><strong style="color:var(--ink);">Where to look: ${esc(c)}</strong><span>${esc(w)}</span></li>`).join("")}</ul>
-      <p class="save-note" style="margin-top:10px;">Asking prices in Australian dollars unless marked NZD, checked ${fmtFullDate(new Date(VAN_PRICES_CHECKED))}. Expect to haggle.</p>`)}
+      <ul class="res-list card" style="margin-top:10px;">${VAN_WHERE_TO_BUY.map(([c, w]) => `<li><strong style="color:var(--ink);">Where to look: ${esc(c)}</strong><span>${esc(w)}</span></li>`).join("")}</ul>
+      <p class="save-note" style="margin-top:8px;">Asking prices, AUD unless NZD, checked ${fmtFullDate(new Date(VAN_PRICES_CHECKED))}.</p>`)}
 
     ${vanSection("Layouts and what they cost", `
       <div class="stack">
-        ${VAN_PLANS.map(p => `<div class="card"><div class="ready-top"><h3 style="font-size:0.98rem; margin:0;">${esc(p.title)}</h3><span class="price-v">${esc(p.cost)}</span></div><p style="font-size:0.85rem; color:var(--ink-soft); margin:4px 0 10px;">${esc(p.fit)}</p>${vanPlanSvg(p)}</div>`).join("")}
+        ${VAN_PLANS.map(p => `<div class="card"><div class="ready-top"><h3 style="font-size:0.95rem; margin:0;">${esc(p.title)}</h3><span class="price-v">${esc(p.cost)}</span></div><p style="font-size:0.83rem; color:var(--ink-soft); margin:4px 0 10px;">${esc(p.fit)}</p>${vanPlanSvg(p)}</div>`).join("")}
       </div>
-      <p class="save-note" style="margin-top:10px;">Rough cost of the parts for a basic build of each, on top of the van. The solid line is the bulkhead, with shelves behind the driver. Avoid beds over the cab (only in bigger motorhomes, usually over 3,500 kg).</p>`)}
+      <p class="save-note" style="margin-top:8px;">Parts for a basic build, on top of the van. Solid line = bulkhead.</p>`)}
 
     ${vanSection("Vans to build from", `
-      <p class="page-lede" style="margin-bottom:12px;">At 6ft 3 you need about <strong>1.95 m</strong> inside to stand straight. The vans are 1.78–1.87 m wide inside, so a standard double (1.88 m) only fits <strong>front to back</strong>. Older high-roof panel vans sell for about <strong>$15,000–35,000</strong>.</p>
-      <div class="stack" style="gap:10px;">
-        ${VAN_MAKES.map(v => `<div class="card bg-row ${v.pick ? "van-pick" : ""}">
-          <p><strong style="color:var(--ink);">${esc(v.name)}</strong>${v.pick ? ` <span class="must-chip">Good pick</span>` : ""}</p>
-          <p class="van-tall">${esc(v.tall)}</p>
-          <p>${esc(v.note)}</p>
-        </div>`).join("")}
-      </div>
-      <p class="save-note" style="margin-top:10px;">Rough inside heights from the makers' figures; a conversion takes a few centimetres off. Measure the actual van.</p>`)}
+      <p class="van-intro">You need about <strong>1.95 m</strong> inside to stand. Vans are 1.78–1.87 m wide, so the double runs <strong>front to back</strong>.</p>
+      <ul class="van-rows card">${VAN_MAKES.map(v => `<li><span class="vr-ico">${v.pick ? "★" : "·"}</span><div><strong>${esc(v.name)}</strong> <span class="van-tall">${esc(v.tall)}.</span> ${esc(v.note)}</div></li>`).join("")}</ul>
+      <p class="save-note" style="margin-top:8px;">★ good pick. Heights are rough makers' figures; measure the van.</p>`)}
 
     ${vanSection("Storage and where everything goes", `
       <div class="card" style="margin-bottom:10px;">
@@ -4107,31 +4164,22 @@ function renderVan() {
       ${vanCards(VAN_STORAGE)}`)}
 
     ${vanSection("Kit and what it costs", `
-      <div class="callout teal" style="margin-bottom:12px;">
-        ${ICONS.sparkle}
-        <div><p style="margin:0;">Parts for a <strong>basic, cheap build</strong>: about <strong>$5,000–8,000</strong>. A comfortable one with good-brand electrics: <strong>$12,000–18,000</strong>.</p></div>
-      </div>
+      <p class="van-intro">Parts for a basic build: about <strong>$5,000–8,000</strong>; comfortable: <strong>$12,000–18,000</strong> (AUD; similar in £ at about half).</p>
       <div class="stack" style="gap:10px;">
         ${VAN_PRICES.map(g => `<div class="card bg-row"><p><strong style="color:var(--ink);">${esc(g.title)}</strong></p>${priceTable(g.rows, ["Cheap", "Better"])}</div>`).join("")}
       </div>
-      <details class="disclose" style="margin-top:12px;">
+      <details class="disclose" style="margin-top:10px;">
         <summary>${ICONS.chevron} What each part does</summary>
         <div style="margin-top:10px;">${vanCards(VAN_FITOUT)}</div>
       </details>`)}
 
-    ${vanSection("Internet in the van", vanCards(VAN_WIFI.map(w => ({ ...w, emoji: "📶" }))))}
-
-    ${vanSection("Build order", `
-      <div class="card">
-        <p style="font-size:0.87rem; color:var(--ink-soft); margin:0;">If you build or finish one yourself.</p>
-        <ol class="vg-steps">${VAN_BUILD_STEPS.map(x => `<li>${x}</li>`).join("")}</ol>
-      </div>`)}
-
+    ${vanSection("Internet in the van", vanCards(VAN_WIFI))}
+    ${vanSection("Build order", `<div class="card"><ol class="vg-steps" style="margin-top:0;">${VAN_BUILD_STEPS.map(x => `<li>${x}</li>`).join("")}</ol></div>`)}
     ${vanSection("Where you can sleep in it", vanCards(VAN_CAMPING, "flag"))}
     ${vanSection("On the road", vanCards(VAN_TRAVEL))}
     ${vanSection("Washing", vanCards(VAN_WASH))}
-    ${vanSection("Hiring and selling", `${vanCards(VAN_BUY)}
-      <p class="save-note" style="margin-top:12px;">Licence, camping, electrical and gas rules checked ${fmtFullDate(new Date(VAN_FACTS_CHECKED))}. They change, so check the official links before you buy.</p>`)}
+    ${vanSection("Hiring and selling", vanCards(VAN_BUY))}
+    <p class="save-note" style="margin-top:14px;">Rules checked ${fmtFullDate(new Date(VAN_FACTS_CHECKED))}. They change: check the official links before you buy or ship.</p>
   `;
 }
 
