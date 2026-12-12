@@ -142,47 +142,35 @@ he's already there.
 
 ### Van life
 
-The fourth page in the Route switcher (also in the menu), for living out of a van in Australia
-and New Zealand. Written for Rob as he is, about 6ft 3 and driving on a UK car licence, so
-there's nothing to fill in. It skips the basics he already knows.
+The fourth page in the Route switcher, for living out of a van in Australia and New Zealand.
+Written for Rob as he is (about 6ft 3, UK car licence, keeping it cheap), so there's nothing
+to fill in, and it skips the basics he already knows.
 
-- **The short answer** up top: a long-wheelbase, high-roof van, a standard double bed (1.88 m)
-  running front to back with the foot end left open, 3,500 kg or less on the plate, lithium and solar, and in NZ a certified
-  self-contained van.
-- **Vans that fit you.** Each make with its inside height and one line on why or why not:
-  Sprinter, Crafter/TGE, Transit H3 and Ducato marked as good picks; Master, LDV Deliver 9,
-  HiAce (pop-top only), Staria/Transporter, and the buses that are over his licence. A
-  dropdown covers buying one already built (ex-rental fleets, Trakka, Jayco and others).
-- **Layouts that work.** Three small floor plans drawn in SVG: a fixed double at the back,
-  a sofa that slides out to a double, and a double plus a washroom for NZ certification.
-- **Storage and where everything goes.** A side view of a fitted-out van with numbered spots:
-  shelves and a wardrobe against the bulkhead (the steel wall behind the seats, worth keeping),
-  overhead lockers, the kitchen, router and roof aerial, solar and fan, the water tank, one
-  electrics cupboard, the under-bed "garage" and the grey tank. Cards cover each one, plus
-  keeping the weight under 3,500 kg. The floor plans show the bulkhead and its shelves too.
-- **Kitting it out.** Power (lithium battery, DC-DC charger, solar, inverter), fridge, gas and
-  diesel heat, water tanks, the bed itself (a standard
-  double mattress to keep it cheap, foot end left open so he fits at 6ft 3) and security.
-- **Internet in the van.** Phone hotspot (Telstra outside the cities), a 4G/5G router with a
-  roof aerial (boosters are illegal in Australia), and Starlink Mini for off-grid stretches.
-- **Build order** for a self-build, so nothing gets ripped out later: weigh, rust and
-  insulation, holes, cables before walls, bed and bulkhead storage first, electrics and gas
-  signed off, certify and weigh again.
-- **Keeping it legal.** The 3,500 kg category B limit, the NZ and NSW time limits on a UK
-  licence, WoF/rego/road user charges, the green warrant, the electrical warrant (EWOF) and
-  gas certificate, and insurance and breakdown cover.
-- **Rough prices** (AUD unless marked NZD, checked late 2026): cheap and better prices for
-  the essentials (battery, DC-DC, solar, fridge, heater, fan, water, mattress, build materials,
-  router, Starlink, the NZ toilet and EWOF), rough totals for a basic and a comfortable build,
-  and asking prices for vans in both countries. Data: `VAN_PRICES`, `VAN_LISTINGS`.
-- **Washing**, **where you can sleep in it** (NZ's self-contained rules since 7 June 2026),
-  **on the road** (distances, wildlife at dusk, the Cook Strait ferry, the camping apps) and
-  **buying, hiring and selling**.
+The page opens with the short answer and an **On this page** index. The side menu lists the
+same sections under Van life, indented under their page so it's clear where each one lives
+(the same goes for Visas & dates and Country guides). Both come from `VAN_SECTIONS`. In order:
 
-The data is `VAN_MAKES`, `VAN_READY`, `VAN_PLANS`, `VAN_SIDE_KEY`, `VAN_STORAGE`,
-`VAN_BUILD_STEPS`, `VAN_FITOUT`, `VAN_WIFI`, `VAN_LEGAL`,
-`VAN_WASH`, `VAN_CAMPING`, `VAN_TRAVEL` and `VAN_BUY`, with their own `VAN_FACTS_CHECKED`
-date. Inside heights are rough makers' figures; the page says to measure the real van.
+1. **Licence and the law.** The must-knows first (3,500 kg plate limit, NZ and NSW time
+   limits, no international permit, NZ self-containment and fixed toilet, EWOF and gas
+   certificates, rego, insurance), with the detail and official links in a dropdown.
+2. **Ready-made vans.** What to check before paying, then each kind of van with its asking
+   price and whether it fits him (fits / check headroom / too small), for Australia and NZ,
+   and where to look.
+3. **Layouts and what they cost.** Three floor plans with a standard double (1.88 m) running
+   front to back and the bulkhead shelving, each with a rough build cost.
+4. **Vans to build from.** Makes with inside heights, and the price of an older high-roof van.
+5. **Storage and where everything goes.** A numbered side view (bulkhead shelves, lockers,
+   kitchen, router and aerial, solar, water tank, electrics cupboard, under-bed garage, grey
+   tank) and short cards on each.
+6. **Kit and what it costs.** Build totals, cheap and better prices for each essential, and
+   what each part does in a dropdown.
+7. **Internet**, **build order**, **where to sleep**, **on the road**, **washing**, and
+   **hiring and selling**.
+
+Data: `VAN_MUST`, `VAN_LEGAL`, `VAN_READY_CHECKS`, `VAN_READY`, `VAN_WHERE_TO_BUY`,
+`VAN_PLANS`, `VAN_MAKES`, `VAN_SIDE_KEY`, `VAN_STORAGE`, `VAN_PRICES`, `VAN_FITOUT`,
+`VAN_WIFI`, `VAN_BUILD_STEPS`, `VAN_CAMPING`, `VAN_TRAVEL`, `VAN_WASH`, `VAN_BUY`. Rules carry
+`VAN_FACTS_CHECKED` and prices `VAN_PRICES_CHECKED` (AUD unless marked NZD, asking prices).
 
 The Apply tab also has **"Your CV, once you're over there"**: what changes in each country (no
 photo or date of birth, a right-to-work line near the top, local phone number, the bar-work
