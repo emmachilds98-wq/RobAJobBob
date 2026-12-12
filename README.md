@@ -143,28 +143,33 @@ he's already there.
 ### Van life
 
 The fourth page in the Route switcher (also in the menu), for living out of a van in Australia
-and New Zealand. It's built around two things specific to Rob: he's very tall, and he'd be
-driving on a UK car licence.
+and New Zealand. Written for Rob as he is, about 6ft 3 and driving on a UK car licence, so
+there's nothing to fill in. It skips the basics he already knows.
 
-- **The short answer** up top: a long, high-roof van (Sprinter, Transit, Crafter or Ducato),
-  bed running front to back at least queen length, 3,500 kg or less on the plate, a shower off
-  the back doors plus a gym membership, and in NZ a certified self-contained van.
-- **Which van fits you.** Type his height in once (it's saved with the profile as `heightCm`)
-  and every van gets a verdict: whether he can stand up under each roof height, and whether a
-  bed can go across or has to run lengthways. It also works out the bed length he needs and
-  what that's called in an AU/NZ advert ("double" is only 188 cm; "queen" is 203 cm).
-- **The bed: which way round.** Layouts ranked for someone tall, best first.
-- **What you're allowed to drive.** A licence passed after 1997 is category B, so 3,500 kg is
-  the limit in both countries, plus the NZ and NSW time limits on driving with a UK licence.
-- **Washing.** Rear-door shower curtain or tent with a 12 V pump (easy to make), a solar roof
-  tank, an inside shower, a gym membership, and everywhere else you can get a shower.
-- **Where you can sleep in it.** NZ's self-contained rules since 7 June 2026 (fixed toilet,
-  green warrant) and Australia's council-by-council rules, plus the apps.
-- **Buying, hiring and selling**, and a checklist for before handing over any money.
+- **The short answer** up top: a long-wheelbase, high-roof van, a double bed running front to
+  back about 2 m long, 3,500 kg or less on the plate, lithium and solar, and in NZ a certified
+  self-contained van.
+- **Vans that fit you.** Each make with its inside height and one line on why or why not:
+  Sprinter, Crafter/TGE, Transit H3 and Ducato marked as good picks; Master, LDV Deliver 9,
+  HiAce (pop-top only), Staria/Transporter, and the buses that are over his licence. A
+  dropdown covers buying one already built (ex-rental fleets, Trakka, Jayco and others).
+- **Layouts that work.** Three small floor plans drawn in SVG: a fixed double at the back,
+  two benches that make one big bed, and a double plus a washroom for NZ certification.
+- **Kitting it out.** Power (lithium battery, DC-DC charger, solar, inverter), fridge, gas and
+  diesel heat, water tanks, the bed itself (a standard double is 1.88 m, so have it made to
+  length) and security.
+- **Internet in the van.** Phone hotspot (Telstra outside the cities), a 4G/5G router with a
+  roof aerial (boosters are illegal in Australia), and Starlink Mini for off-grid stretches.
+- **Keeping it legal.** The 3,500 kg category B limit, the NZ and NSW time limits on a UK
+  licence, WoF/rego/road user charges, the green warrant, the electrical warrant (EWOF) and
+  gas certificate, and insurance and breakdown cover.
+- **Washing**, **where you can sleep in it** (NZ's self-contained rules since 7 June 2026),
+  **on the road** (distances, wildlife at dusk, the Cook Strait ferry, the camping apps) and
+  **buying, hiring and selling**.
 
-The data is `VAN_TYPES`, `VAN_LICENCE`, `VAN_WASH`, `VAN_CAMPING`, `VAN_BUY` and `VAN_CHECKS`,
-with their own `VAN_FACTS_CHECKED` date. The van sizes are rough inside measurements, enough
-to rule a van in or out. The page says to measure the real one.
+The data is `VAN_MAKES`, `VAN_READY`, `VAN_PLANS`, `VAN_FITOUT`, `VAN_WIFI`, `VAN_LEGAL`,
+`VAN_WASH`, `VAN_CAMPING`, `VAN_TRAVEL` and `VAN_BUY`, with their own `VAN_FACTS_CHECKED`
+date. Inside heights are rough makers' figures; the page says to measure the real van.
 
 The Apply tab also has **"Your CV, once you're over there"**: what changes in each country (no
 photo or date of birth, a right-to-work line near the top, local phone number, the bar-work
