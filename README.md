@@ -155,19 +155,32 @@ there's nothing to fill in. It skips the basics he already knows.
   dropdown covers buying one already built (ex-rental fleets, Trakka, Jayco and others).
 - **Layouts that work.** Three small floor plans drawn in SVG: a fixed double at the back,
   a sofa that slides out to a double, and a double plus a washroom for NZ certification.
+- **Storage and where everything goes.** A side view of a fitted-out van with numbered spots:
+  shelves and a wardrobe against the bulkhead (the steel wall behind the seats, worth keeping),
+  overhead lockers, the kitchen, router and roof aerial, solar and fan, the water tank, one
+  electrics cupboard, the under-bed "garage" and the grey tank. Cards cover each one, plus
+  keeping the weight under 3,500 kg. The floor plans show the bulkhead and its shelves too.
 - **Kitting it out.** Power (lithium battery, DC-DC charger, solar, inverter), fridge, gas and
   diesel heat, water tanks, the bed itself (a standard
   double mattress to keep it cheap, foot end left open so he fits at 6ft 3) and security.
 - **Internet in the van.** Phone hotspot (Telstra outside the cities), a 4G/5G router with a
   roof aerial (boosters are illegal in Australia), and Starlink Mini for off-grid stretches.
+- **Build order** for a self-build, so nothing gets ripped out later: weigh, rust and
+  insulation, holes, cables before walls, bed and bulkhead storage first, electrics and gas
+  signed off, certify and weigh again.
 - **Keeping it legal.** The 3,500 kg category B limit, the NZ and NSW time limits on a UK
   licence, WoF/rego/road user charges, the green warrant, the electrical warrant (EWOF) and
   gas certificate, and insurance and breakdown cover.
+- **Rough prices** (AUD unless marked NZD, checked late 2026): cheap and better prices for
+  the essentials (battery, DC-DC, solar, fridge, heater, fan, water, mattress, build materials,
+  router, Starlink, the NZ toilet and EWOF), rough totals for a basic and a comfortable build,
+  and asking prices for vans in both countries. Data: `VAN_PRICES`, `VAN_LISTINGS`.
 - **Washing**, **where you can sleep in it** (NZ's self-contained rules since 7 June 2026),
   **on the road** (distances, wildlife at dusk, the Cook Strait ferry, the camping apps) and
   **buying, hiring and selling**.
 
-The data is `VAN_MAKES`, `VAN_READY`, `VAN_PLANS`, `VAN_FITOUT`, `VAN_WIFI`, `VAN_LEGAL`,
+The data is `VAN_MAKES`, `VAN_READY`, `VAN_PLANS`, `VAN_SIDE_KEY`, `VAN_STORAGE`,
+`VAN_BUILD_STEPS`, `VAN_FITOUT`, `VAN_WIFI`, `VAN_LEGAL`,
 `VAN_WASH`, `VAN_CAMPING`, `VAN_TRAVEL` and `VAN_BUY`, with their own `VAN_FACTS_CHECKED`
 date. Inside heights are rough makers' figures; the page says to measure the real van.
 

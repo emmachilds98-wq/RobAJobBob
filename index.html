@@ -1016,7 +1016,8 @@
   .van-tall { font-size: 0.8rem; font-weight: 650; color: var(--sky-ink); margin: 2px 0 4px; }
   .van-plan { display: block; width: 100%; max-width: 440px; height: auto; font-family: inherit; }
   .van-plan .vp-body { fill: var(--paper-sunk); stroke: var(--ink-faint); stroke-width: 2; }
-  .van-plan .vp-cab { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 5; }
+  .van-plan .vp-bulk { stroke: var(--ink-soft); stroke-width: 6; }
+  .van-plan .vp-vert { font-size: 17px; }
   .van-plan rect { stroke-width: 1.5; }
   .van-plan text { font-size: 19px; font-weight: 650; fill: var(--ink); }
   .van-plan .vp-label { font-size: 19px; font-weight: 500; fill: var(--ink-faint); }
@@ -1026,6 +1027,25 @@
   .van-plan .vp-kit rect { fill: var(--sky-tint); stroke: var(--sky); }
   .van-plan .vp-seat rect, .van-plan .vp-store rect { fill: var(--paper-raised); stroke: var(--ink-faint); }
   .van-plan .vp-wet rect { fill: var(--teal-tint); stroke: var(--teal); }
+  .van-side { max-width: 520px; margin: 0 auto; }
+  .van-side .vs-ground { stroke: var(--line); stroke-width: 2; }
+  .van-side .vs-glass { fill: var(--sky-tint); stroke: var(--ink-faint); stroke-width: 1.5; }
+  .van-side .vs-wheel { fill: var(--paper-raised); stroke: var(--ink-faint); stroke-width: 6; }
+  .van-side .vs-bulk { fill: var(--ink-soft); }
+  .van-side .vs-roofkit { fill: var(--ink-faint); }
+  .van-side .vs-aerial { stroke: var(--ink-faint); stroke-width: 3; }
+  .van-side .vs-aerial-tip { fill: var(--ink-faint); }
+  .van-plan .vp-elec rect { fill: var(--mustard-tint); stroke: var(--mustard); }
+  .van-side .vs-badge circle { fill: var(--coral); }
+  .van-side .vs-badge text { font-size: 21px; font-weight: 750; fill: var(--paper); }
+  .van-key { margin-top: 14px; }
+  .price-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 0.84rem; }
+  .price-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--line); color: var(--ink-soft); }
+  .price-list li:last-child { border-bottom: 0; }
+  .price-list li > span:nth-child(2):last-child { grid-column: 2 / 4; }
+  .price-list .price-v { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); text-align: right; white-space: nowrap; }
+  .price-list .price-head { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); padding-top: 0; }
+  .price-list .price-head span { text-align: right; }
   .res-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .res-list li { display: flex; flex-direction: column; gap: 2px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 0.86rem; }
   .res-list li:first-child { padding-top: 0; }
@@ -2679,8 +2699,11 @@ const MENU = [
     ["van", "Van life"],
     ["van", "Vans that fit you", "Vans that fit you"],
     ["van", "Layouts", "Layouts that work"],
+    ["van", "Storage & where it all goes", "Storage and where everything goes"],
     ["van", "Power, water & kit", "Kitting it out"],
     ["van", "Internet in the van", "Internet in the van"],
+    ["van", "Build order", "Build order"],
+    ["van", "Rough prices", "Rough prices"],
     ["van", "Licence & paperwork", "Keeping it legal"],
     ["van", "Washing", "Washing"],
     ["places", "Country guides"],
@@ -3756,26 +3779,150 @@ const VAN_READY = [
    sliding door is on the left of the van, the kerb side in AU and NZ. */
 const VAN_PLANS = [
   { title: "Fixed double at the back, lengthways", fit: "The simplest and cheapest layout. The bed stays made with storage under it, the kitchen runs down one side and the seats sit by the sliding door. Head at the back doors, feet towards the open end.",
-    zones: [["bed", 352, 10, 188, 135, "Double|1.88 × 1.35 m"], ["kit", 120, 10, 210, 62, "Kitchen + fridge"], ["seat", 120, 128, 140, 58, "Seats"], ["store", 352, 150, 188, 38, "Storage"]] },
+    zones: [["bed", 352, 10, 188, 135, "Double|1.88 × 1.35 m"], ["shelf", 114, 10, 38, 112, "Shelves"], ["kit", 160, 10, 180, 62, "Kitchen + fridge"], ["seat", 120, 128, 140, 58, "Seats"], ["store", 352, 150, 188, 38, "Storage"]] },
   { title: "Sofa by day, double at night", fit: "A base that's a sofa in the day and slides out to a full double at night, with a standard double foam mattress folded in half on top. More room in the day, a minute's work each night.",
-    zones: [["store", 352, 10, 188, 38, "Storage"], ["infill", 352, 53, 188, 75, "Pulls out|to a double"], ["bed", 352, 128, 188, 60, "Sofa by day"], ["kit", 120, 10, 200, 62, "Kitchen + fridge"]] },
+    zones: [["store", 352, 10, 188, 38, "Storage"], ["infill", 352, 53, 188, 75, "Pulls out|to a double"], ["bed", 352, 128, 188, 60, "Sofa by day"], ["shelf", 114, 10, 38, 112, "Shelves"], ["kit", 160, 10, 180, 62, "Kitchen + fridge"]] },
   { title: "Double plus a washroom (for NZ self-contained)", fit: "Gives up some living space for a small room with a fixed toilet and shower, which is what NZ certification needs.",
-    zones: [["bed", 352, 10, 188, 135, "Double|1.88 × 1.35 m"], ["wet", 250, 10, 94, 100, "Loo +|shower"], ["kit", 120, 10, 124, 62, "Kitchen"], ["seat", 120, 128, 120, 58, "Seats"], ["store", 352, 150, 188, 38, "Storage"]] },
+    zones: [["bed", 352, 10, 188, 135, "Double|1.88 × 1.35 m"], ["wet", 250, 10, 94, 100, "Loo +|shower"], ["shelf", 114, 10, 38, 112, "Shelves"], ["kit", 160, 10, 84, 62, "Kitchen"], ["seat", 120, 128, 120, 58, "Seats"], ["store", 352, 150, 188, 38, "Storage"]] },
 ];
 
 function vanPlanSvg(plan) {
   const zone = ([kind, x, y, w, h, label]) => {
+    if (kind === "shelf") return `<g class="vp-store"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="vp-vert" transform="translate(${x + w / 2} ${y + h / 2}) rotate(-90)" dominant-baseline="middle" text-anchor="middle">${esc(label)}</text></g>`;
     const lines = label.split("|");
     const cy = y + h / 2 - (lines.length - 1) * 11;
     return `<g class="vp-${kind}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x + w / 2}" y="${cy}" dominant-baseline="middle" text-anchor="middle">${lines.map((l, i) => `<tspan x="${x + w / 2}" dy="${i ? 22 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`;
   };
   return `<svg class="van-plan" viewBox="0 0 560 222" role="img" aria-label="Floor plan: ${esc(plan.title)}">
     <path class="vp-body" d="M40 4 H546 a8 8 0 0 1 8 8 V186 a8 8 0 0 1 -8 8 H40 C 18 194 4 178 4 158 V40 C 4 20 18 4 40 4 Z"/>
-    <path class="vp-cab" d="M108 8 V190"/>
+    <path class="vp-bulk" d="M108 8 V190"/>
     <text class="vp-label" x="56" y="99" dominant-baseline="middle" text-anchor="middle">Cab</text>
     <text class="vp-label vp-small" x="190" y="216" text-anchor="middle">▲ sliding door side</text>
     ${plan.zones.map(zone).join("")}
   </svg>`;
+}
+
+/* Storage, and where each system goes. Most panel vans bought from trades
+   come with a steel bulkhead behind the seats; it's worth keeping and
+   building against. The side view is in rough centimetres for a long-
+   wheelbase high-roof van, cab on the left; numbers match VAN_SIDE_KEY. */
+const VAN_SIDE_KEY = [
+  "Shelves and a wardrobe built against the bulkhead",
+  "Overhead lockers along both walls",
+  "Kitchen: hob and sink on top, fridge built into the unit, drawers below",
+  "Router in a locker, high up, with its aerial on the roof right above",
+  "Solar panels and the roof fan",
+  "Fresh water tank: low down, inside, ahead of the back wheels",
+  "Battery and all the electrics in one cupboard",
+  "\"Garage\" for gear, opened from the back doors",
+  "Grey water tank under the van",
+];
+
+function vanSideSvg() {
+  const zone = (kind, x, y, w, h, n, bx, by) => `<g class="vp-${kind}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/></g>${badge(n, bx ?? x + w / 2, by ?? y + h / 2)}`;
+  const badge = (n, x, y) => `<g class="vs-badge"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y + 1}" dominant-baseline="middle" text-anchor="middle">${n}</text></g>`;
+  return `<svg class="van-plan van-side" viewBox="0 -14 600 310" role="img" aria-label="Side view of a fitted-out van showing where storage, water, electrics and internet go">
+    <line class="vs-ground" x1="0" y1="280" x2="600" y2="280"/>
+    <path class="vp-body" d="M24 246 V178 Q26 166 40 162 L76 154 L124 46 Q132 30 152 30 H568 Q580 30 580 42 V246 Z"/>
+    <path class="vs-glass" d="M84 150 L124 62 Q128 54 136 54 H148 V150 Z"/>
+    <circle class="vs-wheel" cx="112" cy="252" r="26"/><circle class="vs-wheel" cx="474" cy="252" r="26"/>
+    <rect class="vs-bulk" x="150" y="32" width="6" height="212"/>
+    <text class="vp-label vp-small" x="70" y="210" text-anchor="middle">Cab</text>
+    <rect class="vs-roofkit" x="392" y="22" width="168" height="7" rx="2"/>
+    <rect class="vs-roofkit" x="250" y="21" width="38" height="9" rx="2"/>
+    <path class="vs-aerial" d="M350 30 V6"/><circle class="vs-aerial-tip" cx="350" cy="6" r="4"/>
+    ${badge(5, 520, 4)}
+    ${zone("store", 160, 40, 44, 198, 1)}
+    ${zone("store", 212, 38, 112, 40, 2)}
+    ${zone("kit", 330, 38, 44, 40, 4)}
+    ${zone("kit", 212, 148, 140, 92, 3)}
+    <g class="vp-bed"><rect x="388" y="128" width="188" height="22" rx="6"/><text x="482" y="140" dominant-baseline="middle" text-anchor="middle">Double bed</text></g>
+    ${zone("wet", 390, 156, 52, 82, 6)}
+    ${zone("elec", 448, 156, 60, 82, 7)}
+    ${zone("store", 514, 156, 62, 82, 8)}
+    ${zone("wet", 296, 247, 74, 16, 9, 392, 256)}
+  </svg>`;
+}
+
+const VAN_STORAGE = [
+  { emoji: "🧱", title: "The bulkhead (the wall behind the seats)",
+    html: "Most ex-work vans have a steel wall behind the seats. <strong>Keep it</strong>: it's free, quieter and warmer, stops loose gear flying forward, hides your stuff from the cab windows, and is a ready-made wall for shelves and a wardrobe. Fix into the frame with rivnuts, not through the thin panel. Only remove it (it's bolted in) if you want swivel seats." },
+  { emoji: "🛏️", title: "Under the bed",
+    html: "Build the platform high enough to sit up in bed (about 60–70 cm in a high roof). Underneath becomes a <strong>\"garage\"</strong> opened from the back doors: water tank, electrics, tools, chairs, shower kit. Low dividers stop things sliding." },
+  { emoji: "🗄️", title: "Walls and ceiling",
+    html: "Overhead lockers along both walls for clothes and food, fixed to the van's ribs. Cheap extras: ceiling cargo nets, a back-door organiser, hooks, and L-track to strap things to." },
+  { emoji: "⚡", title: "Where the electrics go",
+    html: "Battery, DC-DC charger, solar controller, inverter and fuse box all in <strong>one cupboard</strong>, as close together as possible: short, thick cables are safer and waste less power. Under the bed or in the bulkhead unit both work. Give it air, a fuse on every circuit, and a main switch you can reach quickly." },
+  { emoji: "📶", title: "Where the internet kit goes",
+    html: "If you use a router, put it high up in a locker near the middle of the van, on its own fused 12 V feed. The aerial goes on the roof directly above it, with the cable through the same sealed gland as the solar cable, so there's only one hole to keep watertight." },
+  { emoji: "💧", title: "Where the water goes",
+    html: "The fresh tank inside, low down and ahead of the back wheels: it's less likely to freeze, and its weight (60–100 kg full) stays low and central. Pump and filter right next to it. The grey tank goes under the van, or use a portable one under the sink." },
+  { emoji: "⚖️", title: "Weight",
+    html: "Heavy things low and between the wheels. A big van fitted out, with full tanks and your gear, gets close to <strong>3,500 kg</strong> quickly. Weigh it empty when you buy it and again when it's finished, at a public weighbridge. Over 3,500 kg you're over your licence and likely uninsured." },
+];
+
+/* A sensible order for a self-build, so nothing gets ripped out later. */
+const VAN_BUILD_STEPS = [
+  "<strong>Buy it and weigh it</strong> empty. 3,500 kg minus that is everything the build, water and you can weigh.",
+  "<strong>Fix rust and leaks</strong>, then sound-deaden and insulate. Use wool or closed-cell foam; nothing that holds water.",
+  "<strong>Cut the holes</strong>: roof fan, any windows, and a sealed cable gland for the solar and aerial.",
+  "<strong>Run every cable and water pipe</strong> before the walls go on, and label each cable at both ends.",
+  "<strong>Floor, then walls and ceiling</strong> (thin plywood is cheapest).",
+  "<strong>Bed platform and bulkhead storage first</strong>: they set everything else. Then the kitchen and lockers.",
+  "<strong>Electrics.</strong> 12 V is DIY if you know what you're doing. Anything 230/240 V is done by a licensed electrician, and in NZ needs an electrical warrant.",
+  "<strong>Water and gas.</strong> Gas is fitted and certified by a licensed gasfitter.",
+  "<strong>Certify and weigh again.</strong> In NZ, get the self-contained certificate. Weigh it full of water and gear.",
+];
+
+/* Rough prices, Australian dollars unless marked NZD. Snapshots from
+   retailer and listing sites in late 2026: enough to budget with, not quotes.
+   Each row: [item, cheap end, better end]. */
+const VAN_PRICES_CHECKED = "2026-12-12";
+const VAN_PRICES = [
+  { title: "Power", rows: [
+    ["Lithium battery, 100 Ah", "$200–450", "$650–800"],
+    ["DC-DC charger, 25 A", "$200–300", "$450–650"],
+    ["Solar, 200–400 W + controller", "$250–500", "$600–1,000"],
+    ["Inverter", "$150–300", "$400–800"],
+    ["Cable, fuses, main switch", "$200–400", "$400–800"],
+  ] },
+  { title: "Living", rows: [
+    ["12 V compressor fridge, 50 L", "$300–500", "$1,000–1,300"],
+    ["Diesel heater", "$150–300", "$1,200–2,000"],
+    ["Roof fan", "$250–350", "$550–750"],
+    ["Water tank, pump and tap", "$250–400", "$500–800"],
+    ["Gas hob and bottle", "$100–200", "$300–500"],
+    ["Standard double mattress", "$150–300", "$400–700"],
+    ["Rear-door shower kit", "$60–150", "$600+ (hot)"],
+  ] },
+  { title: "Build and extras", rows: [
+    ["Insulation, ply, timber, fixings", "$1,500–2,500", "$3,000–5,000"],
+    ["4G/5G router + roof aerial", "$300–400", "$500–700"],
+    ["Starlink Mini kit", "$350", "$600"],
+    ["NZ: fixed toilet for certification", "NZD 600", "NZD 1,800"],
+    ["NZ: electrical warrant (EWOF)", "NZD 170", "NZD 200"],
+  ] },
+];
+
+/* Asking prices seen on listing sites (Gumtree, Caravan Camping Sales,
+   Carsales, Trade Me, dealers) in late 2026. */
+const VAN_LISTINGS = [
+  { flag: "🇦🇺", title: "Australia (AUD)", rows: [
+    ["Older high-roof panel van, not converted (Sprinter, Transit; 2013–17, high km)", "$15,000–35,000"],
+    ["Backpacker HiAce from a dealer, often with buy-back (too low for you)", "$15,000–25,000"],
+    ["Older HiAce pop-top camper (2008–12)", "$35,000–70,000"],
+    ["Sprinter high-roof conversion, self-contained (2014–20, 200,000+ km)", "$70,000–85,000"],
+    ["Near-new pop-top or conversion", "$80,000+"],
+  ] },
+  { flag: "🇳🇿", title: "New Zealand (NZD)", rows: [
+    ["Cheapest certified vans, e.g. Nissan Serena (far too small for you)", "from $11,000"],
+    ["Older high-roof van, certified (e.g. LDV V80, around 2015)", "$25,000–35,000"],
+    ["New HiAce conversion", "$80,000–120,000"],
+  ] },
+];
+
+function priceTable(rows, cols) {
+  return `<ul class="price-list">${cols ? `<li class="price-head"><span></span>${cols.map(c => `<span>${c}</span>`).join("")}</li>` : ""}${rows.map(r => `<li><span>${esc(r[0])}</span>${r.slice(1).map(v => `<span class="price-v">${esc(v)}</span>`).join("")}</li>`).join("")}</ul>`;
 }
 
 /* Fitting it out: what each system needs, kept to one line where possible. */
@@ -3846,7 +3993,7 @@ function renderVan() {
     ${subnav("van")}
     <div class="eyebrow">${ICONS.car} Home on wheels</div>
     <h1 class="page-title">Van life</h1>
-    <p class="page-lede">A van to live and travel in through Australia and New Zealand, for someone 6ft 3: the vans and layouts that fit, what it needs to be fully kitted out, power and internet, and the paperwork to keep it legal. Where to take it is on <a href="#places" data-goto-sub="places">Country guides</a>.</p>
+    <p class="page-lede">A van to live and travel in through Australia and New Zealand, for someone 6ft 3: the vans and layouts that fit, storage and where everything goes, what it needs to be fully kitted out, power and internet, and the paperwork to keep it legal. Where to take it is on <a href="#places" data-goto-sub="places">Country guides</a>.</p>
 
     <div class="callout teal" style="margin-bottom:22px;">
       ${ICONS.sparkle}
@@ -3876,7 +4023,16 @@ function renderVan() {
       <div class="stack">
         ${VAN_PLANS.map(p => `<div class="card"><h3 style="font-size:0.98rem; margin:0 0 4px;">${esc(p.title)}</h3><p style="font-size:0.85rem; color:var(--ink-soft); margin:0 0 10px;">${esc(p.fit)}</p>${vanPlanSvg(p)}</div>`).join("")}
       </div>
-      <p class="save-note" style="margin-top:10px;">Avoid beds over the cab (only in bigger motorhomes, which tend to be over 3,500 kg).</p>
+      <p class="save-note" style="margin-top:10px;">The solid line is the bulkhead: shelves go behind the driver's seat, and the sliding door side stays clear. Avoid beds over the cab (only in bigger motorhomes, which tend to be over 3,500 kg).</p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Storage and where everything goes</h2></div>
+      <div class="card" style="margin-bottom:10px;">
+        ${vanSideSvg()}
+        <ol class="vg-steps van-key">${VAN_SIDE_KEY.map(k => `<li>${esc(k)}</li>`).join("")}</ol>
+      </div>
+      ${vanCards(VAN_STORAGE)}
     </section>
 
     <section>
@@ -3887,6 +4043,30 @@ function renderVan() {
     <section>
       <div class="section-head"><h2>Internet in the van</h2></div>
       ${vanCards(VAN_WIFI.map(w => ({ ...w, emoji: "📶" })))}
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Build order</h2></div>
+      <div class="card">
+        <p style="font-size:0.87rem; color:var(--ink-soft); margin:0;">If you build or finish one yourself. Buying a van someone's already part-built is usually the cheapest way in, as long as the electrics and gas come with paperwork.</p>
+        <ol class="vg-steps">${VAN_BUILD_STEPS.map(x => `<li>${x}</li>`).join("")}</ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Rough prices</h2></div>
+      <div class="callout teal" style="margin-bottom:12px;">
+        ${ICONS.sparkle}
+        <div><p style="margin:0;">Parts for a <strong>basic, cheap build</strong>: about <strong>$5,000–8,000</strong>. A comfortable one with good-brand electrics: <strong>$12,000–18,000</strong>. The cheapest van you can stand up in is usually an <strong>older high-roof panel van plus a basic build: about $20,000–40,000 all in</strong>.</p></div>
+      </div>
+      <div class="stack" style="gap:10px;">
+        ${VAN_PRICES.map(g => `<div class="card bg-row"><p><strong style="color:var(--ink);">${esc(g.title)}</strong></p>${priceTable(g.rows, ["Cheap", "Better"])}</div>`).join("")}
+      </div>
+      <h3 style="font-size:1rem; margin:18px 0 8px;">What vans are listed for</h3>
+      <div class="stack" style="gap:10px;">
+        ${VAN_LISTINGS.map(g => `<div class="card bg-row"><p><strong style="color:var(--ink);">${g.flag} ${esc(g.title)}</strong></p>${priceTable(g.rows)}</div>`).join("")}
+      </div>
+      <p class="save-note" style="margin-top:10px;">Australian dollars unless it says NZD. Asking prices, checked ${fmtFullDate(new Date(VAN_PRICES_CHECKED))}; expect to haggle, and remember you'll sell it again at the end. Starlink's Australian roaming plan is about $105 a month for 100 GB.</p>
     </section>
 
     <section>
