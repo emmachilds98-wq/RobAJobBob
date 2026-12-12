@@ -114,14 +114,6 @@
   .topbtn:hover { border-color: var(--coral); color: var(--coral-ink); }
   .topbtn.refresh { border-color: var(--mustard); color: var(--mustard-ink); background: var(--mustard-tint); }
   .topbtn.refresh[hidden] { display: none; }
-  .avatar {
-    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-    background: var(--coral-tint); color: var(--coral-ink);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
-    overflow: hidden; border: 1.5px solid var(--line);
-  }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
   /* ---------------- layout ---------------- */
   main { padding: 20px 18px 40px; }
@@ -531,7 +523,6 @@
   .brand-sub::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); flex: none; }
   .topbtn { transition: transform .15s ease, border-color .15s ease, color .15s ease; }
   .topbtn:active { transform: scale(0.92); }
-  .avatar { background: linear-gradient(150deg, var(--mustard-tint), var(--coral-tint)); box-shadow: 0 0 0 1px var(--line), var(--shadow-sm); border: 2px solid var(--paper-raised); }
 
   /* ---------- headings ---------- */
   .page-title { font-size: clamp(1.8rem, 7.5vw, 2.15rem); line-height: 1.06; font-variation-settings: "opsz" 132; font-weight: 700; letter-spacing: -0.022em; margin: 12px 0 10px; }
@@ -819,7 +810,7 @@
   :root[data-hc="1"] .btn.ghost { background: var(--paper-raised); }
   :root[data-hc="1"] .btn { background-image: none; background-color: var(--coral); }
   :root[data-hc="1"] .chip.active { background: var(--ink); }
-  :root[data-hc="1"] .path-badge, :root[data-hc="1"] .tag-icon, :root[data-hc="1"] .avatar { background: var(--paper-sunk); transform: none; }
+  :root[data-hc="1"] .path-badge, :root[data-hc="1"] .tag-icon { background: var(--paper-sunk); transform: none; }
   :root[data-hc="1"] .nav-card .tile { transform: none; }
   :root[data-hc="1"] .topstrip { -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root[data-hc="1"] .topstrip::before { opacity: 1; }
@@ -1148,6 +1139,38 @@
   .mn-drawer-head strong { font-family: var(--font-display); font-size: 1.1rem; }
   .mn-drawer-head small { display: block; font-size: 0.7rem; color: var(--ink-faint); letter-spacing: 0.06em; text-transform: uppercase; }
   @media (min-width: 560px) { .mn-overlay, .mn-drawer { position: absolute; } }
+
+  /* ---------------- search (the magnifying glass) ---------------- */
+  .sr-overlay { position: fixed; inset: 0; z-index: 72; background: rgba(4,5,12,0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .sr-overlay.open { opacity: 1; pointer-events: auto; }
+  .sr-panel {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 73; max-height: 86%; display: flex; flex-direction: column;
+    background: var(--paper-raised); border-bottom: 1px solid var(--line); border-radius: 0 0 22px 22px; box-shadow: 0 20px 60px -20px rgba(0,0,0,0.7);
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 14px;
+    transform: translateY(-104%); visibility: hidden; transition: transform .28s cubic-bezier(.2,.85,.2,1), visibility 0s linear .28s;
+  }
+  .sr-panel.open { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2,.85,.2,1); }
+  .sr-bar { display: flex; align-items: center; gap: 10px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 4px 4px 14px; }
+  .sr-bar:focus-within { border-color: var(--coral); }
+  .sr-bar > .icon { width: 18px; height: 18px; color: var(--ink-faint); flex: none; }
+  .sr-bar input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; padding: 8px 0; outline: none; }
+  .sr-bar input::-webkit-search-cancel-button { display: none; }
+  .sr-results { overflow-y: auto; overscroll-behavior: contain; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .sr-hint, .sr-count { font-size: 0.82rem; color: var(--ink-faint); margin: 6px 4px; }
+  .sr-suggest { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 2px 6px; }
+  .sr-hit { text-align: left; display: flex; flex-direction: column; gap: 2px; width: 100%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: var(--radius-m); padding: 10px 12px; cursor: pointer; font: inherit; }
+  .sr-hit:hover, .sr-hit:focus-visible { border-color: var(--coral); outline: none; }
+  .sr-where { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--coral-ink); }
+  .sr-hit strong { font-size: 0.92rem; }
+  .sr-snip { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.45; }
+  .sr-snip mark, .sr-hit mark { background: var(--mustard-tint); color: var(--ink); border-radius: 3px; padding: 0 1px; }
+  .sr-flash { animation: srflash 2.2s ease; }
+  @keyframes srflash { 0%, 60% { box-shadow: 0 0 0 3px var(--coral); } 100% { box-shadow: 0 0 0 0 transparent; } }
+  @media (prefers-reduced-motion: reduce) { .sr-panel, .sr-overlay { transition: none; } .sr-flash { animation: none; outline: 3px solid var(--coral); } }
+  @media (min-width: 560px) { .sr-overlay, .sr-panel { position: absolute; } }
+  [data-layout="web"] .sr-overlay { position: fixed; }
+  [data-layout="web"] .sr-panel { position: fixed; top: 76px; left: 50%; right: auto; width: min(680px, 92vw); max-height: 76vh; border: 1px solid var(--line); border-radius: 20px; transform: translate(-50%, -12px); opacity: 0; transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
+  [data-layout="web"] .sr-panel.open { transform: translate(-50%, 0); opacity: 1; transition: opacity .18s ease, transform .18s ease; }
   [data-layout="web"] .mn-overlay, [data-layout="web"] .mn-drawer { display: none; }
 
   /* ===================== THE ROB TAPES: the telly, the VCR, the tug of war, the reel ===================== */
@@ -1295,7 +1318,9 @@
         </div>
       </div>
       <button class="topbtn refresh" id="updateBtn" type="button" hidden aria-label="An update is ready — tap to refresh">↻</button>
-      <div class="avatar" id="avatar-chip">R</div>
+      <button class="topbtn" id="searchBtn" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="srPanel" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
       <button class="topbtn" id="manualUpdateBtn" type="button" aria-label="Check for the latest update">
         <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M3 12a9 9 0 0 1 15.3-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.36L3 16"/><path d="M3 21v-5h5"/></svg>
       </button>
@@ -1327,6 +1352,15 @@
   </div>
 </div>
 
+  <div class="sr-overlay" id="srOverlay"></div>
+  <div class="sr-panel" id="srPanel" role="dialog" aria-label="Search" aria-hidden="true">
+    <div class="sr-bar">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="srInput" placeholder="Search everything…" autocomplete="off" enterkeyhint="search" aria-label="Search everything" />
+      <button class="topbtn" id="srClose" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="sr-results" id="srResults" aria-live="polite"></div>
+  </div>
   <div class="mn-overlay" id="mnOverlay"></div>
   <nav class="mn-drawer" id="mnDrawer" aria-label="Menu" aria-hidden="true">
     <div class="mn-drawer-head">
@@ -4227,8 +4261,6 @@ function renderPlaces() {
   if (!el) return;
   const order = profile.countryOrder || DEFAULT_PROFILE.countryOrder;
   if (!guideCountry || !COUNTRY_GUIDES[guideCountry]) guideCountry = order[0] || "australia";
-  const g = COUNTRY_GUIDES[guideCountry];
-  const meta = COUNTRY_META[guideCountry];
   el.innerHTML = `
     ${subnav("places")}
     <div class="eyebrow">${ICONS.compass} Where to go, and what's there</div>
@@ -4238,6 +4270,16 @@ function renderPlaces() {
     <div class="chip-row" role="tablist">
       ${order.map(c => `<button class="chip ${c === guideCountry ? "active" : ""}" role="tab" aria-selected="${c === guideCountry}" data-guide-country="${c}">${COUNTRY_META[c].flag} ${COUNTRY_META[c].short}</button>`).join("")}
     </div>
+    ${placesBody(guideCountry)}
+  `;
+  el.querySelectorAll("[data-guide-country]").forEach(b => b.addEventListener("click", () => { guideCountry = b.dataset.guideCountry; renderPlaces(); }));
+}
+/* Everything under the country chips, for one country. Split out so search
+   can index the countries that aren't on screen. */
+function placesBody(country) {
+  const g = COUNTRY_GUIDES[country];
+  const meta = COUNTRY_META[country];
+  return `
     <p class="page-lede" style="margin-bottom:18px;">${esc(g.lede)}</p>
 
     <section>
@@ -4291,7 +4333,6 @@ function renderPlaces() {
       <p class="save-note" style="margin-top:12px;">Checked ${fmtFullDate(new Date(GUIDES_CHECKED))}. Rough course prices and seasons are a guide, not a quote. Check the official links before paying for anything.</p>
     </section>
   `;
-  el.querySelectorAll("[data-guide-country]").forEach(b => b.addEventListener("click", () => { guideCountry = b.dataset.guideCountry; renderPlaces(); }));
 }
 
 /* ===================================== APPLY ===================================== */
@@ -6401,9 +6442,202 @@ document.addEventListener("keydown", e => {
 });
 
 /* ===================================== BOOT ===================================== */
+
+/* ===================================== SEARCH =====================================
+   The magnifying glass at the top right. Searches the words on every page,
+   not a separate copy of them, so anything added to the app is findable the
+   moment it's rendered. The index is rebuilt each time the panel opens.
+
+   Two kinds of content aren't on screen until a choice is made, so they're
+   indexed separately: the country guides for the countries not currently
+   picked (rendered into a detached element), and casual jobs or career paths
+   hidden by a filter (search clears the filter when it jumps to one).
+
+   A result remembers its page and the exact text of the block it matched.
+   Jumping re-finds that block by its text rather than holding on to the
+   element, because some pages (Home, Visas) re-render on every visit. */
+const SEARCH_BLOCKS = "h1, h2, h3, h4, summary, .tag-title, .path-title, .path-why, p, li, dt, dd, .dl-body, .cost-line, .check-row";
+const SEARCH_SKIP = ".subnav, .chip-row, .bottomnav, script, style, svg, button.btn";
+const SEARCH_SUGGESTIONS = ["RSA", "Queenstown", "Whistler", "forklift", "shower", "visa cost", "Medicare", "Melbourne", "tax", "flatmates"];
+function searchNorm(s) { return (s || "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim(); }
+function blockText(b) {
+  /* a panel title is a name plus a tagline in two spans: keep them apart */
+  const vt = b.querySelector && b.querySelector(".vg-title");
+  const t = vt ? [...vt.children].map(c => c.textContent).join(" — ")
+    : b.matches && b.matches(".res-list li") ? [...b.children].map(c => c.textContent).join(" — ")
+    : (b.textContent || "");
+  return t.replace(/\s+/g, " ").trim();
+}
+function searchBlocksIn(root) {
+  return [...root.querySelectorAll(SEARCH_BLOCKS)].filter(b =>
+    !b.closest(SEARCH_SKIP) && !b.querySelector(SEARCH_BLOCKS) && blockText(b).length > 1);
+}
+/* What to call the place a block sits in: its open/close panel's title, a
+   card's own heading, or failing that the nearest section heading above it. */
+function blockTitle(b, lastH2) {
+  const card = b.closest(".card, .tag-card, .callout, .dl-row, .visa-card");
+  if (card) {
+    const h = card.querySelector("h3, h4, .tag-title, .path-title, p > strong:first-child, .dl-body strong");
+    if (h && h !== b) return blockText(h);
+  }
+  const det = b.closest("details");
+  if (det) { const s = det.querySelector("summary"); if (s) return ((s.querySelector("strong") || s).textContent || "").replace(/\s+/g, " ").trim(); }
+  return lastH2 || "";
+}
+function indexRoot(root, tab, extra) {
+  const out = [];
+  let lastH2 = "";
+  const pageTitle = blockText(root.querySelector("h1")) || (TABS.find(t => t.key === tab) || {}).label || tab;
+  searchBlocksIn(root).forEach(b => {
+    if (b.matches("h2")) lastH2 = blockText(b);
+    const text = blockText(b);
+    const isHead = b.matches("h1, h2, h3, h4, summary, .tag-title, .path-title");
+    const ownTitle = isHead && !b.matches("summary") || (b.matches("summary") && !b.closest(".card, .tag-card"));
+    out.push({ tab, page: pageTitle, section: lastH2, title: ownTitle && !b.matches("summary") ? text : blockTitle(b, lastH2) || text, text, norm: searchNorm(text), isHead, ...extra });
+  });
+  return out;
+}
+function buildSearchIndex() {
+  let idx = [];
+  TABS.forEach(t => {
+    const view = document.getElementById(`view-${t.key}`);
+    if (view) idx = idx.concat(indexRoot(view, t.key, t.key === "places" ? { country: guideCountry } : {}));
+  });
+  /* the country guides that aren't the one on screen */
+  Object.keys(COUNTRY_GUIDES).filter(c => c !== guideCountry).forEach(c => {
+    const div = document.createElement("div");
+    div.innerHTML = `<h1>Country guides: ${esc(COUNTRY_META[c].short)}</h1>${placesBody(c)}`;
+    idx = idx.concat(indexRoot(div, "places", { country: c }));
+  });
+  /* filtered-out casual jobs and career paths */
+  if (jobsFilter !== "all") CASUAL_JOBS.filter(j => !j.countries.includes(jobsFilter)).forEach(j => {
+    [j.title, j.blurb, j.fit, j.howTo, j.whereTo, j.certNote].filter(Boolean).forEach((t, i) =>
+      idx.push({ tab: "jobs", page: "Casual Jobs Explorer", section: "", title: j.title, text: t, norm: searchNorm(t), isHead: i === 0, clearFilter: "jobs" }));
+  });
+  if (careerFilter !== "all") {
+    const view = document.getElementById("view-career");
+    const shown = view ? searchNorm(view.textContent) : "";
+    CAREER_PATHS.filter(p => !shown.includes(searchNorm(p.title))).forEach(p => {
+      [p.title, p.tagline, p.why].filter(Boolean).forEach((t, i) =>
+        idx.push({ tab: "career", page: "Career Compass", section: "", title: p.title, text: t, norm: searchNorm(t), isHead: i === 0, clearFilter: "career" }));
+    });
+  }
+  return idx;
+}
+let searchIndex = [];
+function runSearch(q) {
+  const words = searchNorm(q).split(" ").filter(w => w.length > 0);
+  if (!words.length) return [];
+  const seen = new Set();
+  const hits = [];
+  searchIndex.forEach(e => {
+    const hay = e.norm + " " + searchNorm(e.title);
+    if (!words.every(w => hay.includes(w))) return;
+    const key = `${e.tab}|${e.country || ""}|${e.text}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const tnorm = searchNorm(e.title);
+    let score = 0;
+    words.forEach(w => {
+      if (tnorm.includes(w)) score += 4;
+      if (new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(e.norm)) score += 2; else score += 1;
+    });
+    if (e.isHead) score += 3;
+    if (e.tab === "home") score -= 2; // Home mostly repeats what's on the other pages
+    hits.push({ ...e, score });
+  });
+  hits.sort((a, b) => b.score - a.score);
+  /* one result per card: the best-scoring block in it */
+  const perCard = new Set();
+  return hits.filter(h => { const k = `${h.tab}|${h.country || ""}|${h.section}|${h.title}`; if (perCard.has(k)) return false; perCard.add(k); return true; }).slice(0, 40);
+}
+function snippetHtml(text, q) {
+  const words = searchNorm(q).split(" ").filter(Boolean);
+  const lower = text.toLowerCase();
+  const first = Math.min(...words.map(w => { const i = lower.indexOf(w); return i < 0 ? Infinity : i; }));
+  let start = Number.isFinite(first) ? Math.max(0, first - 50) : 0;
+  if (start > 0) { const sp = text.indexOf(" ", start); if (sp > 0 && sp < first) start = sp + 1; }
+  let cut = text.slice(start, start + 170);
+  if (start + 170 < text.length) cut = cut.replace(/\s+\S*$/, "") + "…";
+  if (start > 0) cut = "…" + cut;
+  let html = esc(cut);
+  words.forEach(w => {
+    const re = new RegExp(`(${esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+    html = html.replace(re, "<mark>$1</mark>");
+  });
+  return html;
+}
+function renderSearchResults() {
+  const q = document.getElementById("srInput").value;
+  const box = document.getElementById("srResults");
+  if (!searchNorm(q)) {
+    box.innerHTML = `<p class="sr-hint">Search every page: jobs, places, visas, licences, the van, your work history.</p>
+      <div class="sr-suggest">${SEARCH_SUGGESTIONS.map(s => `<button type="button" class="chip" data-sr-suggest="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+    return;
+  }
+  const hits = runSearch(q);
+  box.innerHTML = hits.length
+    ? `<p class="sr-count">${hits.length === 40 ? "Top 40" : hits.length} result${hits.length === 1 ? "" : "s"}</p>` + hits.map((h, i) => `
+      <button type="button" class="sr-hit" data-sr-hit="${i}">
+        <span class="sr-where">${esc(h.country ? `Country guides · ${COUNTRY_META[h.country].short}` : h.page)}${h.section && h.section !== h.title ? ` · ${esc(h.section)}` : ""}</span>
+        <strong>${esc(h.title || h.page)}</strong>
+        ${h.text !== h.title ? `<span class="sr-snip">${snippetHtml(h.text, q)}</span>` : ""}
+      </button>`).join("")
+    : `<p class="sr-hint">Nothing found for "${esc(q)}". Try a shorter word, or a place or job name.</p>`;
+  box._hits = hits;
+}
+function setSearch(open) {
+  const panel = document.getElementById("srPanel"), ov = document.getElementById("srOverlay"), btn = document.getElementById("searchBtn");
+  panel.classList.toggle("open", open); ov.classList.toggle("open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) {
+    if (document.getElementById("mnDrawer").classList.contains("open")) setDrawer(false);
+    searchIndex = buildSearchIndex();
+    renderSearchResults();
+    setTimeout(() => { const i = document.getElementById("srInput"); i.focus(); i.select(); }, 60);
+  } else if (panel.contains(document.activeElement)) btn.focus({ preventScroll: true });
+}
+function jumpToHit(h) {
+  setSearch(false);
+  if (h.country) { guideCountry = h.country; renderPlaces(); }
+  if (h.clearFilter === "jobs") { jobsFilter = "all"; renderJobs(); }
+  if (h.clearFilter === "career") { careerFilter = "all"; renderCareer(); }
+  switchTab(h.tab);
+  setTimeout(() => {
+    const view = document.getElementById(`view-${h.tab}`);
+    const target = searchBlocksIn(view).find(b => blockText(b) === h.text)
+      || searchBlocksIn(view).find(b => searchNorm(blockText(b)).includes(searchNorm(h.text).slice(0, 60)));
+    if (!target) return;
+    let d = target.closest("details");
+    while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    const card = target.closest(".card, .tag-card, .callout, .dl-row, details, li") || target;
+    card.classList.remove("sr-flash"); void card.offsetWidth; card.classList.add("sr-flash");
+    setTimeout(() => card.classList.remove("sr-flash"), 2200);
+  }, 120);
+}
+document.getElementById("searchBtn").addEventListener("click", () => setSearch(true));
+document.getElementById("srClose").addEventListener("click", () => setSearch(false));
+document.getElementById("srOverlay").addEventListener("click", () => setSearch(false));
+document.getElementById("srInput").addEventListener("input", renderSearchResults);
+document.getElementById("srInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { const first = document.querySelector("#srResults .sr-hit"); if (first) first.click(); }
+});
+document.getElementById("srResults").addEventListener("click", e => {
+  const s = e.target.closest("[data-sr-suggest]");
+  if (s) { const i = document.getElementById("srInput"); i.value = s.dataset.srSuggest; renderSearchResults(); i.focus(); return; }
+  const b = e.target.closest("[data-sr-hit]");
+  if (b) jumpToHit(document.getElementById("srResults")._hits[+b.dataset.srHit]);
+});
+document.addEventListener("keydown", e => {
+  const open = document.getElementById("srPanel").classList.contains("open");
+  if (e.key === "Escape" && open) { setSearch(false); return; }
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") || (document.activeElement || {}).isContentEditable;
+  if (!open && ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing))) { e.preventDefault(); setSearch(true); }
+});
+
 function renderAll() {
-  const photo = loadPhoto();
-  document.getElementById("avatar-chip").innerHTML = photo ? `<img src="${photo}" />` : esc((profile.name || "?").charAt(0).toUpperCase());
   document.getElementById("strip-sub").textContent = `Hey ${profile.name} · career & travel plan`;
   const apName = document.getElementById("apName");
   if (apName && document.activeElement !== apName) apName.value = profile.name;

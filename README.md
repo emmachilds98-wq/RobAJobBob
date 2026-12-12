@@ -431,6 +431,21 @@ recording on the phone is the default. The service worker never caches `journey/
 never caches ranged requests, because Safari refuses to play a video served whole out of a
 cache.
 
+## Search (the magnifying glass, top right)
+
+Where the profile initial used to be. It searches the words on every page (jobs, places,
+visas, licences, the van, the work history, the checklist, even the Rob Tapes) and lists
+matches with the page and section they're on, the matching words highlighted. Tapping one
+opens that page, unfolds the panel it's inside and scrolls to it with a brief outline.
+There are suggestion chips before anything's typed, Enter opens the top result, and on a
+computer `/` or Ctrl/⌘+K opens it.
+
+It reads the rendered pages rather than a separate copy, so anything added to the app is
+searchable straight away. The country guides for the countries not on screen, and casual
+jobs or career paths hidden by a filter, are indexed too, and jumping to one switches the
+country or clears the filter. The profile photo and details still live on the **About Rob**
+tab.
+
 ## Settings (the cog, top right)
 
 Tap the gear icon on any screen for:
