@@ -110,6 +110,36 @@ to make the paperwork as hard to get wrong as possible:
   before leaving. He already has savings in place, and a savings figure on the About Rob tab
   checks the estimate against it.
 
+### Country guides (Places)
+
+In the Route switcher and the menu. Pick a country (the chips follow his country order) and it
+breaks down by place: ten per country, from the cities to the ski towns, harvest regions and
+remote resorts. Each one says what's there, the jobs that suit travellers, when to go, where
+to stay, and, where it applies, why it matters for his own background (music, events,
+production hire). Under that, per country:
+
+- **Finding work**: job sites, seasonal boards, shift apps and agencies, with links.
+- **Somewhere to stay**: hostels for the first week, room-share sites and Facebook groups,
+  house-sitting, work-for-board, and staff housing where that's the only realistic option
+  (Whistler, Banff's "need to reside" rule).
+- **Groups and communities**: the Reddit and Facebook groups worth joining.
+- **Tickets and licences for work**: RSA/RCG, White Card, forklift and traffic control in
+  Australia; duty manager, Site Safe and forklift in NZ; each province's bar certificate,
+  WHMIS and an International Driving Permit for Canada.
+- **Money, health and admin**: working holiday tax, claiming super back, Medicare under the
+  UK agreement, ACC, Canada's insurance condition, provincial driving rules, banks, phones
+  and rental scams.
+
+The data is `COUNTRY_GUIDES`, with its own `GUIDES_CHECKED` date. Casual jobs also gained
+**Warehouse & logistics** (his current job) and **Labouring & traffic control**, and the Apply
+tab now recognises those tickets in a job ad.
+
+The Kit checklist picked up the licence and admin items that are easy to miss: an
+International Driving Permit before Canada, checking the photocard's expiry (it can't be
+renewed from abroad), Medicare, Canada's health insurance, and claiming super back. Before
+any start date is set, the Home screen now says "First stop: Australia" rather than claiming
+he's already there.
+
 ### Van life
 
 The fourth page in the Route switcher (also in the menu), for living out of a van in Australia
@@ -141,7 +171,7 @@ photo or date of birth, a right-to-work line near the top, local phone number, t
 certificate each place needs: RSA in Australia, Serving It Right or Smart Serve in Canada).
 
 **Fewer tabs.** The bottom bar is Home, Career, Route, Apply, Kit, About, Trials. Route has a
-switcher for Route / Visas & dates / Casual jobs / Van life, and Apply has one for Check an ad / How to say
+switcher for Route / Visas & dates / Places / Casual jobs / Van life, and Apply has one for Check an ad / How to say
 it (the Skills tab). Old links to `#jobs` and `#skills` still work.
 
 **His own corrections.** On the About Rob tab every job in the work history has an ✎ Edit button

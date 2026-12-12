@@ -1022,6 +1022,20 @@
   .vg-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; }
   .vg-links a, .bg-row a { color: var(--sky-ink); font-weight: 650; }
   .bg-row p { margin: 0 0 6px; font-size: 0.86rem; color: var(--ink-soft); }
+  .res-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .res-list li { display: flex; flex-direction: column; gap: 2px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 0.86rem; }
+  .res-list li:first-child { padding-top: 0; }
+  .res-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .res-list a { color: var(--sky-ink); font-weight: 650; }
+  .res-list span { color: var(--ink-soft); font-size: 0.82rem; }
+  .must-chip { display: inline-block; margin-left: 6px; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--coral-tint); color: var(--coral-ink); vertical-align: 1px; }
+  .place-what { font-size: 0.87rem; color: var(--ink-soft); margin: 0 0 10px; }
+  .place-facts { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .place-facts > div { background: var(--paper-sunk); border-radius: var(--radius-s); padding: 8px 12px; }
+  .place-facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px; }
+  .place-facts dd { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .place-facts .place-rob { background: var(--teal-tint); }
+  .place-facts .place-rob dt { color: var(--teal-ink); }
   .bg-row a { font-size: 0.82rem; }
 
   .cost-total { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1302,6 +1316,7 @@
       <section id="view-visas" class="view"></section>
       <section id="view-jobs" class="view"></section>
       <section id="view-van" class="view"></section>
+      <section id="view-places" class="view"></section>
       <section id="view-apply" class="view"></section>
       <section id="view-skills" class="view"></section>
       <section id="view-toolkit" class="view"></section>
@@ -1644,9 +1659,9 @@ const APPLICATION_STATUSES = [
 const JOB_SEARCH_PLATFORMS = {
   uk: { label: "UK — corporate & general", flag: "🇬🇧", items: ["LinkedIn Jobs", "Indeed UK", "Reed.co.uk", "Totaljobs", "CV-Library"] },
   ukAgencies: { label: "UK — recruitment agencies (project/procurement/ops/marketing)", flag: "🤝", items: ["Hays", "Reed Specialist Recruitment", "Michael Page", "Adecco", "Randstad"] },
-  australia: { label: "Australia", flag: "🇦🇺", items: ["Seek.com.au", "Indeed.com.au", "LinkedIn"] },
-  newzealand: { label: "New Zealand", flag: "🇳🇿", items: ["Seek.co.nz", "Trade Me Jobs", "LinkedIn"] },
-  canada: { label: "Canada", flag: "🇨🇦", items: ["Indeed.ca", "Job Bank Canada", "LinkedIn"] },
+  australia: { label: "Australia", flag: "🇦🇺", items: ["Seek.com.au", "Indeed.com.au", "LinkedIn", "Backpacker Job Board", "Workforce Australia", "Sidekicker", "Hays / Randstad / Adecco"] },
+  newzealand: { label: "New Zealand", flag: "🇳🇿", items: ["Seek.co.nz", "Trade Me Jobs", "LinkedIn", "Backpacker Board", "PickNZ", "Adventure Tourism Jobs"] },
+  canada: { label: "Canada", flag: "🇨🇦", items: ["Indeed.ca", "Job Bank Canada", "LinkedIn", "Craigslist", "Snow Season Central", "Moving2Canada"] },
 };
 
 /* A real, worked example — seeded into Saved applications only on a genuine
@@ -1685,6 +1700,13 @@ const GAP_SUGGESTIONS = [
   { keywords: ["rsa", "responsible service of alcohol"], label: "RSA (Australia)", advice: "Same-day online RSA courses run roughly AUD 25–40 — not free, but fast, and only needed once you're actually in Australia.", free: false },
   { keywords: ["dbs", "background check", "police check", "criminal record check"], label: "DBS / background check", advice: "Might have an old one, but treat it as unconfirmed and expired — a fresh DBS check is quick and cheap to arrange if a role asks for a current one.", free: false },
   { keywords: ["security licence", "crowd control"], label: "Security/crowd control licence", advice: "A state-specific security licence (needed for some AU event/crowd roles) is a paid, multi-day course — only worth it if a specific role requires it.", free: false },
+  { keywords: ["forklift", "lf licence", "lf ticket", "high risk work licence"], label: "Forklift licence", advice: "Not held yet. In Australia it's a government high-risk work licence (LF): a few days' training, a few hundred dollars. NZ and Canada use an operator certificate, often arranged by the employer. With the warehouse background, worth getting early.", free: false },
+  { keywords: ["white card", "construction induction", "site safe"], label: "Construction safety card", advice: "Not held yet. Australia's White Card is a one-day course, about AUD 60–120, valid nationally. NZ's equivalent is the one-day Site Safe passport.", free: false },
+  { keywords: ["traffic control", "traffic controller", "stop slow"], label: "Traffic control card", advice: "A state card in Australia, about two days' training. Traffic controllers are some of the best-paid casual workers there, and events use them too.", free: false },
+  { keywords: ["rcg", "responsible conduct of gambling"], label: "RCG (Australia)", advice: "Pubs with gaming machines in NSW and Victoria want it alongside the RSA. A short, cheap online course, done for the state you're in.", free: false },
+  { keywords: ["serving it right", "smart serve", "proserve"], label: "Canadian bar certificate", advice: "Each province has its own: Serving It Right (BC), ProServe (Alberta), Smart Serve (Ontario). All online, quick and cheap. Do the one for where you're working.", free: false },
+  { keywords: ["whmis"], label: "WHMIS (Canada)", advice: "Workplace hazardous materials training, asked for by many warehouse and event jobs in Canada. Online, short, and often provided free by the employer.", free: true },
+  { keywords: ["lcq", "duty manager", "manager's certificate"], label: "Duty manager (New Zealand)", advice: "Start with the LCQ course, then apply for a manager's certificate, which needs some NZ bar experience first. Realistic a few months into an NZ bar job.", free: false },
   { keywords: ["digital marketing", "social media manager", "seo", "google ads"], label: "Marketing / social media certification", advice: "Not a blocker given the real marketing experience already, but Google's free Digital Garage \"Fundamentals of Digital Marketing\" or HubSpot Academy's free courses are quick, recognised credentials worth adding.", free: true },
   { keywords: ["dante", "networked audio"], label: "Dante certification", advice: "Free, self-paced, and directly relevant to the live-events background — Audinate's own Dante Level 1 certification takes about an afternoon.", free: true },
   { keywords: ["degree", "bachelor", "university degree", "bachelor's"], label: "Degree requirement", advice: "Covered — BA in Business (Music Management), BIMM Brighton.", free: null, autoSatisfied: true },
@@ -1993,10 +2015,12 @@ const AUSTRALIA_EXT_PHASE = { country: "australia", title: "Australia — second
 const CONSOLIDATE_PHASE = { country: null, title: "Consolidate & decide", focus: "Use whatever time is left to either keep travelling on the strongest thread, or bring everything back into a real step up in the events/logistics/tourism career track.", careerLink: "The point to pick a lane from the widened Career Compass and start applying the whole Experience Log directly to it — see the section below on what that actually looks like.", monthsKey: "consolidate" };
 
 const CASUAL_JOBS = [
-  { icon: "🍹", title: "Bar & Hospitality Work", blurb: "The easiest way to fund travel almost anywhere — flexible hours, social, and tips.", fit: "Not a first-time job for you — you've led the bar on its own floor at Cheeky Clucker, regularly as supervisor and often fully solo including closing, for a year or more. Don't undersell that: aim straight for supervisor/duty-manager-track roles, not first-rung barback work.", howTo: "In Australia and NZ, walking in with a printed CV to bars in tourist/backpacker areas (Bondi, Surry Hills, Queenstown, Wanaka) still works and is often faster than applying online.", whereTo: "Australia: SEEK, Backpacker Job Board (backpackerjobboard.com.au), and the Sidekicker app — a gig-shift marketplace that's quick to onboard and a good way to start earning within days of landing. New Zealand: SEEK NZ, Backpacker Job Board NZ, BackpackerBoard.co.nz. Canada: Backpacker Job Board Canada, Job Bank Canada, plus direct walk-ins in Whistler/Vancouver/Toronto.", countries: ["australia", "newzealand", "canada"], visaAngle: "Standard casual work — counts toward general working-holiday hours, not 'specified work'.", certNote: "Australia: RSA certificate — same-day online courses exist for around AUD 25–40 (e.g. onlinersa.com.au, galaxytraining.com.au); some states want a short in-person top-up too, so check the state you land in. New Zealand: no personal certificate needed to pour drinks — only the LCQ (Licence Controller Qualification) if you later step up to running a shift as duty manager, which needs 6 months of NZ hospitality experience first — realistic given your bar background. Canada (BC/Whistler): Serving It Right certificate, ~CAD 40, valid 5 years, required for all servers and managers.", drivingHelps: false },
+  { icon: "🍹", title: "Bar & Hospitality Work", blurb: "The easiest way to fund travel almost anywhere — flexible hours, social, and tips.", fit: "Not a first-time job for you — you've led the bar on its own floor at Cheeky Clucker, regularly as supervisor and often fully solo including closing, for a year or more. Don't undersell that: aim straight for supervisor/duty-manager-track roles, not first-rung barback work.", howTo: "In Australia and NZ, walking in with a printed CV to bars in tourist/backpacker areas (Bondi, Surry Hills, Queenstown, Wanaka) still works and is often faster than applying online.", whereTo: "Australia: SEEK, Backpacker Job Board (backpackerjobboard.com.au), and the Sidekicker app — a gig-shift marketplace that's quick to onboard and a good way to start earning within days of landing. New Zealand: SEEK NZ, Backpacker Job Board NZ, BackpackerBoard.co.nz. Canada: Backpacker Job Board Canada, Job Bank Canada, plus direct walk-ins in Whistler/Vancouver/Toronto.", countries: ["australia", "newzealand", "canada"], visaAngle: "Standard casual work — counts toward general working-holiday hours, not 'specified work'.", certNote: "Australia: RSA certificate — same-day online courses exist for around AUD 25–40 (e.g. onlinersa.com.au, galaxytraining.com.au); some states want a short in-person top-up too, so check the state you land in. New Zealand: no personal certificate needed to pour drinks — only the LCQ (Licence Controller Qualification) if you later step up to running a shift as duty manager, which needs 6 months of NZ hospitality experience first — realistic given your bar background. Canada (BC/Whistler): Serving It Right certificate, ~CAD 40, valid 5 years, required for all servers and managers. Alberta (Banff, Calgary): ProServe. Ontario (Toronto): Smart Serve. Québec has no required course.", drivingHelps: false },
   { icon: "🧗", title: "Excursions & Tour Guiding", blurb: "Leading day trips, adventure activities or sightseeing tours — social, active, outdoors.", fit: "Directly feeds the Adventure Tourism Operations career path.", howTo: "Local tour operators, hostels and adventure companies hire seasonally. A first-aid certificate helps a lot, and a driving licence unlocks more roles (minibus/shuttle driving, remote-site guiding).", whereTo: "New Zealand (Queenstown especially): AJ Hackett Bungy NZ (bungy.co.nz/careers — pays above minimum wage for entry roles), Skyline Queenstown, and adventuretourismjobs.co.nz which lists roles across most NZ operators in one place. Also worth checking SEEK NZ's adventure jobs category directly. Australia/Canada: fewer dedicated boards — go direct to operator websites and Backpacker Job Board's events/promotions category.", countries: ["newzealand", "australia", "canada"], visaAngle: "Regional excursion work in Australia can sometimes count toward specified work — verify per role/region.", certNote: "", drivingHelps: true },
   { icon: "✈️", title: "Flight Attendant / Cabin Crew", blurb: "Travel built into the job, plus a genuine airline career on-ramp.", fit: "Matches the interest in flight attendant work — but check this one before counting on it, more than any other job on this list.", howTo: "Confirmed directly with Qantas: mainline cabin crew requires Australian/NZ permanent residency or (for UK applicants) the right to live and work in the UK — a standard working-holiday visa does not appear to qualify on its own. Budget/regional carriers (Jetstar, and Canadian carriers) may have different rules, but this needs confirming directly with each airline's recruitment page before it's treated as part of the plan.", whereTo: "Check current eligibility directly: careers.qantas.com, careers.jetstar.com, and each airline's own careers site — don't rely on general advice here, the rules are airline-specific and change. Worth also considering UK-based cabin crew roles (easyJet, Jet2, British Airways etc.) as a route into the industry before or after the travel years, since right-to-work isn't a barrier there.", countries: ["australia", "newzealand", "canada"], visaAngle: "Likely needs PR or a different visa status at the major carriers — treat this as \"worth investigating\", not a reliable part of the funding plan, until confirmed.", certNote: "", drivingHelps: false },
   { icon: "🎪", title: "Event & Festival Crew", blurb: "Bump-in/bump-out, stagehand, box office, bar or runner work at concerts and festivals.", fit: "Directly on-theme — builds on the live gigs you already booked and ran at university during your Music Management degree, plus the events work at Bespoke Events London, just abroad.", howTo: "Sign up with casual crewing agencies before you need the work, not after — most run an onboarding/registration step that's worth doing in your first week.", whereTo: "Australia: Sidekicker (fast app-based onboarding, good early-days income), Event-Crew Australia (eventcrew.au), Event Staff Australia, and ESA Group (theesagroup.com.au — runs casual recruiting over Zoom, worth registering with directly). New Zealand/Canada: fewer dedicated agencies — follow venues and festival promoters directly on socials for casual call-outs, and check Backpacker Job Board's local events category.", countries: ["australia", "newzealand", "canada"], visaAngle: "Great CV-builder for Live Events & Festival Production — keep a running list of every show worked.", certNote: "", drivingHelps: false },
+  { icon: "📦", title: "Warehouse & Logistics", blurb: "Picking, packing, dispatch, forklift and delivery driving: steady hours in every city on the route.", fit: "This is your current job. Coordinating deliveries in and out of a production warehouse at Bespoke Events London is exactly what logistics employers hire for, so pitch for coordinator or team-leader roles, not just picking shifts.", howTo: "Register with a couple of labour-hire agencies in your first week; they fill warehouse shifts at short notice. A forklift ticket roughly doubles the jobs you can take.", whereTo: "Australia: SEEK, Programmed and other labour-hire agencies, Backpacker Job Board. New Zealand: SEEK NZ, Trade Me Jobs, Backpacker Board (lists warehouse and packhouse work). Canada: Indeed.ca, Job Bank, Randstad and Adecco.", countries: ["australia", "newzealand", "canada"], visaAngle: "Ordinary work on every visa. Agency work counts like any other job.", certNote: "Australia: forklift high-risk work licence (LF). New Zealand: forklift operator certificate. Canada: WHMIS training, plus forklift certification (often given by the employer).", drivingHelps: true },
+  { icon: "🦺", title: "Labouring & Traffic Control", blurb: "Site labouring, event builds and traffic control: hard work, some of the best casual pay going.", fit: "Event bump-ins and get-outs are already your world. Big event builds and stadium shows use the same labour-hire crews, so it overlaps with event crew work.", howTo: "Get the safety ticket first (it's what agencies check before anything else), then register with labour-hire agencies. Early starts, so a place near the work matters.", whereTo: "Australia: labour-hire agencies on SEEK and Backpacker Job Board; traffic control companies hire straight after the course. New Zealand: labour-hire agencies and Backpacker Board. Canada: Indeed.ca and local agencies.", countries: ["australia", "newzealand", "canada"], visaAngle: "Ordinary work on every visa. In Australia, construction in regional areas also counts as specified work, though UK passports don't need it.", certNote: "Australia: White Card (one day) for any site; a state traffic control card (about two days) for traffic work. New Zealand: Site Safe passport. Canada: WHMIS, plus whatever the site asks for.", drivingHelps: true },
   { icon: "🎿", title: "Ski Resort & Adventure Tourism", blurb: "A full winter season working lift ops, hospitality or guiding at a ski town.", fit: "High energy, very social, and stacks hospitality + outdoor experience in one go.", howTo: "Resort hiring runs on fixed seasonal windows — missing one means waiting a full year, so timing the application matters more here than almost anywhere else on this list.", whereTo: "New Zealand (Queenstown/Wanaka): Cardrona & Treble Cone (cardrona-treblecone.com/employment) and NZSki/other resorts recruit general mountain roles roughly late March–April, instructor roles from February — apply directly on each resort's site, or browse SnowSeasonCentral / BackpackerBoard NZ's ski-season listings. Canada (Whistler/Banff/Jasper/Lake Louise): Whistler Blackcomb's own careers site, plus in-person hiring events (recent ones ran mid-June for the Nov/Dec start) bookable through the Backpacker Job Board Canada Job Hub — video interviews are common if you can't attend in person. Australia (Perisher etc.): apply directly via the resort's careers page.", countries: ["newzealand", "canada", "australia"], visaAngle: "Seasonal accommodation is often bundled with the job — budget-friendly for a working holiday.", certNote: "", drivingHelps: true },
   { icon: "🏕️", title: "Hostel & Work Exchange", blurb: "Reception, cleaning or bar work at a hostel in exchange for free accommodation.", fit: "Cheap way to stretch savings between paid seasonal jobs, fast way to meet other travellers.", howTo: "Work-exchange platforms, or just ask directly at hostels in smaller towns — this one's genuinely often first-come, first-served if you turn up in person and ask.", whereTo: "Backpacker-focused hostel chains with lots of NZ/AU locations (Nomads, Base, YHA) are a reliable place to start since they hire this way constantly. Work-exchange platforms like Workaway also list options across all three countries.", countries: ["australia", "newzealand", "canada"], visaAngle: "Useful as a bridge between seasons rather than a main income source.", certNote: "", drivingHelps: false },
   { icon: "🚢", title: "Cruise Ship Crew", blurb: "Hospitality, entertainment or events roles on cruise lines that circuit the Pacific.", fit: "Another genuine hospitality/events career thread, with contracts that fund travel between them.", howTo: "Apply directly to cruise lines or crew agencies; contracts are usually 4–8 months on.", whereTo: "Apply directly on cruise line career pages rather than third-party agencies where possible — fewer fees, clearer process.", countries: ["australia", "newzealand", "canada"], visaAngle: "Sits outside the standard working-holiday timeline — an alternative branch, not a filler.", certNote: "", drivingHelps: false },
@@ -2010,9 +2034,13 @@ const TOOLKIT_CHECKLIST_TEMPLATE = [
   { id: "visa-can", label: "Enter the Canada IEC pool & confirm invitation" },
   { id: "insurance", label: "Sort travel/health insurance for the full trip" },
   { id: "tax-p85", label: "Submit a P85 to HMRC when you actually leave, so UK tax residency (and any PAYE refund) is sorted properly" },
-  { id: "cert-rsa", label: "Get RSA / bar certifications sorted before arrival" },
+  { id: "cert-rsa", label: "Do the RSA for the Australian state you land in, in week one (NSW also needs a photo card from Service NSW)" },
   { id: "cert-firstaid", label: "Get a first-aid certificate (helps for guiding/excursion roles)" },
-  { id: "licence-intl", label: "Check whether the UK licence needs an international permit for each country" },
+  { id: "licence-intl", label: "Buy an International Driving Permit in the UK before Canada (Ontario asks for one after 3 months; it can't be bought there). Not needed for Australia or NZ" },
+  { id: "licence-expiry", label: "Check the expiry date on your driving licence photocard. If it runs out while you're away it can't be renewed from abroad, so renew it before you go" },
+  { id: "medicare", label: "Enrol in Medicare once you land in Australia (the UK agreement covers working holiday visas)" },
+  { id: "ca-insurance", label: "Buy Canada health insurance for the whole permit length before flying: the border can cut the permit to match it" },
+  { id: "super", label: "Claim your Australian super back (DASP) once you've left Australia" },
   { id: "cv", label: "Build a one-page CV suited to casual/hospitality applications" },
   { id: "cv-corporate", label: "Build a second CV suited to corporate applications (project/procurement/ops/marketing roles)" },
   { id: "linkedin", label: "Set up or update a LinkedIn profile that matches the CV" },
@@ -2580,6 +2608,7 @@ const TABS = [
   { key: "visas", label: "Visas & dates", icon: ICONS.flag, hidden: true, parent: "roadmap" },
   { key: "jobs", label: "Jobs", icon: ICONS.ticket, hidden: true, parent: "roadmap" },
   { key: "van", label: "Van life", icon: ICONS.car, hidden: true, parent: "roadmap" },
+  { key: "places", label: "Country guides", icon: ICONS.compass, hidden: true, parent: "roadmap" },
   { key: "apply", label: "Apply", icon: ICONS.send },
   { key: "skills", label: "Skills", icon: ICONS.quote, hidden: true, parent: "apply" },
   { key: "toolkit", label: "Kit", icon: ICONS.check },
@@ -2604,6 +2633,9 @@ const MENU = [
     ["van", "Van life"],
     ["van", "Which van fits", "Which van fits"],
     ["van", "Washing in a van", "Washing"],
+    ["places", "Country guides"],
+    ["places", "Work, rooms & groups", "Finding work"],
+    ["places", "Tickets & licences", "Tickets and licences"],
     ["roadmap", "Coming home", "The other side"],
   ] },
   { tab: "apply", kids: [
@@ -2954,6 +2986,7 @@ const BEFORE_YOU_GO = [
   { html: "<strong>Check your passport's expiry date.</strong> A Canadian work permit can't last longer than the passport, and New Zealand wants it valid 3 months past the visa. If it runs out partway through five years, renew it before you go.", link: { label: "Renew a UK passport", url: "https://www.gov.uk/renew-adult-passport" } },
   { html: "<strong>Get a UK police certificate</strong> when Canada (or a 24-month+ New Zealand stay) asks for one — ACRO issues it.", link: { label: "ACRO police certificates", url: "https://www.acro.police.uk/" } },
   { html: "<strong>Tell HMRC you're leaving</strong> with a P85, so your UK tax is settled properly (and any overpaid tax comes back).", link: { label: "P85: leaving the UK", url: "https://www.gov.uk/government/publications/income-tax-leaving-the-uk-getting-your-tax-right-p85" } },
+  { html: "<strong>Check your driving licence photocard's expiry date.</strong> It has to be renewed with a UK address, so if it runs out during the trip, renew it before you go. And for Canada, buy an International Driving Permit before you fly.", link: { label: "Renew a photocard licence", url: "https://www.gov.uk/renew-driving-licence" } },
   { html: "<strong>Think about voluntary National Insurance</strong> for the years away, so they still count toward your State Pension.", link: { label: "Voluntary NI contributions", url: "https://www.gov.uk/voluntary-national-insurance-contributions" } },
 ];
 
@@ -3053,7 +3086,7 @@ function renderVisas() {
    Skills inside Apply, reached from a switcher at the top of each — the
    old #jobs / #skills links still work. */
 const SUBNAV = [
-  [["roadmap", "🗺️ Route"], ["visas", "🛂 Visas & dates"], ["jobs", "🎟️ Casual jobs"], ["van", "🚐 Van life"]],
+  [["roadmap", "🗺️ Route"], ["visas", "🛂 Visas & dates"], ["places", "📍 Places"], ["jobs", "🎟️ Casual jobs"], ["van", "🚐 Van life"]],
   [["apply", "📨 Check an ad"], ["skills", "🗣️ How to say it"]],
 ];
 function subnav(key) {
@@ -3146,7 +3179,7 @@ function renderHome() {
       <p>Two things, side by side: the long-term career you haven't fully decided on yet, and the working-holiday run through ${esc(countryOrderPhrase())} you're excited about. They're built to feed each other, not compete.</p>
       <div class="hero-stats">
         <span class="hero-stat">✅ Kit ${kitPct}% ready</span>
-        <span class="hero-stat">🗺️ ${activeStatus === "current" ? "Now" : "Next"}: ${esc(activeLabel)} · ${fmtDate(activePhase.from)}</span>
+        <span class="hero-stat">🗺️ ${!profile.travelStartDate ? `First stop: ${esc(activeLabel)} · no start date yet` : `${activeStatus === "current" ? "Now" : "Next"}: ${esc(activeLabel)} · ${fmtDate(activePhase.from)}`}</span>
         ${apps.length ? `<span class="hero-stat">📨 ${apps.length} application${apps.length === 1 ? "" : "s"} saved</span>` : ""}
         ${log.length ? `<span class="hero-stat">📒 ${log.length} logged</span>` : ""}
         ${dueApps.length ? `<span class="hero-stat">⏰ ${dueApps.length} follow-up${dueApps.length === 1 ? "" : "s"} due</span>` : ""}
@@ -3186,6 +3219,8 @@ function renderHome() {
         <button class="nav-card acc-teal" data-goto="roadmap"><span class="tile">${ICONS.route}</span><strong>Travel Route</strong><span>5 years, visa-checked</span></button>
         <button class="nav-card acc-sky" data-goto="visas"><span class="tile">${ICONS.flag}</span><strong>Visas &amp; Dates</strong><span>Step by step, plus calendar alerts</span></button>
         <button class="nav-card acc-mustard" data-goto="jobs"><span class="tile">${ICONS.ticket}</span><strong>Casual Jobs</strong><span>What funds the trip</span></button>
+        <button class="nav-card acc-teal" data-goto="places"><span class="tile">${ICONS.compass}</span><strong>Country Guides</strong><span>Places, jobs, rooms, tickets</span></button>
+        <button class="nav-card acc-coral" data-goto="van"><span class="tile">${ICONS.car}</span><strong>Van Life</strong><span>A van that fits a tall man</span></button>
         <button class="nav-card acc-sky" data-goto="apply"><span class="tile">${ICONS.send}</span><strong>Apply</strong><span>${apps.length ? `${apps.length} application${apps.length === 1 ? "" : "s"} tracked` : "Match a job spec"}</span></button>
         <button class="nav-card acc-coral" data-goto="skills"><span class="tile">${ICONS.quote}</span><strong>Skills &amp; Stories</strong><span>How to word ${SKILL_STORIES.length} of them</span></button>
         <button class="nav-card acc-teal" data-goto="toolkit"><span class="tile">${ICONS.check}</span><strong>Prep Kit</strong><span>Checklist, log &amp; notes</span></button>
@@ -3476,6 +3511,7 @@ function renderRoadmap() {
           <p style="font-size:0.87rem; color:var(--ink-soft); margin:0;">Whistler and Banff are the obvious resort-season plays. Toronto is Canada's music-industry hub — labels, major venues and a live scene that dwarfs anywhere else on this route — and where Canadian airlines are based too, if the Aviation path is still on the table. A city stint here is worth more toward the long-term career than another season town.</p>
         </div>
       </div>
+      <p class="save-note" style="margin-top:12px;">Every place on the route, what's there, the jobs that suit travellers and where to stay: <a href="#places" data-goto-sub="places">Country guides</a>.</p>
       <div class="callout sky" style="margin-top:14px;">
         ${ICONS.linkedin}
         <div>
@@ -3664,7 +3700,7 @@ const BED_SIZES = [["Double", 188, 137], ["Queen", 203, 153], ["King", 203, 183]
 
 const VAN_LICENCE = [
   { flag: "🇬🇧", title: "What your UK licence covers",
-    html: "You passed your test after 1 January 1997, so your licence is <strong>category B: vehicles up to 3,500 kg</strong> (the maximum laden weight on the van's plate, not what it weighs empty). Abroad you can only drive what your own licence covers, so <strong>3,500 kg is your limit in both countries</strong>. That still covers nearly every van conversion, including every van on this page." },
+    html: "You passed your test after 1 January 1997, so your licence is <strong>category B: vehicles up to 3,500 kg</strong> (the maximum laden weight on the van's plate, not what it weighs empty). Abroad you can only drive what your own licence covers, so <strong>3,500 kg is your limit in both countries</strong>. That still covers nearly every van conversion, including every van on this page. No international permit is needed in Australia or NZ. Check the photocard's expiry date before you leave: it can't be renewed from abroad." },
   { flag: "🇳🇿", title: "New Zealand",
     html: "You can drive on your UK licence for a limited time from each arrival. That's normally 12 months; it's <strong>temporarily 18 months</strong> at the moment and due to go back to 12. Past that, swap it for an NZ licence. The UK is on NZ's exempt list, so it's paperwork, an eyesight check and a fee, no driving test.",
     links: [["Driving in NZ on an overseas licence (NZTA)", "https://nzta.govt.nz/driver-licences/new-residents-and-visitors/driving-on-nz-roads"], ["Converting a UK licence (NZTA)", "https://nzta.govt.nz/driver-licences/new-residents-and-visitors/converting-to-nz-driver-licence/converting-a-car-licence/converting-a-car-licence-from-an-exempt-country"]] },
@@ -3773,7 +3809,7 @@ function renderVan() {
     ${subnav("van")}
     <div class="eyebrow">${ICONS.car} Home on wheels</div>
     <h1 class="page-title">Van life</h1>
-    <p class="page-lede">A van to live in through Australia and New Zealand: which one fits someone tall, what your UK licence lets you drive, where to wash, and the rules on where you can sleep in it.</p>
+    <p class="page-lede">A van to live in through Australia and New Zealand: which one fits someone tall, what your UK licence lets you drive, where to wash, and the rules on where you can sleep in it. Where to take it is on <a href="#places" data-goto-sub="places">Country guides</a>.</p>
 
     <div class="callout teal" style="margin-bottom:22px;">
       ${ICONS.sparkle}
@@ -3843,6 +3879,419 @@ function renderVan() {
     saveProfile(profile);
     document.getElementById("van-fit").innerHTML = vanFitHtml();
   });
+}
+
+/* ===================================== COUNTRY GUIDES =====================================
+   One page per country, picked with the chips at the top: where to go and
+   what each place is actually like for someone working as they travel, then
+   the practical links for finding work, a room, people, the tickets and
+   licences jobs ask for, and the money/health/admin bits.
+
+   Names and links were checked in December 2026 (GUIDES_CHECKED). Anything
+   that moves often (wages, course prices) is given as a rough figure or left
+   out with a link to the official page instead. Places don't promise any
+   particular festival will run in a given year; they say what kind of work
+   a place has and when. */
+const GUIDES_CHECKED = "2026-12-12";
+
+const COUNTRY_GUIDES = {
+  australia: {
+    lede: "The biggest job market of the three and the easiest place to land. The cities are expensive; the regions are where money gets saved.",
+    places: [
+      { name: "Sydney (Bondi, Manly, the Inner West)", tag: "Easiest landing, biggest job market",
+        what: "Harbour, beaches and the busiest hospitality and events scene in the country. The Inner West (Newtown, Enmore, Marrickville) is where the live music is; Bondi and Manly are where the backpackers are. Big arenas, stadiums and a convention centre mean steady event work.",
+        jobs: "Bar and restaurant work, event crew through agencies, warehouse and labour hire in the west, office temping.",
+        when: "All year. Summer (Dec–Feb) is busiest. Big one-off events, like New Year's Eve and the Vivid light festival in winter, hire casual crew in the weeks before.",
+        stay: "The most expensive city in Australia. Hostel first, then a room in a share house. The Inner West is better value than the beaches.",
+        rob: "Staging, AV and production hire companies are your current world. Event-crew agencies here are the quickest way in." },
+      { name: "Melbourne", tag: "Live music capital",
+        what: "More live music venues than anywhere else in the country, a serious coffee and food culture, and a year-round events calendar: the Australian Open (January), the Grand Prix (March), the Melbourne Cup (November), plus festivals most weekends in summer. Weather changes by the hour.",
+        jobs: "Bar and venue work, barista (it pays to be good at coffee here), event and festival crew, warehouses in the west.",
+        when: "All year. Summer is festival season; winter is quieter but the venues keep going.",
+        stay: "Rooms are cheaper than in Sydney. Brunswick, Fitzroy, Northcote, Footscray and St Kilda are the usual spots. The Fairy Floss Real Estate Facebook group is the well-known one for share-house rooms.",
+        rob: "The strongest fit in Australia for artist management, promotions and label work. If the music career is the thread, base yourself here." },
+      { name: "Brisbane & the Gold Coast", tag: "Warm, growing, cheaper",
+        what: "Brisbane's Fortitude Valley is the live music district, and it hosts BIGSOUND every September, Australia's main music industry conference. The Gold Coast has surf beaches, nightlife and the big theme parks. Building for the 2032 Olympics means lots of construction work.",
+        jobs: "Hospitality, theme parks, event crew, construction labouring (with a White Card), warehouse.",
+        when: "Winter (June–August) is warm and dry. Summer is hot, humid and stormy.",
+        stay: "Cheaper than Sydney or Melbourne. Plenty of hostels in both.",
+        rob: "Go to BIGSOUND, even if it's just for the free daytime sessions and the gigs. It's a room full of people who book and manage bands." },
+      { name: "Byron Bay & the Northern Rivers", tag: "Surf, festivals, and a housing squeeze",
+        what: "A small surf town with a big reputation, plus the hinterland towns around it. Festival country, with a well-known festival site just up the road.",
+        jobs: "Bar, café and restaurant work in a tourist town; festival crew when something's on.",
+        when: "Summer and Easter are busiest.",
+        stay: "Very tight and expensive, and sleeping in a vehicle in town is banned. Better as a stop or a short season than a base.",
+        rob: "" },
+      { name: "Cairns, Port Douglas & the Great Barrier Reef", tag: "Reef trips and the tropics",
+        what: "The jumping-off point for the reef and the Daintree rainforest. Cairns is a backpacker town; Port Douglas is quieter and more upmarket.",
+        jobs: "Hospitality and crew on reef boats, tour sales, hostels and backpacker bars, resorts.",
+        when: "The dry season (May–October) is peak; hiring picks up from April. The wet (November–April) is hot and quiet, with cyclones and stingers in the sea.",
+        stay: "Hostels are cheap and plentiful. Some boat and resort jobs include a bed.",
+        rob: "" },
+      { name: "Airlie Beach & the Whitsundays", tag: "Sailing and island resorts",
+        what: "Sailing trips out to the Whitsunday islands and island resorts that need staff.",
+        jobs: "Island resorts hire hospitality staff with accommodation included, which is a good way to save. Crew and hosts on sailing trips.",
+        when: "Busiest June–October.",
+        stay: "Staff accommodation on the islands. Hostels in Airlie.",
+        rob: "" },
+      { name: "Perth, Fremantle & Western Australia", tag: "High wages, a long way from anywhere",
+        what: "Perth is relaxed and sunny; Fremantle has the pubs and the music. Beyond them, WA is the best road trip in the country: Margaret River's wineries in the south, the coral coast and Ningaloo up north.",
+        jobs: "Wages are some of the best in Australia. Hospitality, Rottnest Island in summer, warehouse and logistics, and hospitality or cleaning jobs at mine-site camps through agencies (long shifts, very good money).",
+        when: "Perth all year. The north is best from April to October.",
+        stay: "Rooms in Perth and Fremantle. A van makes sense for the rest of WA.",
+        rob: "" },
+      { name: "Adelaide & South Australia", tag: "Festival city",
+        what: "A smaller, cheaper city that hosts the Adelaide Fringe every February–March, one of the biggest arts festivals in the world, plus WOMADelaide in March. The Barossa and McLaren Vale wine regions are an hour away.",
+        jobs: "Fringe venues need front of house, bar staff, box office and technical crew. Grape harvest (vintage) and cellar door work, roughly February–April.",
+        when: "February–April is the time to be there.",
+        stay: "The cheapest of the big cities.",
+        rob: "The Fringe is a whole season of event work in six weeks. Apply to the venue hubs in the months before." },
+      { name: "Hobart & Tasmania", tag: "Wild, cold, and great by van",
+        what: "Mountains, empty beaches and some of the best hiking in the country. Hobart has MONA, the museum, and a food and drink scene out of proportion to its size.",
+        jobs: "Hospitality in Hobart, tourism, and fruit picking: cherries around December–January, apples around March–May.",
+        when: "Summer for the outdoors. Winter is cold.",
+        stay: "Hostels and rooms in Hobart. A van for the rest of the island.",
+        rob: "" },
+      { name: "The Red Centre & the Top End (Uluru, Darwin, Kakadu)", tag: "Remote work, real savings",
+        what: "Uluru, the desert, and up north, Darwin and the national parks.",
+        jobs: "The resort at Uluru hires hospitality staff with accommodation included. Tour and hospitality work in Darwin.",
+        when: "The dry season, roughly May–September. The wet is very hot and some roads close.",
+        stay: "Staff accommodation at remote resorts. Little else nearby, which is why people save so much.",
+        rob: "" },
+      { name: "The Snowy Mountains & Victorian Alps", tag: "Australia's ski season",
+        what: "Thredbo and Perisher in NSW; Falls Creek, Mt Hotham and Mt Buller in Victoria. Small ski fields but a big social season.",
+        jobs: "Lifts, ski hire, hospitality, hotels. Some jobs include accommodation, but it runs out fast.",
+        when: "The season runs about June–September. Hiring is mostly February–April.",
+        stay: "Staff housing if you're lucky; otherwise towns lower down like Jindabyne.",
+        rob: "Perisher, Falls Creek and Hotham are owned by the same company as Whistler. A season here is good to mention when you apply to Whistler." },
+    ],
+    work: [
+      { name: "SEEK", url: "https://www.seek.com.au", what: "The main job site for everything." },
+      { name: "Indeed Australia", url: "https://au.indeed.com", what: "Second biggest, good for casual work." },
+      { name: "Backpacker Job Board", url: "https://www.backpackerjobboard.com.au", what: "Jobs that welcome working holiday visas." },
+      { name: "Workforce Australia (Harvest Trail)", url: "https://www.workforceaustralia.gov.au", what: "The government's job site, including farm and harvest work." },
+      { name: "Sidekicker", url: "https://sidekicker.com", what: "App for hospitality and event shifts. Paid within days of landing." },
+      { name: "Airtasker", url: "https://www.airtasker.com", what: "Odd jobs: furniture building, removals, garden work. Good gap-filler." },
+      { name: "Event crew agencies", what: "ESA Group, Event-Crew Australia and Event Staff Australia. Register in your first week." },
+      { name: "Recruitment agencies", what: "Hays, Randstad and Adecco for office temping; Programmed and other labour-hire firms for warehouse and labouring." },
+    ],
+    stay: [
+      { name: "Hostelworld", url: "https://www.hostelworld.com", what: "Book the first week or two before you land." },
+      { name: "YHA Australia", url: "https://www.yha.com.au", what: "Clean, reliable hostels everywhere; membership gets a discount." },
+      { name: "Flatmates.com.au", url: "https://flatmates.com.au", what: "The main site for a room in a share house." },
+      { name: "Gumtree", url: "https://www.gumtree.com.au", what: "Rooms, plus furniture and vans." },
+      { name: "Facebook groups", what: "Search \"[city] flatmates\" or \"[suburb] share house\". Melbourne's Fairy Floss Real Estate is the best known." },
+      { name: "House-sitting", url: "https://www.aussiehousesitters.com.au", what: "Aussie House Sitters or TrustedHousesitters: free stays looking after someone's home and pets." },
+      { name: "Work for your bed", url: "https://www.workaway.info", what: "Workaway, or WWOOF on farms: a few hours' work a day for food and a room." },
+    ],
+    community: [
+      { name: "Reddit", what: "r/sydney, r/melbourne, r/brisbane, r/perth, r/adelaide and r/australia. Good for honest answers about suburbs, employers and rents." },
+      { name: "Facebook", what: "\"Poms in Oz\" and \"Poms in Sydney\" for Brits, plus \"[city] backpackers\" groups for jobs and lifts." },
+      { name: "Meetup and Bumble BFF", what: "For making friends once the hostel crowd moves on." },
+    ],
+    tickets: [
+      { name: "RSA (Responsible Service of Alcohol)", what: "Needed for any bar work. It's set by each state, so do it for the state you're in: online courses run roughly AUD 25–60. NSW also needs a photo competency card from Service NSW. Courses from most other states are accepted in NSW for 5 years.", must: true },
+      { name: "RCG (Responsible Conduct of Gambling)", what: "Pubs with pokie machines in NSW and Victoria want it alongside the RSA. Short and cheap; it puts you ahead of other applicants.", must: false },
+      { name: "White Card", what: "The national construction safety card. One day, about AUD 60–120. Needed on any building site and for some event builds. Opens up labouring, which pays well.", must: false },
+      { name: "Forklift licence (LF)", what: "A government high-risk work licence, a few days, a few hundred dollars. Your warehouse and delivery background plus this ticket gets warehouse jobs fast.", must: false },
+      { name: "Traffic control card", what: "Set by each state, about two days. Traffic controllers at roadworks and events are some of the best-paid casual workers in Australia.", must: false },
+      { name: "First aid (HLTAID011)", what: "One day, about AUD 100–150. Asked for by tour, guiding and event jobs.", must: false },
+      { name: "Working with Children Check", what: "Set by each state, and free or cheap for volunteers. Needed for jobs around children, like camps and some tours.", must: false },
+    ],
+    admin: [
+      { title: "Tax: 15% on your first AUD 45,000", html: "Working holiday makers pay 15% on the first AUD 45,000 earned in a tax year (July to June), but only if the employer is registered to pay you at the working holiday rate. Ask in week one. After 30 June each year, lodge a tax return through myGov.", link: ["Working holiday makers (ATO)", "https://www.ato.gov.au/whm"] },
+      { title: "Super: claim it back when you leave", html: "Employers pay superannuation (a pension) on top of your wages. You can claim it back after you leave Australia with a DASP claim, though most of it is taxed (65%), so you get about a third. Keep one super fund the whole time so it's not spread across five.", link: ["Claiming super when you leave (ATO)", "https://www.ato.gov.au/dasp"] },
+      { title: "Health: you can join Medicare", html: "UK citizens on a working holiday can enrol in Medicare after arriving, under the UK–Australia agreement. It covers public hospital care and makes GP visits cheaper. It doesn't cover ambulances, dental or optical, so keep travel insurance.", link: ["Visiting from the UK (Services Australia)", "https://www.servicesaustralia.gov.au/reciprocal-health-care-agreements-visiting-from-united-kingdom"] },
+      { title: "Pay and your rights", html: "Casual staff get a higher hourly rate, and most jobs pay more at weekends, evenings and public holidays. Backpackers get underpaid more than anyone, so check the minimum rate for the job with Fair Work's pay calculator.", link: ["Fair Work pay calculator", "https://calculate.fairwork.gov.au"] },
+      { title: "Bank and phone", html: "CommBank, ANZ, Westpac and NAB let you open an account online before you arrive and pick up the card when you land. For a phone, Telstra (or Boost, which uses Telstra's network) has by far the best coverage outside the cities. That matters in a van." },
+      { title: "Rental scams", html: "Never pay a bond or rent before seeing the room in person. A bond should be lodged with the state's bond authority, not kept by the landlord.", link: ["Scamwatch", "https://www.scamwatch.gov.au"] },
+    ],
+  },
+
+  newzealand: {
+    lede: "Smaller and more seasonal than Australia: work follows the ski season, summer tourism and the harvests. Housing in the tourist towns is the hardest part, so line it up before the job, or get a job that comes with a bed.",
+    places: [
+      { name: "Auckland", tag: "Biggest city, most jobs",
+        what: "A third of the country lives here. Harbours, volcanic hills, beaches on both coasts, and Waiheke Island's vineyards a ferry ride away. Most of NZ's big concerts and sport are here.",
+        jobs: "Hospitality, event crew, warehouse and logistics (lots of distribution centres), office temping through agencies, Waiheke vineyards and restaurants in summer.",
+        when: "All year.",
+        stay: "Expensive. Hostels in the centre, then a room through Trade Me or Facebook.",
+        rob: "" },
+      { name: "Wellington", tag: "The creative capital",
+        what: "Small, windy and lively. The capital, a film industry (Wētā Workshop and the studios), Cuba Street's bars and venues, and the best live music scene in the country for its size.",
+        jobs: "Hospitality, venues, film tours, and office temping in government departments, which often take people for a few months.",
+        when: "All year. Summer has the outdoor festivals.",
+        stay: "Rooms are easier to find than in Auckland. Facebook flatmate groups are busy here.",
+        rob: "The music industry is small enough here that you can actually meet promoters and venue bookers. Worth a city stint if the artist management path is still in play." },
+      { name: "Queenstown", tag: "Adventure capital, all year",
+        what: "Mountains, a lake, bungy jumps and jet boats. Ski fields at Coronet Peak and The Remarkables in winter, adventure tourism all summer, and a party town in between.",
+        jobs: "Bars, restaurants, hotels, ski fields, and adventure operators (bungy, jet boat, gondola, rafting, tour sales).",
+        when: "Two seasons: winter (June–October; ski fields hire around March–April) and summer (December–March).",
+        stay: "The hardest place in NZ to find a room. Book a hostel for your first weeks, look for jobs that come with staff accommodation, and check Roomies, the Facebook groups and the Lakes Weekly Bulletin's classifieds.",
+        rob: "" },
+      { name: "Wānaka & Cardrona", tag: "Queenstown's quieter neighbour",
+        what: "A lakeside town with Cardrona and Treble Cone ski fields nearby, and the Rhythm & Alps festival in the Cardrona Valley over New Year.",
+        jobs: "Ski fields (apply around March–April), hospitality, festival crew around New Year.",
+        when: "Winter for snow, summer for the lake and festival.",
+        stay: "Tight, like Queenstown. Ski fields sometimes help with staff housing.",
+        rob: "A New Year festival in the mountains is a good event to get on the crew list for." },
+      { name: "Christchurch & Canterbury", tag: "Affordable base for the South Island",
+        what: "A rebuilt, easy city with cheaper rents. Mt Hutt ski field is an hour and a half away, whale watching at Kaikōura, Akaroa on the peninsula.",
+        jobs: "Hospitality, warehouse, construction, Mt Hutt in winter.",
+        when: "All year.",
+        stay: "One of the easier cities for a room.",
+        rob: "" },
+      { name: "Nelson, Marlborough & Abel Tasman", tag: "Sunshine, vineyards and kayaks",
+        what: "The sunniest corner of NZ. Marlborough is wine country; Abel Tasman National Park is golden beaches and sea kayaking.",
+        jobs: "Grape harvest (vintage, roughly March–May) and winter pruning (June–August) in Marlborough; kayak guiding and hospitality in summer; packhouses around Nelson.",
+        when: "Summer for tourism, autumn for harvest, winter for pruning.",
+        stay: "Hostels, rooms in Nelson and Blenheim, some vineyard accommodation.",
+        rob: "" },
+      { name: "Hawke's Bay", tag: "Orchards and Art Deco",
+        what: "Napier's Art Deco streets, wineries and a huge fruit-growing region.",
+        jobs: "Apple picking and packing (roughly February–April), vineyards, hospitality.",
+        when: "Late summer and autumn.",
+        stay: "Cheaper than most of NZ. Some orchards offer accommodation.",
+        rob: "" },
+      { name: "Rotorua & Taupō", tag: "Geothermal and adventure",
+        what: "Hot pools, Māori cultural tourism, mountain biking, skydiving over Lake Taupō, and the Tongariro Alpine Crossing nearby.",
+        jobs: "Tourism and adventure operators, hospitality.",
+        when: "Summer is busiest.",
+        stay: "Hostels and holiday parks.",
+        rob: "" },
+      { name: "Bay of Islands & Northland", tag: "Subtropical summers",
+        what: "Islands, sailing and dolphins, and the most history in NZ at Waitangi.",
+        jobs: "Summer hospitality and boat tours in Paihia and Russell.",
+        when: "December–March. Quiet in winter.",
+        stay: "Hostels in Paihia.",
+        rob: "" },
+      { name: "The West Coast (Franz Josef & Fox)", tag: "Glaciers, rain, and staff housing",
+        what: "Glaciers, rainforest and wild beaches. Remote and very wet.",
+        jobs: "Heli-hike and tour companies, hotels and hospitality, often with staff accommodation.",
+        when: "Summer is busiest.",
+        stay: "Staff accommodation; not much else, which helps you save.",
+        rob: "" },
+    ],
+    work: [
+      { name: "SEEK NZ", url: "https://www.seek.co.nz", what: "The main job site." },
+      { name: "Trade Me Jobs", url: "https://www.trademe.co.nz/a/jobs", what: "NZ's own marketplace; lots of local and casual jobs." },
+      { name: "Backpacker Board", url: "https://www.backpackerboard.co.nz", what: "Warehouse, packing, vineyard and hospitality jobs for working holidays." },
+      { name: "PickNZ", url: "https://www.picknz.co.nz", what: "Fruit, vegetable and vineyard work, region by region." },
+      { name: "Seasonal work calendar (Work and Income)", url: "https://www.workandincome.govt.nz/work/find-jobs/where-to-look-for-jobs/seasonal-work-calendar.html", what: "What's being harvested where, month by month." },
+      { name: "Adventure Tourism Jobs", url: "https://www.adventuretourismjobs.co.nz", what: "Jobs at adventure operators all over NZ." },
+      { name: "Ski field careers pages", what: "NZSki (Coronet Peak, The Remarkables, Mt Hutt) and Cardrona & Treble Cone. Apply around March–April." },
+      { name: "Recruitment agencies", what: "Hays and Adecco for office temping; labour-hire agencies like AWF for warehouse and labouring." },
+    ],
+    stay: [
+      { name: "YHA New Zealand", url: "https://www.yha.co.nz", what: "Hostels in every town worth stopping in." },
+      { name: "Trade Me Property", url: "https://www.trademe.co.nz/a/property", what: "Has a \"flatmates wanted\" section, the main place for rooms." },
+      { name: "Facebook groups", what: "Search \"[town] flatmates\", \"[town] rentals\" or \"[town] accommodation\". In Queenstown and Wānaka these move fastest." },
+      { name: "Roomies", what: "A site for finding rooms and flatmates; the Queenstown council recommends it." },
+      { name: "Kiwi House Sitters", url: "https://www.kiwihousesitters.co.nz", what: "Free stays looking after homes and pets." },
+      { name: "DOC campsites and holiday parks", url: "https://www.doc.govt.nz/parks-and-recreation/places-to-stay/", what: "For the van: cheap conservation campsites, and holiday parks with showers and kitchens." },
+      { name: "Work for your bed", url: "https://www.workaway.info", what: "Workaway or WWOOF NZ." },
+    ],
+    community: [
+      { name: "Reddit", what: "r/newzealand, r/auckland, r/Wellington and r/chch." },
+      { name: "Facebook", what: "\"Brits in New Zealand\"-type groups, and town job and flatmate groups. In small towns, the Facebook group is often the job board." },
+      { name: "Local papers' classifieds", what: "In Queenstown, the Lakes Weekly Bulletin and Mountain Scene still carry rooms and jobs." },
+    ],
+    tickets: [
+      { name: "Bar work", what: "No personal certificate is needed to serve drinks. To run a shift as duty manager you need the LCQ course and then a manager's certificate, which asks for some NZ bar experience first.", must: false },
+      { name: "Site Safe passport", what: "A one-day construction safety course. Many building sites and some event builds want it.", must: false },
+      { name: "Forklift certificate", what: "An operator's certificate from a training provider. Your logistics background plus this gets warehouse jobs.", must: false },
+      { name: "First aid", what: "A one-day workplace first aid course from St John or Red Cross. Asked for by guiding and adventure jobs.", must: false },
+      { name: "Driving", what: "Your UK licence works for a limited time from each arrival (see Van life). No international permit needed.", must: false },
+    ],
+    admin: [
+      { title: "Tax: get an IRD number and the right tax code", html: "Apply for an IRD (tax) number once you've landed. Give every employer a tax code: \"M\" for your main job, a secondary code for any second job, or you'll be taxed at the highest rate. The tax year ends on 31 March.", link: ["Inland Revenue", "https://www.ird.govt.nz"] },
+      { title: "Health: ACC covers accidents", html: "ACC covers treatment for accidents for everyone in NZ, visitors included. It doesn't cover illness, so keep travel insurance. Stays over 12 months need a medical for the visa.", link: ["ACC", "https://www.acc.co.nz"] },
+      { title: "Pay and your rights", html: "Casual staff often get holiday pay added as an extra 8% on each payslip. Check minimum wage and rights with Employment New Zealand.", link: ["Employment New Zealand", "https://www.employment.govt.nz"] },
+      { title: "Bank and phone", html: "ANZ, ASB, BNZ, Kiwibank and Westpac. Some let you start opening an account before you arrive. For a phone, One NZ, Spark and 2degrees; Skinny is a cheaper option on Spark's network." },
+      { title: "Renting a room", html: "Bonds should be lodged with Tenancy Services. Never pay anything before seeing the place.", link: ["Tenancy Services", "https://www.tenancy.govt.nz"] },
+    ],
+  },
+
+  canada: {
+    lede: "Huge, cold in winter, and split between big cities and resort towns. Ski towns and the Rockies run on working holiday staff, and the cities have the industry jobs. Each province sets its own rules for bar work and driving.",
+    places: [
+      { name: "Vancouver", tag: "Big city between mountains and sea",
+        what: "Mountains behind, ocean in front, and the gateway to Whistler. Film and TV production, big arenas, and a summer of festivals. Rains a lot from October to April.",
+        jobs: "Hospitality (you need Serving It Right), event crew, warehouse, retail, film-set work when production is busy.",
+        when: "All year. Summer is best.",
+        stay: "One of the most expensive cities in North America. Hostels, then a room through Craigslist, Facebook Marketplace or Liv.rent. Watch for scams.",
+        rob: "" },
+      { name: "Whistler", tag: "The big one for ski seasons",
+        what: "One of the largest ski resorts in North America. Winter runs about late November to April; in summer it's mountain biking and festivals.",
+        jobs: "Lifts, ski and board hire, restaurants and bars, hotels. The big hotels and the resort itself offer staff housing.",
+        when: "Hiring for winter starts months ahead, with recruitment events around June and staff housing gone by autumn. Apply early.",
+        stay: "Get a job with staff housing. Renting privately is very hard and expensive; if you try, start in September or October.",
+        rob: "The resort is owned by the same company as Perisher, Falls Creek and Hotham in Australia, so an Aussie season counts here." },
+      { name: "Banff, Lake Louise & Canmore", tag: "The Rockies",
+        what: "Mountain towns in Banff National Park, with lakes, hiking and three ski areas. Canmore is just outside the park.",
+        jobs: "Big hotels, restaurants, ski areas and tour companies, many with staff housing. Bar work needs Alberta's ProServe.",
+        when: "Summer (June–September) is busiest; winter is ski season.",
+        stay: "Banff has a \"need to reside\" rule: you have to work in Banff to live in Banff. So get the job first, ideally with housing. Canmore is outside the park and has no such rule, but it's expensive.",
+        rob: "" },
+      { name: "Jasper", tag: "Smaller and wilder",
+        what: "A quieter Rockies town further north. A wildfire in 2024 destroyed part of the town, and housing is still very tight.",
+        jobs: "Hotels and tourism, usually with staff housing.",
+        when: "Summer.",
+        stay: "Only go with a job that includes housing.",
+        rob: "" },
+      { name: "Toronto", tag: "Canada's music industry hub",
+        what: "Canada's biggest city: the labels, the big promoters, major venues and arenas, a film festival every September, and Pride in June. Very cold winters.",
+        jobs: "Hospitality (Smart Serve needed), event crew, corporate temping, warehouse and logistics.",
+        when: "All year; summer is festival season.",
+        stay: "Expensive. Kijiji, Facebook Marketplace and Rentals.ca.",
+        rob: "The best place on the whole route for the music industry career. A city stint here counts more toward that than a third ski season." },
+      { name: "Montréal", tag: "Summer festival capital",
+        what: "French-speaking, cheaper than Toronto, and packed with summer festivals: the jazz festival, Osheaga, the Grand Prix. Leases traditionally start on 1 July.",
+        jobs: "Festival and event crew in summer, hospitality. French helps a lot in customer-facing jobs; English is fine in some bars and on event crews.",
+        when: "May–September.",
+        stay: "Cheaper rents. Kijiji and Facebook groups.",
+        rob: "A summer here is a run of big festivals back to back. Some basic French makes it much easier." },
+      { name: "Calgary", tag: "Stampede city, gateway to Banff",
+        what: "A practical, cheaper city 90 minutes from Banff. Hosts the Calgary Stampede every July, a ten-day rodeo and festival that hires thousands of casual staff.",
+        jobs: "Stampede casual work, hospitality, warehouse and logistics, office temping.",
+        when: "July for the Stampede; all year otherwise.",
+        stay: "Easier and cheaper than Vancouver or Toronto.",
+        rob: "" },
+      { name: "The Okanagan (Kelowna, Penticton)", tag: "BC's summer",
+        what: "Hot summers, lakes and wineries, then ski resorts like Big White and SilverStar in winter.",
+        jobs: "Summer hospitality, fruit picking (cherries around June–August), grape harvest (September–October), and ski resort jobs with staff housing in winter.",
+        when: "Summer and winter both work.",
+        stay: "Rooms in Kelowna; staff housing at the ski resorts.",
+        rob: "" },
+      { name: "Tofino & Vancouver Island", tag: "Surf and whales",
+        what: "Tofino is a small surf town on the island's wild west coast; Victoria, the island's capital, is a gentler city.",
+        jobs: "Summer hospitality, surf schools, whale-watching tours.",
+        when: "Summer.",
+        stay: "Tofino is tiny and housing is very tight, so only go with somewhere lined up.",
+        rob: "" },
+      { name: "Smaller ski towns (Revelstoke, Fernie, Sun Peaks, Big White)", tag: "Whistler without the crowds",
+        what: "Smaller resorts in BC with a strong local feel and deep snow.",
+        jobs: "The same ski-season jobs as Whistler, with less competition, and more of them come with staff housing.",
+        when: "Winter; hiring from late summer.",
+        stay: "Staff housing; cheaper rooms than Whistler.",
+        rob: "" },
+    ],
+    work: [
+      { name: "Job Bank", url: "https://www.jobbank.gc.ca", what: "The government's job site." },
+      { name: "Indeed Canada", url: "https://ca.indeed.com", what: "The biggest general job site." },
+      { name: "Craigslist", url: "https://vancouver.craigslist.org", what: "Still widely used for casual and hospitality jobs, especially in BC." },
+      { name: "Snow Season Central", url: "https://snowseasoncentral.com", what: "Ski resort jobs and staff housing guides." },
+      { name: "Resort and hotel careers pages", what: "Whistler Blackcomb, Fairmont, Pursuit (Banff and Jasper) and the ski areas all hire directly. Many offer staff housing." },
+      { name: "Recruitment agencies", what: "Randstad, Adecco and Hays for temping and warehouse work." },
+      { name: "Moving2Canada", url: "https://moving2canada.com", what: "Free guides for working holiday arrivals: jobs, housing, the first week." },
+    ],
+    stay: [
+      { name: "HI Canada hostels", url: "https://hihostels.ca", what: "Reliable hostels in the cities and the Rockies." },
+      { name: "Craigslist and Facebook Marketplace", what: "The main places for rooms in BC." },
+      { name: "Kijiji", url: "https://www.kijiji.ca", what: "The main classifieds site in Ontario and Québec." },
+      { name: "Liv.rent, PadMapper and Rentals.ca", url: "https://liv.rent", what: "Rental sites with fewer scams than open classifieds." },
+      { name: "Staff housing", what: "In Whistler, Banff and the ski towns, a job with staff housing is the realistic way to have somewhere to live." },
+      { name: "TrustedHousesitters", url: "https://www.trustedhousesitters.com", what: "Free stays looking after homes and pets." },
+    ],
+    community: [
+      { name: "Reddit", what: "r/vancouver, r/toronto, r/montreal, r/Calgary, r/whistler, r/Banff, and r/ImmigrationCanada for IEC questions." },
+      { name: "Facebook", what: "\"Brits in Canada\" and IEC working holiday groups, plus town housing and job groups." },
+      { name: "Paid support", what: "SWAP Working Holidays and similar organisations sell help with the first job and room. Optional; the free guides cover most of it." },
+    ],
+    tickets: [
+      { name: "Bar certificate (by province)", what: "BC: Serving It Right. Alberta: ProServe. Ontario: Smart Serve. All online and quick. Québec doesn't require one.", must: true },
+      { name: "Food safety (kitchens)", what: "BC: FoodSafe Level 1. Ontario: a food handler certificate.", must: false },
+      { name: "WHMIS", what: "Workplace hazardous materials training. Many warehouse, cleaning and event jobs ask for it; it's online and often free through the employer.", must: false },
+      { name: "First aid", what: "Standard First Aid from Red Cross or St John. Asked for by guiding, outdoor and some event jobs.", must: false },
+      { name: "International Driving Permit", what: "Ontario says visitors staying more than 3 months should carry one, and it has to be bought before you arrive. Get one in the UK before you fly (about £5.50).", must: true, link: ["International Driving Permit (GOV.UK)", "https://www.gov.uk/driving-abroad/international-driving-permit"] },
+    ],
+    admin: [
+      { title: "Driving: each province is different", html: "BC: if you move there, you have 90 days to switch to a BC licence. Alberta: new residents also have 90 days, and a UK licence swaps without a test. Ontario: 60 days after moving there. Whether a working holiday counts as \"moving there\" isn't spelled out, so ask the licensing office when you arrive.", link: ["ICBC: moving to BC from another country", "https://www.icbc.com/driver-licensing/moving-bc/moving-from-another-country"] },
+      { title: "Health insurance is a condition of the visa", html: "You need private health insurance for your whole stay. The border officer can shorten your permit to match your insurance, so buy cover for the full length before you fly. Some provinces also let work permit holders join the provincial health plan; check when you arrive." },
+      { title: "Tax", html: "Apply for your SIN straight away. File a tax return by 30 April after each year; working holiday makers often get money back.", link: ["Taxes for newcomers (canada.ca)", "https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/newcomers-canada-immigrants.html"] },
+      { title: "Bank and phone", html: "RBC, Scotiabank, TD and CIBC all have newcomer accounts. Phone plans are expensive; the budget brands (Public Mobile, Freedom, Fizz in Québec) are cheaper." },
+      { title: "Rental scams", html: "Very common in Vancouver and Toronto. Never send a deposit by e-transfer before seeing the place in person and meeting the landlord." },
+    ],
+  },
+};
+
+let guideCountry = null;
+function linkOrName(r) {
+  return r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>` : `<strong style="color:var(--ink);">${esc(r.name)}</strong>`;
+}
+function resourceList(list) {
+  return `<div class="card"><ul class="res-list">${list.map(r => `<li>${linkOrName(r)}<span>${esc(r.what)}</span></li>`).join("")}</ul></div>`;
+}
+function renderPlaces() {
+  const el = document.getElementById("view-places");
+  if (!el) return;
+  const order = profile.countryOrder || DEFAULT_PROFILE.countryOrder;
+  if (!guideCountry || !COUNTRY_GUIDES[guideCountry]) guideCountry = order[0] || "australia";
+  const g = COUNTRY_GUIDES[guideCountry];
+  const meta = COUNTRY_META[guideCountry];
+  el.innerHTML = `
+    ${subnav("places")}
+    <div class="eyebrow">${ICONS.compass} Where to go, and what's there</div>
+    <h1 class="page-title">Country guides</h1>
+    <p class="page-lede">Each country broken down by place: what it's like, the jobs that suit travellers there, when to go and where to stay. Then the sites, groups, tickets and admin you'll need.</p>
+
+    <div class="chip-row" role="tablist">
+      ${order.map(c => `<button class="chip ${c === guideCountry ? "active" : ""}" role="tab" aria-selected="${c === guideCountry}" data-guide-country="${c}">${COUNTRY_META[c].flag} ${COUNTRY_META[c].short}</button>`).join("")}
+    </div>
+    <p class="page-lede" style="margin-bottom:18px;">${esc(g.lede)}</p>
+
+    <section>
+      <div class="section-head"><h2>Places in ${esc(meta.short)}</h2></div>
+      <div class="stack">
+        ${g.places.map(p => `
+          <details class="card visa-guide place-card">
+            <summary>
+              <span class="vg-title"><strong>${esc(p.name)}</strong><span>${esc(p.tag)}</span></span>
+              ${ICONS.chevron}
+            </summary>
+            <p class="place-what">${esc(p.what)}</p>
+            <dl class="place-facts">
+              <div><dt>💼 Jobs for travellers</dt><dd>${esc(p.jobs)}</dd></div>
+              <div><dt>📅 When</dt><dd>${esc(p.when)}</dd></div>
+              <div><dt>🛏️ Staying</dt><dd>${esc(p.stay)}</dd></div>
+              ${p.rob ? `<div class="place-rob"><dt>🎧 For you</dt><dd>${esc(p.rob)}</dd></div>` : ""}
+            </dl>
+          </details>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Finding work</h2></div>
+      ${resourceList(g.work)}
+      <p class="save-note" style="margin-top:10px;">What each type of job involves and how it fits you is on <a href="#jobs" data-goto-sub="jobs">Casual jobs</a>.</p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Somewhere to stay</h2></div>
+      ${resourceList(g.stay)}
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Groups and communities</h2></div>
+      ${resourceList(g.community)}
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Tickets and licences for work</h2></div>
+      <div class="stack" style="gap:10px;">
+        ${g.tickets.map(t => `<div class="card bg-row"><p><strong style="color:var(--ink);">${esc(t.name)}</strong>${t.must ? ` <span class="must-chip">Get this one</span>` : ""}</p><p>${esc(t.what)}</p>${t.link ? `<a href="${t.link[1]}" target="_blank" rel="noopener">${esc(t.link[0])} ↗</a>` : ""}</div>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Money, health and admin</h2></div>
+      <div class="stack" style="gap:10px;">
+        ${g.admin.map(a => `<div class="card bg-row"><p><strong style="color:var(--ink);">${esc(a.title)}</strong></p><p>${a.html}</p>${a.link ? `<a href="${a.link[1]}" target="_blank" rel="noopener">${esc(a.link[0])} ↗</a>` : ""}</div>`).join("")}
+      </div>
+      <p class="save-note" style="margin-top:12px;">Checked ${fmtFullDate(new Date(GUIDES_CHECKED))}. Rough course prices and seasons are a guide, not a quote. Check the official links before paying for anything.</p>
+    </section>
+  `;
+  el.querySelectorAll("[data-guide-country]").forEach(b => b.addEventListener("click", () => { guideCountry = b.dataset.guideCountry; renderPlaces(); }));
 }
 
 /* ===================================== APPLY ===================================== */
@@ -5958,7 +6407,7 @@ function renderAll() {
   document.getElementById("strip-sub").textContent = `Hey ${profile.name} · career & travel plan`;
   const apName = document.getElementById("apName");
   if (apName && document.activeElement !== apName) apName.value = profile.name;
-  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderVan(); renderApply(); renderSkills(); renderToolkit(); renderVisas(); renderJourney(); renderProfile();
+  renderHome(); renderCareer(); renderRoadmap(); renderJobs(); renderVan(); renderPlaces(); renderApply(); renderSkills(); renderToolkit(); renderVisas(); renderJourney(); renderProfile();
 }
 renderNav();
 renderAll();
