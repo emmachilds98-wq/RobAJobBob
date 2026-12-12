@@ -114,14 +114,6 @@
   .topbtn:hover { border-color: var(--coral); color: var(--coral-ink); }
   .topbtn.refresh { border-color: var(--mustard); color: var(--mustard-ink); background: var(--mustard-tint); }
   .topbtn.refresh[hidden] { display: none; }
-  .avatar {
-    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-    background: var(--coral-tint); color: var(--coral-ink);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
-    overflow: hidden; border: 1.5px solid var(--line);
-  }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
   /* ---------------- layout ---------------- */
   main { padding: 20px 18px 40px; }
@@ -531,7 +523,6 @@
   .brand-sub::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); flex: none; }
   .topbtn { transition: transform .15s ease, border-color .15s ease, color .15s ease; }
   .topbtn:active { transform: scale(0.92); }
-  .avatar { background: linear-gradient(150deg, var(--mustard-tint), var(--coral-tint)); box-shadow: 0 0 0 1px var(--line), var(--shadow-sm); border: 2px solid var(--paper-raised); }
 
   /* ---------- headings ---------- */
   .page-title { font-size: clamp(1.8rem, 7.5vw, 2.15rem); line-height: 1.06; font-variation-settings: "opsz" 132; font-weight: 700; letter-spacing: -0.022em; margin: 12px 0 10px; }
@@ -819,7 +810,7 @@
   :root[data-hc="1"] .btn.ghost { background: var(--paper-raised); }
   :root[data-hc="1"] .btn { background-image: none; background-color: var(--coral); }
   :root[data-hc="1"] .chip.active { background: var(--ink); }
-  :root[data-hc="1"] .path-badge, :root[data-hc="1"] .tag-icon, :root[data-hc="1"] .avatar { background: var(--paper-sunk); transform: none; }
+  :root[data-hc="1"] .path-badge, :root[data-hc="1"] .tag-icon { background: var(--paper-sunk); transform: none; }
   :root[data-hc="1"] .nav-card .tile { transform: none; }
   :root[data-hc="1"] .topstrip { -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root[data-hc="1"] .topstrip::before { opacity: 1; }
@@ -1022,6 +1013,19 @@
   .vg-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; }
   .vg-links a, .bg-row a { color: var(--sky-ink); font-weight: 650; }
   .bg-row p { margin: 0 0 6px; font-size: 0.86rem; color: var(--ink-soft); }
+  .van-tall { font-size: 0.8rem; font-weight: 650; color: var(--sky-ink); margin: 2px 0 4px; }
+  .van-plan { display: block; width: 100%; max-width: 440px; height: auto; font-family: inherit; }
+  .van-plan .vp-body { fill: var(--paper-sunk); stroke: var(--ink-faint); stroke-width: 2; }
+  .van-plan .vp-cab { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 5; }
+  .van-plan rect { stroke-width: 1.5; }
+  .van-plan text { font-size: 19px; font-weight: 650; fill: var(--ink); }
+  .van-plan .vp-label { font-size: 19px; font-weight: 500; fill: var(--ink-faint); }
+  .van-plan .vp-small { font-size: 16px; }
+  .van-plan .vp-bed rect { fill: var(--coral-tint); stroke: var(--coral); }
+  .van-plan .vp-infill rect { fill: var(--coral-tint); stroke: var(--coral); stroke-dasharray: 4 3; opacity: 0.7; }
+  .van-plan .vp-kit rect { fill: var(--sky-tint); stroke: var(--sky); }
+  .van-plan .vp-seat rect, .van-plan .vp-store rect { fill: var(--paper-raised); stroke: var(--ink-faint); }
+  .van-plan .vp-wet rect { fill: var(--teal-tint); stroke: var(--teal); }
   .res-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .res-list li { display: flex; flex-direction: column; gap: 2px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 0.86rem; }
   .res-list li:first-child { padding-top: 0; }
@@ -1148,6 +1152,38 @@
   .mn-drawer-head strong { font-family: var(--font-display); font-size: 1.1rem; }
   .mn-drawer-head small { display: block; font-size: 0.7rem; color: var(--ink-faint); letter-spacing: 0.06em; text-transform: uppercase; }
   @media (min-width: 560px) { .mn-overlay, .mn-drawer { position: absolute; } }
+
+  /* ---------------- search (the magnifying glass) ---------------- */
+  .sr-overlay { position: fixed; inset: 0; z-index: 72; background: rgba(4,5,12,0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .sr-overlay.open { opacity: 1; pointer-events: auto; }
+  .sr-panel {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 73; max-height: 86%; display: flex; flex-direction: column;
+    background: var(--paper-raised); border-bottom: 1px solid var(--line); border-radius: 0 0 22px 22px; box-shadow: 0 20px 60px -20px rgba(0,0,0,0.7);
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 14px;
+    transform: translateY(-104%); visibility: hidden; transition: transform .28s cubic-bezier(.2,.85,.2,1), visibility 0s linear .28s;
+  }
+  .sr-panel.open { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2,.85,.2,1); }
+  .sr-bar { display: flex; align-items: center; gap: 10px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 4px 4px 14px; }
+  .sr-bar:focus-within { border-color: var(--coral); }
+  .sr-bar > .icon { width: 18px; height: 18px; color: var(--ink-faint); flex: none; }
+  .sr-bar input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; padding: 8px 0; outline: none; }
+  .sr-bar input::-webkit-search-cancel-button { display: none; }
+  .sr-results { overflow-y: auto; overscroll-behavior: contain; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .sr-hint, .sr-count { font-size: 0.82rem; color: var(--ink-faint); margin: 6px 4px; }
+  .sr-suggest { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 2px 6px; }
+  .sr-hit { text-align: left; display: flex; flex-direction: column; gap: 2px; width: 100%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: var(--radius-m); padding: 10px 12px; cursor: pointer; font: inherit; }
+  .sr-hit:hover, .sr-hit:focus-visible { border-color: var(--coral); outline: none; }
+  .sr-where { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--coral-ink); }
+  .sr-hit strong { font-size: 0.92rem; }
+  .sr-snip { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.45; }
+  .sr-snip mark, .sr-hit mark { background: var(--mustard-tint); color: var(--ink); border-radius: 3px; padding: 0 1px; }
+  .sr-flash { animation: srflash 2.2s ease; }
+  @keyframes srflash { 0%, 60% { box-shadow: 0 0 0 3px var(--coral); } 100% { box-shadow: 0 0 0 0 transparent; } }
+  @media (prefers-reduced-motion: reduce) { .sr-panel, .sr-overlay { transition: none; } .sr-flash { animation: none; outline: 3px solid var(--coral); } }
+  @media (min-width: 560px) { .sr-overlay, .sr-panel { position: absolute; } }
+  [data-layout="web"] .sr-overlay { position: fixed; }
+  [data-layout="web"] .sr-panel { position: fixed; top: 76px; left: 50%; right: auto; width: min(680px, 92vw); max-height: 76vh; border: 1px solid var(--line); border-radius: 20px; transform: translate(-50%, -12px); opacity: 0; transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
+  [data-layout="web"] .sr-panel.open { transform: translate(-50%, 0); opacity: 1; transition: opacity .18s ease, transform .18s ease; }
   [data-layout="web"] .mn-overlay, [data-layout="web"] .mn-drawer { display: none; }
 
   /* ===================== THE ROB TAPES: the telly, the VCR, the tug of war, the reel ===================== */
@@ -1295,7 +1331,9 @@
         </div>
       </div>
       <button class="topbtn refresh" id="updateBtn" type="button" hidden aria-label="An update is ready — tap to refresh">↻</button>
-      <div class="avatar" id="avatar-chip">R</div>
+      <button class="topbtn" id="searchBtn" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="srPanel" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
       <button class="topbtn" id="manualUpdateBtn" type="button" aria-label="Check for the latest update">
         <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M3 12a9 9 0 0 1 15.3-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.36L3 16"/><path d="M3 21v-5h5"/></svg>
       </button>
@@ -1327,6 +1365,15 @@
   </div>
 </div>
 
+  <div class="sr-overlay" id="srOverlay"></div>
+  <div class="sr-panel" id="srPanel" role="dialog" aria-label="Search" aria-hidden="true">
+    <div class="sr-bar">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="srInput" placeholder="Search everything…" autocomplete="off" enterkeyhint="search" aria-label="Search everything" />
+      <button class="topbtn" id="srClose" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="sr-results" id="srResults" aria-live="polite"></div>
+  </div>
   <div class="mn-overlay" id="mnOverlay"></div>
   <nav class="mn-drawer" id="mnDrawer" aria-label="Menu" aria-hidden="true">
     <div class="mn-drawer-head">
@@ -1453,7 +1500,6 @@ const DEFAULT_PROFILE = {
   travelStartDate: "",
   countryOrder: ["australia", "newzealand", "canada"],
   birthYear: 1994,
-  heightCm: 0,
 };
 /* ===================================== THE CURRENT EMPLOYER =====================================
    Researched from public sources rather than assumed, because knowing what the
@@ -2631,8 +2677,12 @@ const MENU = [
     ["visas", "What it costs", "Roughly what it costs"],
     ["jobs", "Casual jobs"],
     ["van", "Van life"],
-    ["van", "Which van fits", "Which van fits"],
-    ["van", "Washing in a van", "Washing"],
+    ["van", "Vans that fit you", "Vans that fit you"],
+    ["van", "Layouts", "Layouts that work"],
+    ["van", "Power, water & kit", "Kitting it out"],
+    ["van", "Internet in the van", "Internet in the van"],
+    ["van", "Licence & paperwork", "Keeping it legal"],
+    ["van", "Washing", "Washing"],
     ["places", "Country guides"],
     ["places", "Work, rooms & groups", "Finding work"],
     ["places", "Tickets & licences", "Tickets and licences"],
@@ -3669,216 +3719,202 @@ function renderJobs() {
 }
 
 /* ===================================== VAN LIFE =====================================
-   Living out of a van in Australia and New Zealand. Built around the two
-   things that are specific to Rob: he's very tall, so most "backpacker vans"
-   are the wrong van, and he's driving on a UK car licence, which decides how
-   heavy a van he can take. Everything that changes (licence time limits, the
-   NZ self-contained rules) carries its official link and the date it was
-   checked, same convention as FACTS_LAST_VERIFIED. */
+   Living out of a van in Australia and New Zealand, written for Rob: about
+   6ft 3 (191 cm), driving on a UK car licence, and wanting a proper double
+   bed rather than a single. Kept to what's specific or easy to get wrong;
+   he knows how to drive a van and what a fridge is.
+
+   Anything that changes (licence time limits, the NZ self-contained rules,
+   electrical and gas certificates) carries its official link and the date it
+   was checked, same convention as FACTS_LAST_VERIFIED. */
 const VAN_FACTS_CHECKED = "2026-12-12";
 
-/* Rough INSIDE measurements in cm, from the makers' load-space figures, for
-   the roof heights you actually see on conversions. Width is wall to wall
-   at bed height (above the wheel arches). "About" figures: enough to rule a
-   van in or out, then measure the real one with a tape. */
-const VAN_TYPES = [
-  { name: "Mercedes Sprinter", roofs: [["high roof", 194], ["super-high roof", 214]], width: 178,
-    note: "The tall person's default. Comfortable cab, rear-wheel drive, lots of rental and conversion firms use it. Some are plated over 3,500 kg: check the plate." },
-  { name: "Ford Transit (the big one)", roofs: [["H2 roof", 189], ["H3 roof", 203]], width: 178,
-    note: "Common in both countries, cheaper to fix than a Sprinter, good driving position. Only the H3 lets most tall people stand straight." },
-  { name: "VW Crafter / MAN TGE", roofs: [["high roof", 196], ["super-high roof", 219]], width: 183,
-    note: "The tallest inside of the lot, and a big cab. Newer, so dearer second-hand." },
-  { name: "Fiat Ducato (and Peugeot Boxer, Citroën Relay)", roofs: [["H2 roof", 193], ["H3 roof", 217]], width: 187,
-    note: "The widest inside, which is why so many motorhomes are built on it. Front-wheel drive: fine on tarmac, poor on sand and wet grass." },
-  { name: "Toyota HiAce", roofs: [["standard roof", 134], ["high roof", 164], ["pop-top, roof up", 205]], width: 176,
-    note: "The classic backpacker van, cheap and nearly unbreakable. Too low to stand in unless it has a pop-top, and in older ones the driver sits over the front wheels with little legroom. Sit in the driver's seat before anything else." },
+/* The vans worth looking at. `tall` is the honest answer for someone 6ft 3. */
+const VAN_MAKES = [
+  { name: "Mercedes Sprinter", tall: "High roof ~1.94 m inside: just about. Super-high ~2.14 m: easily.", note: "The default for a reason: comfortable to drive, rear-wheel drive, loads of conversions and parts. Some are plated over 3,500 kg; check." , pick: true },
+  { name: "VW Crafter / MAN TGE", tall: "High roof ~1.96 m, super-high ~2.19 m.", note: "The roomiest inside and a big cab. Newer, so dearer.", pick: true },
+  { name: "Ford Transit (the large one)", tall: "H3 roof ~2.03 m. Avoid the H2 (~1.89 m).", note: "Cheaper to buy and fix than a Sprinter, easy to drive. Very common in both countries.", pick: true },
+  { name: "Fiat Ducato (Peugeot Boxer, Citroën Relay)", tall: "H2 ~1.93 m, H3 ~2.17 m.", note: "The widest inside, which is why most factory motorhomes are built on it. Front-wheel drive, so not for sand or wet grass.", pick: true },
+  { name: "Renault Master / Nissan Interstar", tall: "High roof ~1.9–2.0 m.", note: "Often cheaper than the big names for the same size. Fewer conversions about." },
+  { name: "LDV Deliver 9", tall: "High-roof versions get close to standing height.", note: "A Chinese van that's popular and cheap in Australia and NZ. Good value new; resale is weaker." },
+  { name: "Toyota HiAce", tall: "Standard ~1.34 m, high roof ~1.64 m. Only with a pop-top roof.", note: "Near-unbreakable and easy to sell on, which is why every backpacker has one. Too low for you without a pop-top, and older ones are cramped in the driver's seat." },
+  { name: "Hyundai Staria Load / iLoad, VW Transporter", tall: "Pop-top only.", note: "Mid-size vans. Nice to drive, but too small to live in at your height without a pop-top." },
+  { name: "Toyota Coaster / Mitsubishi Rosa (bus conversions)", tall: "Plenty of headroom.", note: "Popular \"bus life\" builds in NZ, but they're usually over 3,500 kg, so your licence doesn't cover them. Look, don't buy." },
 ];
 
-/* Standard mattress lengths as they're sold in Australia and NZ: the word in
-   the listing tells you the length before you've seen the van. */
-const BED_SIZES = [["Double", 188, 137], ["Queen", 203, 153], ["King", 203, 183]];
+/* Factory-built campervans, if he'd rather buy one finished than a DIY build. */
+const VAN_READY = [
+  { name: "Ex-rental vans", what: "Britz, Maui, Apollo, Jucy and Spaceships sell off their older fleet. Serviced on schedule, and in NZ usually already certified self-contained. The safest second-hand buy." },
+  { name: "Trakka (Australia)", what: "Premium conversions on Sprinter and Crafter, many with lengthways beds." },
+  { name: "Jayco, Sunliner, Avida (Australia)", what: "Factory motorhomes, mostly on Ducato or Transit. Check the bed length; many are built for shorter people." },
+  { name: "Self-builds", what: "The cheapest way to get exactly the layout you want. Buy one that's already certified (NZ) or that has the electrical and gas paperwork (both). See below." },
+];
 
-const VAN_LICENCE = [
-  { flag: "🇬🇧", title: "What your UK licence covers",
-    html: "You passed your test after 1 January 1997, so your licence is <strong>category B: vehicles up to 3,500 kg</strong> (the maximum laden weight on the van's plate, not what it weighs empty). Abroad you can only drive what your own licence covers, so <strong>3,500 kg is your limit in both countries</strong>. That still covers nearly every van conversion, including every van on this page. No international permit is needed in Australia or NZ. Check the photocard's expiry date before you leave: it can't be renewed from abroad." },
+/* Three layouts that work at 6ft 3. Drawn top-down, cab on the left, in
+   rough centimetres for a long-wheelbase high-roof van (about 4.3 m of
+   living space, 1.78 m wide). Labels split on "|" into two lines. The
+   sliding door is on the left of the van, the kerb side in AU and NZ. */
+const VAN_PLANS = [
+  { title: "Fixed double at the back, lengthways", fit: "The simplest good layout. The bed stays made with storage under it, the kitchen runs down one side and the seats sit by the sliding door.",
+    zones: [["bed", 340, 10, 200, 135, "Double|2 m long"], ["kit", 120, 10, 210, 62, "Kitchen + fridge"], ["seat", 120, 128, 140, 58, "Seats"], ["store", 340, 150, 200, 38, "Storage"]] },
+  { title: "Two long benches that turn into one big bed", fit: "Two sofas facing each other in the day, slid together at night into a bed wider than a double. Each bench is long enough to sleep on.",
+    zones: [["bed", 330, 10, 210, 60, "Bench, 2.1 m"], ["infill", 330, 74, 210, 50, "Slats at night"], ["bed", 330, 128, 210, 60, "Bench, 2.1 m"], ["kit", 120, 10, 200, 62, "Kitchen + fridge"]] },
+  { title: "Double plus a washroom (for NZ self-contained)", fit: "Gives up some living space for a small room with a fixed toilet and shower, which is what NZ certification needs.",
+    zones: [["bed", 340, 10, 200, 135, "Double|2 m long"], ["wet", 240, 10, 94, 100, "Loo +|shower"], ["kit", 120, 10, 114, 62, "Kitchen"], ["seat", 120, 128, 120, 58, "Seats"], ["store", 340, 150, 200, 38, "Storage"]] },
+];
+
+function vanPlanSvg(plan) {
+  const zone = ([kind, x, y, w, h, label]) => {
+    const lines = label.split("|");
+    const cy = y + h / 2 - (lines.length - 1) * 11;
+    return `<g class="vp-${kind}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x + w / 2}" y="${cy}" dominant-baseline="middle" text-anchor="middle">${lines.map((l, i) => `<tspan x="${x + w / 2}" dy="${i ? 22 : 0}">${esc(l)}</tspan>`).join("")}</text></g>`;
+  };
+  return `<svg class="van-plan" viewBox="0 0 560 222" role="img" aria-label="Floor plan: ${esc(plan.title)}">
+    <path class="vp-body" d="M40 4 H546 a8 8 0 0 1 8 8 V186 a8 8 0 0 1 -8 8 H40 C 18 194 4 178 4 158 V40 C 4 20 18 4 40 4 Z"/>
+    <path class="vp-cab" d="M108 8 V190"/>
+    <text class="vp-label" x="56" y="99" dominant-baseline="middle" text-anchor="middle">Cab</text>
+    <text class="vp-label vp-small" x="190" y="216" text-anchor="middle">▲ sliding door side</text>
+    ${plan.zones.map(zone).join("")}
+  </svg>`;
+}
+
+/* Fitting it out: what each system needs, kept to one line where possible. */
+const VAN_FITOUT = [
+  { emoji: "🔋", title: "Power",
+    html: "A <strong>lithium leisure battery</strong> (100–200 Ah) that runs the fridge, lights, fan and charging. It charges three ways: from the engine while you drive (a <strong>DC-DC charger</strong>), from <strong>solar panels</strong> on the roof (200–400 W is plenty for one person), and from campsite power when you plug in. A small <strong>inverter</strong> runs a laptop. Victron, Renogy, Enerdrive (Australian) and Redarc (Australian) are the brands you'll see." },
+  { emoji: "🧊", title: "Fridge", html: "A 12 V compressor fridge, not a cool box. Dometic, Engel and Bushman are the usual ones. It's the biggest thing on your battery." },
+  { emoji: "🔥", title: "Cooking and heat",
+    html: "Gas (LPG) hob, or an induction hob if the battery's big enough. A <strong>diesel heater</strong> runs off the van's fuel tank and makes NZ winters bearable. A <strong>roof fan</strong> (Maxxfan or Fiamma) makes Australian summers bearable." },
+  { emoji: "💧", title: "Water", html: "A fresh water tank (60–100 L) with a 12 V pump, a grey water tank under the van for the sink, and a filter if you'll fill up from campsite taps." },
+  { emoji: "🛏️", title: "The bed", html: "Double width (about 1.35–1.4 m), and at 6ft 3 you want it <strong>about 2 m long</strong>. A standard double mattress is only 1.88 m, so on a build, have the base and mattress made to length, or check before buying a finished one. Insulation and blackout blinds matter as much as the mattress." },
+  { emoji: "🔒", title: "Security", html: "A lockable box bolted inside for passport, laptop and cash, and a cheap GPS tracker. Vans with a backpacker look get broken into at trailheads." },
+];
+
+const VAN_WIFI = [
+  { title: "Your phone's hotspot", html: "The simplest start, and enough for most people. In Australia, <strong>Telstra</strong> (or Boost, which uses Telstra's network) has by far the best coverage outside the cities. In NZ, One NZ and Spark cover the most." },
+  { title: "A 4G/5G router with a roof aerial", html: "A router with its own SIM, mounted in the van with an aerial on the roof, gets signal where a phone in your pocket won't and keeps your phone free. Teltonika and Netgear are common. In Australia, plug-in <strong>signal boosters are illegal</strong>; a roof aerial into a router is fine, and the only legal \"booster\" is a carrier-approved one like Cel-Fi." },
+  { title: "Starlink", html: "Satellite internet that works almost anywhere with a clear view of the sky: the outback, the NZ West Coast, remote DOC campsites. The <strong>Starlink Mini</strong> is small and runs from the van's 12 V system. The roaming plans are monthly and can be paused. Only worth it if you'll work online or spend weeks off-grid." },
+];
+
+/* The legal side: the licence, then what the van itself needs. */
+const VAN_LEGAL = [
+  { flag: "🪪", title: "Your licence: 3,500 kg, and no international permit",
+    html: "You passed after 1997, so your UK licence is <strong>category B: up to 3,500 kg</strong> (the weight on the van's plate, not its empty weight). That's your limit in both countries, and it covers every van above except the buses. No international permit is needed in Australia or NZ. Check your photocard's expiry date before you leave: it can't be renewed from abroad." },
   { flag: "🇳🇿", title: "New Zealand",
-    html: "You can drive on your UK licence for a limited time from each arrival. That's normally 12 months; it's <strong>temporarily 18 months</strong> at the moment and due to go back to 12. Past that, swap it for an NZ licence. The UK is on NZ's exempt list, so it's paperwork, an eyesight check and a fee, no driving test.",
-    links: [["Driving in NZ on an overseas licence (NZTA)", "https://nzta.govt.nz/driver-licences/new-residents-and-visitors/driving-on-nz-roads"], ["Converting a UK licence (NZTA)", "https://nzta.govt.nz/driver-licences/new-residents-and-visitors/converting-to-nz-driver-licence/converting-a-car-licence/converting-a-car-licence-from-an-exempt-country"]] },
+    html: "Drive on your UK licence for a limited time from each arrival: normally 12 months, temporarily 18 at the moment. Then swap it for an NZ licence (no test for the UK). The van needs a current <strong>WoF</strong> (safety check), <strong>rego</strong> (licence label), <strong>road user charges</strong> if it's diesel, and to free camp, a <strong>green self-contained warrant</strong>, which needs a fixed toilet. Any 230 V wiring needs an <strong>electrical warrant (EWOF)</strong> before you plug into campsite power, renewed every four years, and fitted gas needs a <strong>gas certificate</strong>.",
+    links: [["Driving in NZ on an overseas licence", "https://nzta.govt.nz/driver-licences/new-residents-and-visitors/driving-on-nz-roads"], ["Gas and electrical safety in motorhomes (WorkSafe)", "https://www.worksafe.govt.nz/topic-and-industry/energy-safety/electrical-and-gas-safety-requirements-for-caravan-motorhome-and-boating"], ["Freedom camping rules (MBIE)", "https://www.mbie.govt.nz/freedomcamping"]] },
   { flag: "🇦🇺", title: "Australia",
-    html: "Each state sets its own rule. In <strong>New South Wales</strong> a temporary visa holder can drive on an overseas licence for <strong>6 months</strong>, then needs a NSW licence to keep driving. Other states differ, so check the state you're living in once you land. A UK licence swaps for an Australian one without a test.",
+    html: "Licence rules are set by each state. In NSW you can drive on your UK licence for 6 months, then need a NSW one; other states differ. The van needs <strong>rego</strong> in its state (it includes basic injury insurance). Moving rego to another state usually needs a safety inspection, so buy one with rego in the state you'll be based in. Mains (240 V) wiring and fitted gas must be done and signed off by a licensed electrician and gasfitter. Ask to see the paperwork on any build.",
     links: [["NSW: driving on an overseas licence", "https://www.nsw.gov.au/driving-boating-and-transport/driver-and-rider-licences/visiting-moving-nsw/visiting-from-overseas-or-interstate"]] },
-  { flag: "⚖️", title: "The plate is what counts",
-    html: "Some Sprinters and some of the big six-berth rental motorhomes are plated at 4,000–5,000 kg. Find the plate (GVM in Australia, GVM or GLW in NZ) and check it says 3,500 kg or less. If a hire company says their bigger motorhome is fine on a car licence, ask them to confirm that for a <strong>UK</strong> licence, by email." },
+  { flag: "🛡️", title: "Insurance and breakdown cover",
+    html: "Get at least third-party property insurance on top of the basics, and a breakdown membership: the state motoring club in Australia (NRMA, RACV, RACQ, RAC WA and others) or the AA in NZ. Tell the insurer it's a campervan with a fit-out, or the contents aren't covered." },
 ];
 
-const VAN_LAYOUTS = [
-  { emoji: "✅", title: "Twin single beds running front to back, joined into one big bed",
-    html: "The best layout for someone tall. Two long benches down each side at the back, each about 2 m long, with a slat or cushion between them that turns them into a king-size bed. Plenty of rental motorhomes use it, so you can try it before you buy one." },
-  { emoji: "✅", title: "A fixed double running lengthways",
-    html: "The bed stays made, with storage underneath for a big bag, surf kit or a water tank. In a van 1.8 m wide it leaves a narrow gap beside it, so it suits one person better than two. Make sure it's a queen length (203 cm), not a double (188 cm)." },
-  { emoji: "👍", title: "A seat area that folds out into a lengthways bed",
-    html: "More room in the day, a bit more faff every night. Fine if the cushions lie flat with no gap that lands under your hips." },
-  { emoji: "❌", title: "A bed across the back of the van",
-    html: "This is the most common layout in vans built in Europe, and it only works if you're shorter than the van is wide. These vans are 1.76–1.87 m wide inside, so for someone tall the bed has to run front to back. \"Flared\" sides, bumps moulded into the walls, add about 10 cm, which still isn't enough if you're well over six foot." },
-];
-
-const VAN_CHECKS = [
-  "<strong>Lie on the bed</strong> with your shoes off and arms over your head. About 10 cm spare at your head and your feet, measured inside the walls, not the size the advert gives the mattress.",
-  "<strong>Sit up in bed.</strong> No cupboards or roof above it that you'll hit your head on every morning.",
-  "<strong>Stand up inside with the door shut.</strong> If you can't stand straight, you'll be stooping to cook, change and wash for months.",
-  "<strong>Driver's seat pushed all the way back:</strong> knees clear of the wheel, and you can see traffic lights without ducking. Try a long drive in a hire van first.",
-  "<strong>The plate says 3,500 kg or less</strong> (see above).",
-  "<strong>Its paperwork is in date.</strong> NZ: a WoF (Warrant of Fitness), its rego (licence label), road user charges (RUC) if it's diesel, and the green self-contained warrant. Australia: rego, with a few months left on it, in the state you're in.",
-  "<strong>Pay for an independent inspection</strong> before buying. In NZ, the AA and VTNZ both do pre-purchase checks. In Australia, the state motoring club (NRMA, RACV, RACQ, RAC WA and others) or a mobile mechanic does.",
-  "<strong>Somewhere for water and power:</strong> a leisure battery that charges as you drive (and ideally a solar panel), a fresh water tank, and a fan or roof vent. Australia gets very hot; NZ gets cold at night, so a small diesel heater is worth having there.",
+const VAN_TRAVEL = [
+  { emoji: "🦘", title: "Australia is huge", html: "Hundreds of kilometres between towns. Carry spare water and diesel in the outback, and don't drive at dusk or at night out there: kangaroos and cattle on the road wreck vans. Give road trains plenty of room." },
+  { emoji: "🌉", title: "NZ is slow", html: "Narrow, winding roads and one-lane bridges, so drives take far longer than the map says. Book the van on the <strong>Interislander</strong> or <strong>Bluebridge</strong> ferry between the islands well ahead in summer." },
+  { emoji: "🧭", title: "Apps", html: "<strong>CamperMate</strong> (free) and <strong>WikiCamps</strong> (small one-off fee) in both countries show where you're allowed to stop, plus dump stations, showers and water." },
 ];
 
 const VAN_WASH = [
-  { emoji: "🚿", title: "A shower off the back doors (the tall person's answer)",
-    html: "With the back doors open there's no ceiling to hit. The simplest set-up: a <strong>shower curtain or pop-up shower tent</strong> hung off the open doors or the awning, a slatted mat to stand on, and a <strong>12 V shower pump</strong> sitting in a 20 litre water container, plugged into the van's 12 V socket. All of that costs well under £100 and packs into a crate. For hot water, add a <strong>portable gas water heater</strong> (Joolca's HOTTAP is the well-known Australian one), or warm the container in the sun all day.",
-    make: "Easy to build yourself: a curtain rail or tension pole across the back door frame, curtain clipped on with magnets, a drain mat, and a hook for the pump's shower head. No drilling into the van needed." },
-  { emoji: "☀️", title: "A water tank on the roof",
-    html: "A long aluminium tank on the roof rack that the sun heats up while you drive, with a hose and shower head at the end. You pump it up with a bike pump, so it needs no power. RoadShower is the Australian brand most people mean. It costs more, but there's nothing to fill or carry each time.",
-    make: "Buy-and-fit: bolts onto standard roof bars." },
-  { emoji: "🛁", title: "A shower inside the van",
-    html: "Only the bigger vans have room for one, usually a small cubicle that's also where the toilet goes. Check the ceiling height <strong>inside the cubicle</strong>, which is often lower than the rest of the van. It's warm and private in an NZ winter, but in Australia you'll use the outdoor one far more." },
-  { emoji: "🏋️", title: "A gym membership",
-    html: "The trick most long-term van people use. <strong>Anytime Fitness</strong> has clubs all over Australia and New Zealand, open 24/7, and a membership gets you into other clubs while you travel. Hot showers, wherever you are, for about the price of a few campsite nights a month. Check the travel rules when you sign up." },
-  { emoji: "🏕️", title: "Everywhere else you can wash",
-    html: "Holiday parks and caravan parks (most let non-guests use a shower for a few dollars), council swimming pools, truck-stop showers at big service stations in Australia, and cold beach showers (fine for rinsing off the sea, never with soap). In NZ, some DOC campsites have showers too." },
+  { emoji: "🚿", title: "A shower off the back doors", html: "With the back doors open there's no ceiling to hit. A shower curtain or pop-up shower tent hung off the doors, a slatted mat, and a <strong>12 V shower pump</strong> in a 20 litre water container. Well under £100, and easy to make: a tension rod or rail across the door frame, curtain held with magnets, no drilling. For hot water, a portable gas heater like Joolca's HOTTAP." },
+  { emoji: "☀️", title: "A solar water tank on the roof", html: "A long tank on the roof rack that the sun heats while you drive, pumped up with a bike pump. RoadShower is the Australian one. Costs more, but nothing to fill or carry." },
+  { emoji: "🏋️", title: "A gym membership", html: "<strong>Anytime Fitness</strong> has 24/7 clubs all over Australia and NZ, and membership gets you into other clubs while you travel: hot showers anywhere. Holiday parks, council pools and truck stops do showers for a few dollars too." },
 ];
 
 const VAN_CAMPING = [
-  { flag: "🇳🇿", title: "New Zealand: you'll want a certified self-contained van",
-    html: "Since 7 June 2026, a van can only be certified self-contained if it has a <strong>toilet fixed to the floor</strong> (a portable loo no longer counts), as well as fresh and grey water tanks. A certified van carries a <strong>green warrant card</strong>, which has to be on show. Lots of free and cheap spots are for certified vans only, and camping in the wrong place in a van that isn't means a fine. So in NZ it's worth buying or renting a van that's already certified, and checking the warrant is in date. A shower isn't part of the rules. Never let washing-up or shower water drain onto the ground; empty it at a dump station.",
-    links: [["Freedom camping (DOC)", "https://www.doc.govt.nz/parks-and-recreation/things-to-do/camping/freedom-camping/"], ["Freedom camping rules (MBIE)", "https://www.mbie.govt.nz/freedomcamping"]] },
-  { flag: "🇦🇺", title: "Australia: it depends on the council",
-    html: "There's no national self-contained rule. Each council and state park decides, and many towns ban sleeping in a vehicle on the street. Free rest areas on the highways, national park campsites and showgrounds are the backbone of cheap van travel there. A fixed toilet isn't required, though a few sites do ask for \"fully self-contained\" vans." },
-  { flag: "📱", title: "Apps to find where you're allowed to stop",
-    html: "<strong>CamperMate</strong> (free, both countries) and <strong>WikiCamps</strong> (a small one-off fee, both countries) show free spots, paid sites, dump stations and showers, with recent reviews saying whether a spot's still allowed. <strong>Rankers</strong> is good for NZ too." },
+  { flag: "🇳🇿", title: "New Zealand: certified self-contained matters",
+    html: "Since 7 June 2026, a van is only certified self-contained with a <strong>toilet fixed to the floor</strong> (a portable loo no longer counts) and fresh and grey water tanks. The <strong>green warrant card</strong> has to be on show. Lots of free spots are for certified vans only, and camping in the wrong place means a fine. Never drain shower or washing-up water onto the ground; empty it at a dump station." },
+  { flag: "🇦🇺", title: "Australia: it's council by council",
+    html: "No national rule. Many towns ban sleeping in a vehicle on the street; highway rest areas, national park campsites and showgrounds are the cheap options." },
 ];
 
 const VAN_BUY = [
-  { emoji: "🔑", title: "Hire for a few weeks, buy for a few months",
-    html: "Over a whole working holiday, buying almost always works out cheaper, because you sell the van again at the end. Hiring makes sense for a first trip of a couple of weeks, and it's the best way to find out which layout you can actually sleep in before you spend real money." },
-  { emoji: "🛒", title: "Where to buy",
-    html: "<strong>NZ:</strong> Trade Me Motors, Facebook Marketplace and the backpacker van groups. <strong>Australia:</strong> Gumtree, Facebook Marketplace and Carsales. You can buy and register a vehicle on a working holiday visa in both. You'll need a local address (a hostel or a friend's address is fine)." },
-  { emoji: "📅", title: "Timing",
-    html: "Vans are cheapest at the end of the season, when everyone's flying out (autumn: April–May), and dearest at the start of summer (October–December). Buy at the end, sell at the start, if the route lets you. Don't ship a van between Australia and NZ. Sell it and buy another." },
-  { emoji: "🚐", title: "Hire firms to try layouts in",
-    html: "Spaceships, Jucy and Travellers Autobarn are the cheaper end. Britz, Maui, Apollo and Mighty have bigger motorhomes, many with the twin-single layout. For almost free hire, <strong>Imoova</strong> and <strong>Transfercar</strong> list relocation deals: drive a hire van to where the company needs it for a dollar a day." },
-  { emoji: "🛡️", title: "Insurance",
-    html: "In Australia, registration includes basic injury cover (CTP). In NZ, injuries are covered by ACC. In both, get third-party property insurance on top, at the least, so hitting someone's car doesn't cost you the trip. Your working holiday travel insurance may not cover your own vehicle; check before you rely on it." },
+  { emoji: "🔑", title: "Hire first, then buy", html: "Hire for a week or two to find out which layout you actually sleep well in (Spaceships, Jucy and Travellers Autobarn are cheap; Britz, Maui and Apollo have bigger vans). For anything longer, buying works out cheaper because you sell it at the end. <strong>Imoova</strong> and <strong>Transfercar</strong> do relocation hires for about a dollar a day." },
+  { emoji: "🛒", title: "Where to buy", html: "<strong>NZ:</strong> Trade Me Motors, Facebook Marketplace, backpacker van groups. <strong>Australia:</strong> Gumtree, Facebook Marketplace, Carsales. You can buy and register a van on a working holiday visa with a local address (a hostel's is fine). Buy at the end of the season (April–May), sell at the start (October–December). Don't ship a van between the two; sell it and buy another." },
+  { emoji: "✅", title: "Before you pay", html: "Lie on the bed and stand up inside. Check the plate says 3,500 kg or less, the paperwork's in date (and in NZ the green warrant, electrical and gas certificates), and pay for an independent inspection: the AA or VTNZ in NZ, a state motoring club or mobile mechanic in Australia." },
 ];
 
-function cmToFeet(cm) { const inches = Math.round(cm / 2.54); return `${Math.floor(inches / 12)}′${inches % 12}″`; }
-function vanFitHtml() {
-  const h = profile.heightCm || 0;
-  if (!h) return `<p class="save-note" style="margin:0 0 10px;">Put your height in above and each van gets a verdict for you.</p>`;
-  const bed = Math.ceil((h + 10) / 5) * 5;
-  const bedWord = BED_SIZES.find(([, len]) => len >= bed);
-  return `
-    <div class="cost-ok" style="margin:0 0 12px;">At ${h} cm (${cmToFeet(h)}), you need a bed at least <strong>${bed} cm long</strong>. ${bedWord
-      ? `In an advert that means <strong>${bedWord[0].toLowerCase()} or bigger</strong>${bedWord[0] !== "Double" ? `; a "double" is only ${BED_SIZES[0][1]} cm` : ""}.`
-      : `That's longer than any standard mattress (they stop at 203 cm), so look for a custom-built bed, or the twin-single layout, where you can sleep corner to corner.`}
-    ${VAN_TYPES.every(v => v.width < bed) ? ` None of these vans is wide enough for that to go across, so the bed must run <strong>front to back</strong>.` : ""}</div>
-    <div class="stack" style="gap:10px;">
-      ${VAN_TYPES.map(v => {
-        const across = v.width >= bed;
-        return `<div class="card bg-row">
-          <p style="margin-bottom:8px;"><strong style="color:var(--ink);">${esc(v.name)}</strong></p>
-          <div class="vg-facts" style="margin-bottom:8px;">
-            ${v.roofs.map(([label, ih]) => {
-              const gap = ih - h;
-              const verdict = gap >= 3 ? "stand up straight" : gap >= -8 ? "slight stoop" : "sit or stoop";
-              return `<span style="${gap >= 3 ? "" : "background:var(--mustard-tint);color:var(--mustard-ink);"}">${esc(label)} ~${ih} cm: ${verdict}</span>`;
-            }).join("")}
-            <span style="${across ? "" : "background:var(--mustard-tint);color:var(--mustard-ink);"}">~${v.width} cm wide: ${across ? "bed can go across" : "bed lengthways only"}</span>
-          </div>
-          <p>${esc(v.note)}</p>
-        </div>`;
-      }).join("")}
-    </div>`;
+function vanCards(list, keyEmoji = "emoji") {
+  return `<div class="stack" style="gap:10px;">${list.map(c => `<div class="card bg-row"><p><strong style="color:var(--ink);">${c[keyEmoji] ? c[keyEmoji] + " " : ""}${esc(c.title)}</strong></p><p>${c.html}</p>${(c.links || []).map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("<br>")}</div>`).join("")}</div>`;
 }
 
 function renderVan() {
   const el = document.getElementById("view-van");
   if (!el) return;
-  const h = profile.heightCm || "";
   el.innerHTML = `
     ${subnav("van")}
     <div class="eyebrow">${ICONS.car} Home on wheels</div>
     <h1 class="page-title">Van life</h1>
-    <p class="page-lede">A van to live in through Australia and New Zealand: which one fits someone tall, what your UK licence lets you drive, where to wash, and the rules on where you can sleep in it. Where to take it is on <a href="#places" data-goto-sub="places">Country guides</a>.</p>
+    <p class="page-lede">A van to live and travel in through Australia and New Zealand, for someone 6ft 3: the vans and layouts that fit, what it needs to be fully kitted out, power and internet, and the paperwork to keep it legal. Where to take it is on <a href="#places" data-goto-sub="places">Country guides</a>.</p>
 
     <div class="callout teal" style="margin-bottom:22px;">
       ${ICONS.sparkle}
       <div><h3>The short answer</h3>
-      <p>A <strong>long, high-roof van</strong> (a Mercedes Sprinter, Ford Transit, VW Crafter or Fiat Ducato), with the bed running <strong>front to back</strong>, at least queen length, and <strong>3,500 kg or less</strong> on its plate so your licence covers it. Wash with a <strong>shower off the back doors</strong> plus a gym membership. In New Zealand, make sure it's <strong>certified self-contained</strong> (green warrant, fixed toilet). A HiAce is only worth it if it has a pop-top roof.</p></div>
+      <p>A <strong>long-wheelbase, high-roof van</strong> (Sprinter, Crafter, Transit H3 or Ducato) with a <strong>double bed running front to back, about 2 m long</strong>, plated at <strong>3,500 kg or less</strong>. Lithium battery and solar for power, your phone or a router for internet, a shower off the back doors. In NZ, make sure it's <strong>certified self-contained</strong>.</p></div>
     </div>
 
     <section>
-      <div class="section-head"><h2>Which van fits you</h2></div>
-      <div class="field" style="max-width:280px; margin-bottom:12px;">
-        <label for="van-height">Your height <span class="hint">(cm; 6′4″ is 193 cm)</span></label>
-        <input type="number" inputmode="numeric" min="140" max="230" id="van-height" value="${esc(String(h))}" placeholder="e.g. 193" />
+      <div class="section-head"><h2>Vans that fit you</h2></div>
+      <p class="page-lede" style="margin-bottom:12px;">At 6ft 3 (about 1.91 m) you need around <strong>1.95 m</strong> inside to stand up straight, after the floor and ceiling of a conversion. The vans are about 1.78–1.87 m wide inside, which is why the bed has to run <strong>front to back</strong>: across, it's too short.</p>
+      <div class="stack" style="gap:10px;">
+        ${VAN_MAKES.map(v => `<div class="card bg-row ${v.pick ? "van-pick" : ""}">
+          <p><strong style="color:var(--ink);">${esc(v.name)}</strong>${v.pick ? ` <span class="must-chip">Good pick</span>` : ""}</p>
+          <p class="van-tall">${esc(v.tall)}</p>
+          <p>${esc(v.note)}</p>
+        </div>`).join("")}
       </div>
-      <div id="van-fit">${vanFitHtml()}</div>
-      <p class="save-note" style="margin-top:10px;">Rough inside heights and widths from the makers' figures. A conversion's floor, insulation and ceiling take a few centimetres off the height, so always measure the actual van with a tape.</p>
+      <details class="disclose" style="margin-top:12px;">
+        <summary>${ICONS.chevron} Buying one already built</summary>
+        <ul class="res-list" style="margin-top:10px;">${VAN_READY.map(r => `<li><strong style="color:var(--ink);">${esc(r.name)}</strong><span>${esc(r.what)}</span></li>`).join("")}</ul>
+      </details>
+      <p class="save-note" style="margin-top:10px;">Rough inside heights from the makers' figures; a conversion takes a few centimetres off. Measure the actual van.</p>
     </section>
 
     <section>
-      <div class="section-head"><h2>The bed: which way round</h2></div>
-      <div class="stack" style="gap:10px;">
-        ${VAN_LAYOUTS.map(l => `<div class="card bg-row"><p><strong style="color:var(--ink);">${l.emoji} ${esc(l.title)}</strong></p><p>${l.html}</p></div>`).join("")}
+      <div class="section-head"><h2>Layouts that work</h2></div>
+      <div class="stack">
+        ${VAN_PLANS.map(p => `<div class="card"><h3 style="font-size:0.98rem; margin:0 0 4px;">${esc(p.title)}</h3><p style="font-size:0.85rem; color:var(--ink-soft); margin:0 0 10px;">${esc(p.fit)}</p>${vanPlanSvg(p)}</div>`).join("")}
       </div>
+      <p class="save-note" style="margin-top:10px;">Avoid a bed across the back (too short for you) and beds over the cab (only in bigger motorhomes, which tend to be over 3,500 kg).</p>
     </section>
 
     <section>
-      <div class="section-head"><h2>What you're allowed to drive</h2></div>
-      <div class="stack" style="gap:10px;">
-        ${VAN_LICENCE.map(l => `<div class="card bg-row"><p><strong style="color:var(--ink);">${l.flag} ${esc(l.title)}</strong></p><p>${l.html}</p>${(l.links || []).map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("<br>")}</div>`).join("")}
-      </div>
+      <div class="section-head"><h2>Kitting it out</h2></div>
+      ${vanCards(VAN_FITOUT)}
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Internet in the van</h2></div>
+      ${vanCards(VAN_WIFI.map(w => ({ ...w, emoji: "📶" })))}
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Keeping it legal</h2></div>
+      ${vanCards(VAN_LEGAL, "flag")}
     </section>
 
     <section>
       <div class="section-head"><h2>Washing</h2></div>
-      <p class="page-lede" style="margin-bottom:12px;">Being tall, standing up to shower inside a van is rarely possible, so most of the answer is outside the van. Mix and match.</p>
-      <div class="stack" style="gap:10px;">
-        ${VAN_WASH.map(w => `<div class="card bg-row"><p><strong style="color:var(--ink);">${w.emoji} ${esc(w.title)}</strong></p><p>${w.html}</p>${w.make ? `<p style="margin-top:6px;"><span class="proof-label">Make or buy</span><br>${esc(w.make)}</p>` : ""}</div>`).join("")}
-      </div>
+      ${vanCards(VAN_WASH)}
     </section>
 
     <section>
       <div class="section-head"><h2>Where you can sleep in it</h2></div>
-      <div class="stack" style="gap:10px;">
-        ${VAN_CAMPING.map(c => `<div class="card bg-row"><p><strong style="color:var(--ink);">${c.flag} ${esc(c.title)}</strong></p><p>${c.html}</p>${(c.links || []).map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join("<br>")}</div>`).join("")}
-      </div>
+      ${vanCards(VAN_CAMPING, "flag")}
+    </section>
+
+    <section>
+      <div class="section-head"><h2>On the road</h2></div>
+      ${vanCards(VAN_TRAVEL)}
     </section>
 
     <section>
       <div class="section-head"><h2>Buying, hiring and selling</h2></div>
-      <div class="stack" style="gap:10px;">
-        ${VAN_BUY.map(b => `<div class="card bg-row"><p><strong style="color:var(--ink);">${b.emoji} ${esc(b.title)}</strong></p><p>${b.html}</p></div>`).join("")}
-      </div>
-    </section>
-
-    <section>
-      <div class="section-head"><h2>Before you hand over any money</h2></div>
-      <div class="card">
-        <ol class="vg-steps" style="margin:0;">${VAN_CHECKS.map(c => `<li>${c}</li>`).join("")}</ol>
-      </div>
-      <p class="save-note" style="margin-top:12px;">Licence and camping rules checked ${fmtFullDate(new Date(VAN_FACTS_CHECKED))}. They change (NZ's licence time limit and self-contained rules both have in the last two years), so check the official links again before you buy.</p>
+      ${vanCards(VAN_BUY)}
+      <p class="save-note" style="margin-top:12px;">Licence, camping, electrical and gas rules checked ${fmtFullDate(new Date(VAN_FACTS_CHECKED))}. They change, so check the official links before you buy.</p>
     </section>
   `;
-  const inp = document.getElementById("van-height");
-  inp.addEventListener("input", () => {
-    const v = parseInt(inp.value, 10);
-    const ok = v >= 140 && v <= 230;
-    profile = { ...profile, heightCm: ok ? v : 0 };
-    saveProfile(profile);
-    document.getElementById("van-fit").innerHTML = vanFitHtml();
-  });
 }
 
 /* ===================================== COUNTRY GUIDES =====================================
@@ -4227,8 +4263,6 @@ function renderPlaces() {
   if (!el) return;
   const order = profile.countryOrder || DEFAULT_PROFILE.countryOrder;
   if (!guideCountry || !COUNTRY_GUIDES[guideCountry]) guideCountry = order[0] || "australia";
-  const g = COUNTRY_GUIDES[guideCountry];
-  const meta = COUNTRY_META[guideCountry];
   el.innerHTML = `
     ${subnav("places")}
     <div class="eyebrow">${ICONS.compass} Where to go, and what's there</div>
@@ -4238,6 +4272,16 @@ function renderPlaces() {
     <div class="chip-row" role="tablist">
       ${order.map(c => `<button class="chip ${c === guideCountry ? "active" : ""}" role="tab" aria-selected="${c === guideCountry}" data-guide-country="${c}">${COUNTRY_META[c].flag} ${COUNTRY_META[c].short}</button>`).join("")}
     </div>
+    ${placesBody(guideCountry)}
+  `;
+  el.querySelectorAll("[data-guide-country]").forEach(b => b.addEventListener("click", () => { guideCountry = b.dataset.guideCountry; renderPlaces(); }));
+}
+/* Everything under the country chips, for one country. Split out so search
+   can index the countries that aren't on screen. */
+function placesBody(country) {
+  const g = COUNTRY_GUIDES[country];
+  const meta = COUNTRY_META[country];
+  return `
     <p class="page-lede" style="margin-bottom:18px;">${esc(g.lede)}</p>
 
     <section>
@@ -4291,7 +4335,6 @@ function renderPlaces() {
       <p class="save-note" style="margin-top:12px;">Checked ${fmtFullDate(new Date(GUIDES_CHECKED))}. Rough course prices and seasons are a guide, not a quote. Check the official links before paying for anything.</p>
     </section>
   `;
-  el.querySelectorAll("[data-guide-country]").forEach(b => b.addEventListener("click", () => { guideCountry = b.dataset.guideCountry; renderPlaces(); }));
 }
 
 /* ===================================== APPLY ===================================== */
@@ -6401,9 +6444,202 @@ document.addEventListener("keydown", e => {
 });
 
 /* ===================================== BOOT ===================================== */
+
+/* ===================================== SEARCH =====================================
+   The magnifying glass at the top right. Searches the words on every page,
+   not a separate copy of them, so anything added to the app is findable the
+   moment it's rendered. The index is rebuilt each time the panel opens.
+
+   Two kinds of content aren't on screen until a choice is made, so they're
+   indexed separately: the country guides for the countries not currently
+   picked (rendered into a detached element), and casual jobs or career paths
+   hidden by a filter (search clears the filter when it jumps to one).
+
+   A result remembers its page and the exact text of the block it matched.
+   Jumping re-finds that block by its text rather than holding on to the
+   element, because some pages (Home, Visas) re-render on every visit. */
+const SEARCH_BLOCKS = "h1, h2, h3, h4, summary, .tag-title, .path-title, .path-why, p, li, dt, dd, .dl-body, .cost-line, .check-row";
+const SEARCH_SKIP = ".subnav, .chip-row, .bottomnav, script, style, svg, button.btn";
+const SEARCH_SUGGESTIONS = ["RSA", "Queenstown", "Whistler", "forklift", "shower", "visa cost", "Medicare", "Melbourne", "tax", "flatmates"];
+function searchNorm(s) { return (s || "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim(); }
+function blockText(b) {
+  /* a panel title is a name plus a tagline in two spans: keep them apart */
+  const vt = b.querySelector && b.querySelector(".vg-title");
+  const t = vt ? [...vt.children].map(c => c.textContent).join(" — ")
+    : b.matches && b.matches(".res-list li") ? [...b.children].map(c => c.textContent).join(" — ")
+    : (b.textContent || "");
+  return t.replace(/\s+/g, " ").trim();
+}
+function searchBlocksIn(root) {
+  return [...root.querySelectorAll(SEARCH_BLOCKS)].filter(b =>
+    !b.closest(SEARCH_SKIP) && !b.querySelector(SEARCH_BLOCKS) && blockText(b).length > 1);
+}
+/* What to call the place a block sits in: its open/close panel's title, a
+   card's own heading, or failing that the nearest section heading above it. */
+function blockTitle(b, lastH2) {
+  const card = b.closest(".card, .tag-card, .callout, .dl-row, .visa-card");
+  if (card) {
+    const h = card.querySelector("h3, h4, .tag-title, .path-title, p > strong:first-child, .dl-body strong");
+    if (h && h !== b) return blockText(h);
+  }
+  const det = b.closest("details");
+  if (det) { const s = det.querySelector("summary"); if (s) return ((s.querySelector("strong") || s).textContent || "").replace(/\s+/g, " ").trim(); }
+  return lastH2 || "";
+}
+function indexRoot(root, tab, extra) {
+  const out = [];
+  let lastH2 = "";
+  const pageTitle = blockText(root.querySelector("h1")) || (TABS.find(t => t.key === tab) || {}).label || tab;
+  searchBlocksIn(root).forEach(b => {
+    if (b.matches("h2")) lastH2 = blockText(b);
+    const text = blockText(b);
+    const isHead = b.matches("h1, h2, h3, h4, summary, .tag-title, .path-title");
+    const ownTitle = isHead && !b.matches("summary") || (b.matches("summary") && !b.closest(".card, .tag-card"));
+    out.push({ tab, page: pageTitle, section: lastH2, title: ownTitle && !b.matches("summary") ? text : blockTitle(b, lastH2) || text, text, norm: searchNorm(text), isHead, ...extra });
+  });
+  return out;
+}
+function buildSearchIndex() {
+  let idx = [];
+  TABS.forEach(t => {
+    const view = document.getElementById(`view-${t.key}`);
+    if (view) idx = idx.concat(indexRoot(view, t.key, t.key === "places" ? { country: guideCountry } : {}));
+  });
+  /* the country guides that aren't the one on screen */
+  Object.keys(COUNTRY_GUIDES).filter(c => c !== guideCountry).forEach(c => {
+    const div = document.createElement("div");
+    div.innerHTML = `<h1>Country guides: ${esc(COUNTRY_META[c].short)}</h1>${placesBody(c)}`;
+    idx = idx.concat(indexRoot(div, "places", { country: c }));
+  });
+  /* filtered-out casual jobs and career paths */
+  if (jobsFilter !== "all") CASUAL_JOBS.filter(j => !j.countries.includes(jobsFilter)).forEach(j => {
+    [j.title, j.blurb, j.fit, j.howTo, j.whereTo, j.certNote].filter(Boolean).forEach((t, i) =>
+      idx.push({ tab: "jobs", page: "Casual Jobs Explorer", section: "", title: j.title, text: t, norm: searchNorm(t), isHead: i === 0, clearFilter: "jobs" }));
+  });
+  if (careerFilter !== "all") {
+    const view = document.getElementById("view-career");
+    const shown = view ? searchNorm(view.textContent) : "";
+    CAREER_PATHS.filter(p => !shown.includes(searchNorm(p.title))).forEach(p => {
+      [p.title, p.tagline, p.why].filter(Boolean).forEach((t, i) =>
+        idx.push({ tab: "career", page: "Career Compass", section: "", title: p.title, text: t, norm: searchNorm(t), isHead: i === 0, clearFilter: "career" }));
+    });
+  }
+  return idx;
+}
+let searchIndex = [];
+function runSearch(q) {
+  const words = searchNorm(q).split(" ").filter(w => w.length > 0);
+  if (!words.length) return [];
+  const seen = new Set();
+  const hits = [];
+  searchIndex.forEach(e => {
+    const hay = e.norm + " " + searchNorm(e.title);
+    if (!words.every(w => hay.includes(w))) return;
+    const key = `${e.tab}|${e.country || ""}|${e.text}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const tnorm = searchNorm(e.title);
+    let score = 0;
+    words.forEach(w => {
+      if (tnorm.includes(w)) score += 4;
+      if (new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(e.norm)) score += 2; else score += 1;
+    });
+    if (e.isHead) score += 3;
+    if (e.tab === "home") score -= 2; // Home mostly repeats what's on the other pages
+    hits.push({ ...e, score });
+  });
+  hits.sort((a, b) => b.score - a.score);
+  /* one result per card: the best-scoring block in it */
+  const perCard = new Set();
+  return hits.filter(h => { const k = `${h.tab}|${h.country || ""}|${h.section}|${h.title}`; if (perCard.has(k)) return false; perCard.add(k); return true; }).slice(0, 40);
+}
+function snippetHtml(text, q) {
+  const words = searchNorm(q).split(" ").filter(Boolean);
+  const lower = text.toLowerCase();
+  const first = Math.min(...words.map(w => { const i = lower.indexOf(w); return i < 0 ? Infinity : i; }));
+  let start = Number.isFinite(first) ? Math.max(0, first - 50) : 0;
+  if (start > 0) { const sp = text.indexOf(" ", start); if (sp > 0 && sp < first) start = sp + 1; }
+  let cut = text.slice(start, start + 170);
+  if (start + 170 < text.length) cut = cut.replace(/\s+\S*$/, "") + "…";
+  if (start > 0) cut = "…" + cut;
+  let html = esc(cut);
+  words.forEach(w => {
+    const re = new RegExp(`(${esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+    html = html.replace(re, "<mark>$1</mark>");
+  });
+  return html;
+}
+function renderSearchResults() {
+  const q = document.getElementById("srInput").value;
+  const box = document.getElementById("srResults");
+  if (!searchNorm(q)) {
+    box.innerHTML = `<p class="sr-hint">Search every page: jobs, places, visas, licences, the van, your work history.</p>
+      <div class="sr-suggest">${SEARCH_SUGGESTIONS.map(s => `<button type="button" class="chip" data-sr-suggest="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+    return;
+  }
+  const hits = runSearch(q);
+  box.innerHTML = hits.length
+    ? `<p class="sr-count">${hits.length === 40 ? "Top 40" : hits.length} result${hits.length === 1 ? "" : "s"}</p>` + hits.map((h, i) => `
+      <button type="button" class="sr-hit" data-sr-hit="${i}">
+        <span class="sr-where">${esc(h.country ? `Country guides · ${COUNTRY_META[h.country].short}` : h.page)}${h.section && h.section !== h.title ? ` · ${esc(h.section)}` : ""}</span>
+        <strong>${esc(h.title || h.page)}</strong>
+        ${h.text !== h.title ? `<span class="sr-snip">${snippetHtml(h.text, q)}</span>` : ""}
+      </button>`).join("")
+    : `<p class="sr-hint">Nothing found for "${esc(q)}". Try a shorter word, or a place or job name.</p>`;
+  box._hits = hits;
+}
+function setSearch(open) {
+  const panel = document.getElementById("srPanel"), ov = document.getElementById("srOverlay"), btn = document.getElementById("searchBtn");
+  panel.classList.toggle("open", open); ov.classList.toggle("open", open);
+  panel.setAttribute("aria-hidden", open ? "false" : "true");
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) {
+    if (document.getElementById("mnDrawer").classList.contains("open")) setDrawer(false);
+    searchIndex = buildSearchIndex();
+    renderSearchResults();
+    setTimeout(() => { const i = document.getElementById("srInput"); i.focus(); i.select(); }, 60);
+  } else if (panel.contains(document.activeElement)) btn.focus({ preventScroll: true });
+}
+function jumpToHit(h) {
+  setSearch(false);
+  if (h.country) { guideCountry = h.country; renderPlaces(); }
+  if (h.clearFilter === "jobs") { jobsFilter = "all"; renderJobs(); }
+  if (h.clearFilter === "career") { careerFilter = "all"; renderCareer(); }
+  switchTab(h.tab);
+  setTimeout(() => {
+    const view = document.getElementById(`view-${h.tab}`);
+    const target = searchBlocksIn(view).find(b => blockText(b) === h.text)
+      || searchBlocksIn(view).find(b => searchNorm(blockText(b)).includes(searchNorm(h.text).slice(0, 60)));
+    if (!target) return;
+    let d = target.closest("details");
+    while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    const card = target.closest(".card, .tag-card, .callout, .dl-row, details, li") || target;
+    card.classList.remove("sr-flash"); void card.offsetWidth; card.classList.add("sr-flash");
+    setTimeout(() => card.classList.remove("sr-flash"), 2200);
+  }, 120);
+}
+document.getElementById("searchBtn").addEventListener("click", () => setSearch(true));
+document.getElementById("srClose").addEventListener("click", () => setSearch(false));
+document.getElementById("srOverlay").addEventListener("click", () => setSearch(false));
+document.getElementById("srInput").addEventListener("input", renderSearchResults);
+document.getElementById("srInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { const first = document.querySelector("#srResults .sr-hit"); if (first) first.click(); }
+});
+document.getElementById("srResults").addEventListener("click", e => {
+  const s = e.target.closest("[data-sr-suggest]");
+  if (s) { const i = document.getElementById("srInput"); i.value = s.dataset.srSuggest; renderSearchResults(); i.focus(); return; }
+  const b = e.target.closest("[data-sr-hit]");
+  if (b) jumpToHit(document.getElementById("srResults")._hits[+b.dataset.srHit]);
+});
+document.addEventListener("keydown", e => {
+  const open = document.getElementById("srPanel").classList.contains("open");
+  if (e.key === "Escape" && open) { setSearch(false); return; }
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") || (document.activeElement || {}).isContentEditable;
+  if (!open && ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing))) { e.preventDefault(); setSearch(true); }
+});
+
 function renderAll() {
-  const photo = loadPhoto();
-  document.getElementById("avatar-chip").innerHTML = photo ? `<img src="${photo}" />` : esc((profile.name || "?").charAt(0).toUpperCase());
   document.getElementById("strip-sub").textContent = `Hey ${profile.name} · career & travel plan`;
   const apName = document.getElementById("apName");
   if (apName && document.activeElement !== apName) apName.value = profile.name;
