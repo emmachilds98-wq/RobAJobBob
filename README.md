@@ -171,6 +171,10 @@ there's nothing to fill in. It skips the basics he already knows.
 - **Keeping it legal.** The 3,500 kg category B limit, the NZ and NSW time limits on a UK
   licence, WoF/rego/road user charges, the green warrant, the electrical warrant (EWOF) and
   gas certificate, and insurance and breakdown cover.
+- **Rough prices** (AUD unless marked NZD, checked late 2026): cheap and better prices for
+  the essentials (battery, DC-DC, solar, fridge, heater, fan, water, mattress, build materials,
+  router, Starlink, the NZ toilet and EWOF), rough totals for a basic and a comfortable build,
+  and asking prices for vans in both countries. Data: `VAN_PRICES`, `VAN_LISTINGS`.
 - **Washing**, **where you can sleep in it** (NZ's self-contained rules since 7 June 2026),
   **on the road** (distances, wildlife at dusk, the Cook Strait ferry, the camping apps) and
   **buying, hiring and selling**.
