@@ -146,18 +146,18 @@ The fourth page in the Route switcher (also in the menu), for living out of a va
 and New Zealand. Written for Rob as he is, about 6ft 3 and driving on a UK car licence, so
 there's nothing to fill in. It skips the basics he already knows.
 
-- **The short answer** up top: a long-wheelbase, high-roof van, a double bed running front to
-  back about 2 m long, 3,500 kg or less on the plate, lithium and solar, and in NZ a certified
+- **The short answer** up top: a long-wheelbase, high-roof van, a standard double bed (1.88 m)
+  running front to back with the foot end left open, 3,500 kg or less on the plate, lithium and solar, and in NZ a certified
   self-contained van.
 - **Vans that fit you.** Each make with its inside height and one line on why or why not:
   Sprinter, Crafter/TGE, Transit H3 and Ducato marked as good picks; Master, LDV Deliver 9,
   HiAce (pop-top only), Staria/Transporter, and the buses that are over his licence. A
   dropdown covers buying one already built (ex-rental fleets, Trakka, Jayco and others).
 - **Layouts that work.** Three small floor plans drawn in SVG: a fixed double at the back,
-  two benches that make one big bed, and a double plus a washroom for NZ certification.
+  a sofa that slides out to a double, and a double plus a washroom for NZ certification.
 - **Kitting it out.** Power (lithium battery, DC-DC charger, solar, inverter), fridge, gas and
-  diesel heat, water tanks, the bed itself (a standard double is 1.88 m, so have it made to
-  length) and security.
+  diesel heat, water tanks, the bed itself (a standard
+  double mattress to keep it cheap, foot end left open so he fits at 6ft 3) and security.
 - **Internet in the van.** Phone hotspot (Telstra outside the cities), a 4G/5G router with a
   roof aerial (boosters are illegal in Australia), and Starlink Mini for off-grid stretches.
 - **Keeping it legal.** The 3,500 kg category B limit, the NZ and NSW time limits on a UK
